@@ -130,6 +130,210 @@
   }
 }
 
+.doctor-hero {
+  overflow: hidden;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid color-mix(in srgb, var(--page-accent) 24%, var(--page-border));
+  border-radius: 1.35rem;
+  background:
+    radial-gradient(circle at 8% 0%, color-mix(in srgb, var(--page-accent) 17%, transparent), transparent 38%),
+    linear-gradient(135deg, var(--page-surface-raised), var(--page-surface));
+  box-shadow: var(--page-shadow);
+}
+
+.doctor-hero-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(19rem, 0.65fr);
+  align-items: end;
+  gap: clamp(1.25rem, 4vw, 3rem);
+}
+
+.doctor-hero-copy {
+  max-width: 44rem;
+}
+
+.doctor-hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.4rem 0.65rem;
+  border: 1px solid color-mix(in srgb, var(--page-accent) 30%, var(--page-border));
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--page-accent) 10%, var(--page-surface));
+  color: var(--page-accent);
+  font-size: 0.68rem;
+  font-weight: 720;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.doctor-hero h1 {
+  margin-top: 0.85rem;
+  color: var(--page-text);
+  font-size: clamp(1.9rem, 4.2vw, 2.7rem);
+  font-weight: 780;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+.doctor-hero-english {
+  margin-top: 0.45rem;
+  color: var(--page-accent);
+  font-size: clamp(1rem, 2vw, 1.18rem);
+  font-weight: 680;
+}
+
+.doctor-hero-description {
+  max-width: 42rem;
+  margin-top: 0.85rem;
+  color: var(--page-muted);
+  font-size: 0.88rem;
+  line-height: 1.7;
+}
+
+.doctor-hero-trust {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.doctor-hero-trust-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.7rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.95rem;
+  background: color-mix(in srgb, var(--page-surface) 86%, transparent);
+}
+
+.doctor-hero-trust-icon {
+  display: grid;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--page-accent) 13%, var(--page-surface));
+  color: var(--page-accent);
+}
+
+.doctor-hero-trust-item > span:last-child {
+  display: grid;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.doctor-hero-trust-item strong {
+  color: var(--page-text);
+  font-size: 0.76rem;
+  font-weight: 680;
+}
+
+.doctor-hero-trust-item small {
+  color: var(--page-muted);
+  font-size: 0.68rem;
+  line-height: 1.35;
+}
+
+.doctor-hero-actions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.35rem;
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--page-border);
+}
+
+.doctor-hero-actions > * {
+  display: inline-flex;
+  min-height: 2.85rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border: 1px solid var(--page-border);
+  border-radius: 9999px;
+  font-size: 0.76rem;
+  font-weight: 660;
+  text-align: center;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.doctor-hero-primary {
+  border-color: var(--page-accent-strong) !important;
+  background: var(--page-accent-strong);
+  color: #ffffff !important;
+}
+
+.doctor-hero-secondary {
+  background: var(--page-surface);
+  color: var(--page-text) !important;
+}
+
+.doctor-hero-emergency {
+  border-color: color-mix(in srgb, var(--page-emergency) 38%, var(--page-border)) !important;
+  background: color-mix(in srgb, var(--page-emergency) 9%, var(--page-surface));
+  color: var(--page-emergency) !important;
+}
+
+.doctor-hero-status {
+  background: color-mix(in srgb, var(--page-accent) 8%, var(--page-surface));
+  color: var(--page-accent) !important;
+}
+
+.doctor-hero-actions > *:hover {
+  transform: translateY(-1px);
+  border-color: var(--page-accent);
+}
+
+@media (max-width: 900px) {
+  .doctor-hero-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doctor-hero-trust {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .doctor-hero-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .doctor-hero {
+    padding: 1rem;
+    border-radius: 1.15rem;
+  }
+
+  .doctor-hero h1 {
+    font-size: 1.7rem;
+  }
+
+  .doctor-hero-description {
+    font-size: 0.82rem;
+  }
+
+  .doctor-hero-trust {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .doctor-hero-trust-item {
+    padding: 0.65rem;
+  }
+
+  .doctor-hero-actions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .doctor-hero-actions > * {
+    min-height: 2.75rem;
+    padding-inline: 0.65rem;
+    font-size: 0.72rem;
+  }
+}
+
 .hospital-action-button {
   display: inline-flex;
   min-height: 2.5rem;
@@ -9244,6 +9448,641 @@ body {
   display: none;
 }
 
+.blood-request-card {
+  display: flex;
+  width: 100%;
+  min-height: 11rem;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 1.15rem;
+  border-radius: 1.25rem;
+  background: var(--page-surface-raised);
+  color: var(--page-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.blood-request-card:hover {
+  transform: translateY(-2px);
+  border-color: color-mix(in srgb, var(--page-accent) 38%, var(--page-border));
+  box-shadow: 0 14px 34px rgba(8, 31, 27, 0.12);
+}
+
+.blood-request-card-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.blood-request-blood {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.blood-request-blood-icon {
+  display: grid;
+  width: 2.65rem;
+  height: 2.65rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--page-emergency) 12%, var(--page-surface));
+  color: var(--page-emergency);
+}
+
+.blood-request-blood > span:last-child {
+  display: grid;
+  gap: 0.12rem;
+}
+
+.blood-request-blood small,
+.blood-request-card-details small {
+  color: var(--page-muted);
+  font-size: 0.65rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.blood-request-blood strong {
+  color: var(--page-text);
+  font-size: 1.55rem;
+  font-weight: 760;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.blood-request-urgency {
+  flex: 0 0 auto;
+  padding: 0.38rem 0.65rem;
+  border: 1px solid var(--page-border);
+  border-radius: 9999px;
+  background: var(--page-surface);
+  color: var(--page-muted);
+  font-size: 0.68rem;
+  font-weight: 680;
+}
+
+.blood-request-urgency.border-red-700\/20 {
+  border-color: color-mix(in srgb, var(--page-emergency) 34%, var(--page-border));
+  background: color-mix(in srgb, var(--page-emergency) 11%, var(--page-surface));
+  color: var(--page-emergency);
+}
+
+.blood-request-urgency.border-amber-700\/20 {
+  border-color: color-mix(in srgb, #b45309 35%, var(--page-border));
+  background: color-mix(in srgb, #b45309 10%, var(--page-surface));
+  color: #b45309;
+}
+
+.blood-request-urgency.is-critical {
+  border-color: color-mix(in srgb, var(--page-emergency) 34%, var(--page-border));
+  background: color-mix(in srgb, var(--page-emergency) 11%, var(--page-surface));
+  color: var(--page-emergency);
+}
+
+.blood-request-urgency.is-urgent {
+  border-color: color-mix(in srgb, #b45309 35%, var(--page-border));
+  background: color-mix(in srgb, #b45309 10%, var(--page-surface));
+  color: #b45309;
+}
+
+.blood-request-card-summary {
+  display: grid;
+  gap: 0.45rem;
+  margin-top: 1rem;
+}
+
+.blood-request-card-summary > span {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--page-muted);
+  font-size: 0.76rem;
+  line-height: 1.45;
+}
+
+.blood-request-card-summary > span:first-child {
+  color: var(--page-text);
+  font-weight: 640;
+}
+
+.blood-request-card-summary svg {
+  flex: 0 0 auto;
+  color: var(--page-accent);
+}
+
+.blood-request-card-summary > span:first-child svg {
+  color: var(--page-emergency);
+}
+
+.blood-request-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-top: auto;
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, var(--page-border) 70%, transparent);
+  color: var(--page-accent);
+  font-size: 0.72rem;
+  font-weight: 680;
+}
+
+.blood-request-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: rgba(4, 16, 22, 0.42);
+  backdrop-filter: blur(20px) saturate(135%);
+  -webkit-backdrop-filter: blur(20px) saturate(135%);
+  animation: blood-request-backdrop-in 180ms ease-out both;
+}
+
+.blood-request-modal {
+  width: min(100%, 34rem);
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  padding: clamp(1rem, 3vw, 1.4rem);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 1.4rem;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.11), rgba(255, 255, 255, 0.035)),
+    rgba(10, 29, 36, 0.62);
+  box-shadow:
+    0 28px 90px rgba(0, 0, 0, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(26px) saturate(155%);
+  -webkit-backdrop-filter: blur(26px) saturate(155%);
+  animation: blood-request-modal-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.blood-request-modal-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.blood-request-modal-header p {
+  color: var(--page-accent);
+  font-size: 0.68rem;
+  font-weight: 720;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.blood-request-modal-header h2 {
+  margin-top: 0.35rem;
+  color: var(--page-text);
+  font-size: clamp(1.35rem, 4vw, 1.75rem);
+  font-weight: 760;
+  letter-spacing: -0.035em;
+}
+
+.blood-request-modal-close {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--page-border);
+  border-radius: 9999px;
+  background: var(--page-surface);
+  color: var(--page-muted);
+}
+
+.blood-request-modal-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 1.15rem;
+}
+
+.blood-request-modal-summary > div,
+.blood-request-modal-location {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.8rem;
+  border: 1px solid var(--page-border);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--page-surface) 86%, transparent);
+}
+
+.blood-request-modal-summary svg,
+.blood-request-modal-location > svg {
+  flex: 0 0 auto;
+  margin-top: 0.12rem;
+  color: var(--page-accent);
+}
+
+.blood-request-modal-summary > div:first-child svg {
+  color: var(--page-emergency);
+}
+
+.blood-request-modal-summary span,
+.blood-request-modal-location span,
+.blood-request-modal-meta span {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.blood-request-modal-summary small,
+.blood-request-modal-location small,
+.blood-request-modal-meta small {
+  color: var(--page-muted);
+  font-size: 0.65rem;
+  font-weight: 680;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.blood-request-modal-summary strong,
+.blood-request-modal-location strong,
+.blood-request-modal-meta strong {
+  overflow-wrap: anywhere;
+  color: var(--page-text);
+  font-size: 0.78rem;
+  line-height: 1.45;
+}
+
+.blood-request-modal-location {
+  margin-top: 0.65rem;
+}
+
+.blood-request-modal-meta {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.65rem;
+}
+
+.blood-request-modal-meta > span {
+  padding: 0.75rem;
+  border-radius: 0.9rem;
+  background: color-mix(in srgb, var(--page-accent) 7%, var(--page-surface));
+}
+
+.blood-request-modal-contact {
+  margin-top: 1.15rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--page-border);
+}
+
+.blood-request-modal-contact > p:first-child {
+  color: var(--page-text);
+  font-size: 0.82rem;
+  font-weight: 680;
+}
+
+.blood-request-contact-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+}
+
+.blood-request-contact-option {
+  display: flex;
+  min-width: 0;
+  min-height: 3.55rem;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.75rem;
+  border: 1px solid var(--page-border);
+  border-radius: 1rem;
+  background: var(--page-surface);
+  color: var(--page-text);
+}
+
+.blood-request-contact-option > svg {
+  flex: 0 0 auto;
+}
+
+.blood-request-contact-option > span {
+  display: grid;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.blood-request-contact-option small {
+  color: var(--page-muted);
+  font-size: 0.65rem;
+}
+
+.blood-request-contact-option strong {
+  overflow: hidden;
+  font-size: 0.76rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blood-request-contact-option.is-phone > svg {
+  color: var(--page-accent);
+}
+
+.blood-request-contact-option.is-whatsapp > svg {
+  color: #25d366;
+}
+
+.blood-request-contact-unavailable {
+  margin-top: 0.65rem;
+  color: var(--page-muted);
+  font-size: 0.78rem;
+}
+
+@keyframes blood-request-backdrop-in {
+  from { opacity: 0; backdrop-filter: blur(0); }
+  to { opacity: 1; backdrop-filter: blur(20px) saturate(135%); }
+}
+
+@keyframes blood-request-modal-in {
+  from { opacity: 0; transform: translateY(1rem) scale(0.955); filter: blur(6px); }
+  to { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+}
+
+@keyframes blood-request-backdrop-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes blood-request-modal-out {
+  from { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+  to { opacity: 0; transform: translateY(0.65rem) scale(0.975); filter: blur(4px); }
+}
+
+.blood-request-modal-backdrop.is-closing {
+  animation: blood-request-backdrop-out 220ms ease-in both;
+}
+
+.blood-request-modal-backdrop.is-closing .blood-request-modal {
+  animation: blood-request-modal-out 220ms cubic-bezier(0.4, 0, 1, 1) both;
+}
+
+:root[data-theme='light'] .blood-request-modal {
+  border-color: rgba(255, 255, 255, 0.78);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.74), rgba(237, 247, 249, 0.54)),
+    rgba(255, 255, 255, 0.48);
+  box-shadow:
+    0 28px 90px rgba(15, 47, 68, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.blood-request-card-details {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.blood-request-card-details p {
+  display: flex;
+  min-width: 0;
+  align-items: flex-start;
+  gap: 0.65rem;
+  padding: 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--page-border) 72%, transparent);
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--page-surface) 82%, transparent);
+}
+
+.blood-request-card-details p > svg {
+  flex: 0 0 auto;
+  margin-top: 0.15rem;
+  color: var(--page-accent);
+}
+
+.blood-request-card-details p:first-child > svg {
+  color: var(--page-emergency);
+}
+
+.blood-request-card-details p > span {
+  display: grid;
+  min-width: 0;
+  gap: 0.15rem;
+}
+
+.blood-request-card-details strong {
+  overflow-wrap: anywhere;
+  color: var(--page-text);
+  font-size: 0.78rem;
+  font-weight: 610;
+  line-height: 1.45;
+}
+
+.blood-request-card-actions {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+.blood-request-contact,
+.blood-request-view {
+  display: inline-flex;
+  min-height: 2.75rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.65rem 0.85rem;
+  border-radius: 9999px;
+  font-size: 0.78rem;
+  font-weight: 660;
+  transition: border-color 160ms ease, background-color 160ms ease, transform 160ms ease;
+}
+
+.blood-request-contact {
+  border: 1px solid var(--page-border);
+  background: var(--page-surface);
+  color: var(--page-text);
+}
+
+.blood-request-view {
+  border: 1px solid var(--page-accent-strong);
+  background: var(--page-accent-strong);
+  color: #ffffff;
+}
+
+.blood-request-contact:hover,
+.blood-request-view:hover {
+  transform: translateY(-1px);
+  border-color: var(--page-accent);
+}
+
+.unified-search-panel {
+  padding: clamp(0.85rem, 2vw, 1.25rem);
+  border-radius: 1.25rem;
+}
+
+.unified-search-heading h2 {
+  color: var(--page-text);
+  font-size: 1.1rem;
+  font-weight: 720;
+}
+
+.unified-search-heading p {
+  margin-top: 0.35rem;
+  color: var(--page-muted);
+  font-size: 0.78rem;
+}
+
+.unified-search-toolbar {
+  margin-top: 0.8rem;
+}
+
+.unified-search-field {
+  display: block;
+}
+
+.unified-search-input {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem;
+  border: 1px solid var(--page-border);
+  border-radius: 1rem;
+  background: var(--page-surface);
+}
+
+.unified-search-input:focus-within {
+  border-color: var(--page-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--page-accent) 13%, transparent);
+}
+
+.unified-search-icon {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--page-accent) 13%, var(--page-surface));
+  color: var(--page-accent);
+}
+
+.unified-search-input input {
+  min-width: 0;
+  min-height: 2.55rem;
+  flex: 1;
+  padding: 0.45rem 0.65rem;
+  border: 0;
+  border-radius: 0.85rem;
+  background: color-mix(in srgb, var(--page-surface) 88%, var(--page-surface-raised));
+  color: var(--page-text);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.unified-search-clear {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--page-muted) 10%, transparent);
+  color: var(--page-muted);
+}
+
+.unified-filter-tray {
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--page-border) 72%, transparent);
+  border-radius: 1.2rem;
+  background: color-mix(in srgb, var(--page-surface) 82%, transparent);
+}
+
+.unified-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  color: var(--page-muted);
+  font-size: 0.68rem;
+  font-weight: 680;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.unified-filter-heading svg {
+  color: var(--page-accent);
+}
+
+.unified-filter-icons {
+  display: none;
+}
+
+.unified-active-filter {
+  display: none;
+}
+
+.unified-desktop-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.unified-desktop-filter-field {
+  display: grid;
+  gap: 0.45rem;
+  color: var(--page-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+}
+
+.unified-desktop-filter-field input {
+  width: 100%;
+  min-height: 2.7rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.8rem;
+  background: var(--page-surface);
+  color: var(--page-text);
+  font-size: 0.8rem;
+}
+
+.unified-search-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+
+.unified-action-button {
+  display: inline-flex;
+  min-height: 2.65rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--page-border);
+  border-radius: 9999px;
+  background: var(--page-surface-raised);
+  color: var(--page-text);
+  font-size: 0.78rem;
+  font-weight: 650;
+}
+
+.unified-primary-action {
+  border-color: color-mix(in srgb, var(--page-accent) 40%, var(--page-border));
+  background: color-mix(in srgb, var(--page-accent) 10%, var(--page-surface-raised));
+  color: var(--page-accent);
+}
+
 .hospital-filter-icons,
 .hospital-active-filter {
   display: none;
@@ -9336,6 +10175,131 @@ body {
   .directory-filter-panel button {
     min-width: 2.55rem;
     padding-inline: 0.7rem;
+  }
+
+  .unified-search-panel {
+    padding: 0.7rem !important;
+    border-radius: 1.35rem !important;
+  }
+
+  .unified-search-toolbar {
+    margin-top: 0;
+  }
+
+  .unified-search-input {
+    min-height: 3.55rem;
+    gap: 0.65rem;
+    padding: 0.55rem;
+    border-radius: 1.1rem;
+  }
+
+  .unified-search-icon {
+    width: 2.45rem;
+    height: 2.45rem;
+  }
+
+  .unified-search-input input {
+    min-width: 0;
+    flex: 1;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.85rem;
+  }
+
+  .unified-search-clear {
+    width: 2.25rem;
+    height: 2.25rem;
+  }
+
+  .unified-filter-tray {
+    margin-top: 0.65rem;
+    padding: 0.65rem;
+    border-radius: 1.2rem;
+  }
+
+  .unified-filter-heading {
+    margin-bottom: 0.55rem;
+  }
+
+  .unified-desktop-filter-grid {
+    display: none;
+  }
+
+  .unified-filter-icons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .unified-filter-icon {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: 1 1 0;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--page-border) 86%, transparent);
+    border-radius: 1.05rem;
+    background: var(--page-surface);
+    color: var(--page-accent);
+    box-shadow: 0 4px 14px rgba(8, 31, 27, 0.07);
+  }
+
+  .unified-filter-icon.is-active {
+    border-color: var(--page-accent);
+    background: color-mix(in srgb, var(--page-accent) 13%, var(--page-surface));
+  }
+
+  .unified-active-filter {
+    display: block;
+    margin-top: 0.65rem;
+  }
+
+  .unified-active-filter input {
+    display: block;
+    width: 100%;
+    min-height: 2.85rem;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--page-border);
+    border-radius: 1.05rem;
+    background: var(--page-surface);
+    color: var(--page-text);
+    font-size: 0.8rem;
+    animation: unified-filter-reveal 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes unified-filter-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-0.45rem) scaleY(0.96);
+      transform-origin: top center;
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+      transform-origin: top center;
+    }
+  }
+
+  .unified-search-actions {
+    margin-top: 0.65rem;
+  }
+
+  .unified-action-button {
+    width: 2.65rem;
+    height: 2.65rem;
+    min-height: 2.65rem;
+    padding: 0;
+    border-radius: 9999px;
+  }
+
+  .unified-action-button span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
   }
 
   .hospital-search-panel {
@@ -9579,6 +10543,28 @@ body {
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  .blood-request-card {
+    min-height: 10rem;
+    padding: 1rem;
+    border-radius: 1.15rem;
+  }
+
+  .blood-request-modal-backdrop {
+    padding: 0.75rem;
+  }
+
+  .blood-request-modal {
+    max-height: calc(100dvh - 1.5rem);
+    padding: 1rem;
+    border-radius: 1.2rem;
+  }
+
+  .blood-request-modal-summary,
+  .blood-request-modal-meta,
+  .blood-request-contact-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -9595,5 +10581,10 @@ body {
   .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
     a {
     transition: none;
+  }
+
+  .blood-request-modal-backdrop,
+  .blood-request-modal {
+    animation: none;
   }
 }

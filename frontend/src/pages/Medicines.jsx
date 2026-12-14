@@ -1,11 +1,12 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Clock3, Mail, MapPin, Phone, Search } from 'lucide-react'
+import { Clock3, Mail, MapPin, Phone } from 'lucide-react'
 import GlassCard from '../components/common/GlassCard'
 import SectionHeader from '../components/common/SectionHeader'
 import LoadingState from '../components/common/LoadingState'
 import ErrorState from '../components/common/ErrorState'
 import EmptyState from '../components/common/EmptyState'
+import DirectorySearchPanel from '../components/common/DirectorySearchPanel'
 import { searchMedicineAvailability } from '../services/api'
 import { useLanguage } from '../context/LanguageContext'
 
@@ -66,7 +67,7 @@ function Medicines() {
   }, [filters, page, reloadKey])
 
   const submitSearch = (event) => {
-    event.preventDefault()
+    event?.preventDefault()
     const nextFilters = { search: searchText.trim(), location: locationText.trim() }
     setFilters(nextFilters)
     const nextParams = new URLSearchParams()
@@ -85,39 +86,26 @@ function Medicines() {
         subtitle={t('medicineSearchDescription', 'Find medicines listed by verified pharmacies and contact the pharmacy to confirm current stock.')}
       />
 
-      <GlassCard className="p-4 sm:p-6">
-        <form onSubmit={submitSearch} className="grid gap-3 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_auto] md:items-end">
-          <label className="block text-sm font-medium text-[var(--page-text)]">
-            <span className="mb-2 block">{t('medicineNameLabel', 'Medicine name or generic')}</span>
-            <input
-              type="search"
-              value={searchText}
-              onChange={(event) => setSearchText(event.target.value)}
-              maxLength={120}
-              placeholder={t('medicineSearchPlaceholder', 'Search by medicine name')}
-              className="h-11 w-full rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)] px-3 text-sm text-[var(--page-text)] outline-none transition focus:border-[var(--page-accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--page-accent)_16%,transparent)]"
-            />
-          </label>
-          <label className="block text-sm font-medium text-[var(--page-text)]">
-            <span className="mb-2 block">{t('location', 'Location')}</span>
-            <input
-              type="search"
-              value={locationText}
-              onChange={(event) => setLocationText(event.target.value)}
-              maxLength={120}
-              placeholder={t('medicineLocationPlaceholder', 'Division, district or upazila')}
-              className="h-11 w-full rounded-xl border border-[var(--page-border)] bg-[var(--page-surface)] px-3 text-sm text-[var(--page-text)] outline-none transition focus:border-[var(--page-accent)] focus:ring-2 focus:ring-[color-mix(in_srgb,var(--page-accent)_16%,transparent)]"
-            />
-          </label>
-          <button type="submit" className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-[var(--page-text)] px-5 text-sm font-semibold text-white transition-colors hover:bg-[#343437] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--page-accent)] focus-visible:ring-offset-2">
-            <Search size={16} aria-hidden="true" />
-            {t('homeSearch', 'Search')}
-          </button>
-        </form>
-        <p className="mt-4 text-sm leading-6 text-[var(--page-muted)]">
-          {t('medicineAvailabilityNotice', 'Availability can change. Call the pharmacy before travelling. This directory does not provide prescriptions or medical advice.')}
-        </p>
-      </GlassCard>
+      <DirectorySearchPanel
+        searchValue={searchText}
+        onSearchChange={setSearchText}
+        searchLabel={t('medicineNameLabel', 'Medicine name or generic')}
+        searchPlaceholder={t('medicineSearchPlaceholder', 'Search by medicine name')}
+        filterOptions={[{ key: 'location', label: t('location', 'Location'), icon: MapPin }]}
+        filters={{ location: locationText }}
+        onFilterChange={(_, value) => setLocationText(value)}
+        onSearch={submitSearch}
+        onClear={() => {
+          setSearchText('')
+          setLocationText('')
+          setFilters({ search: '', location: '' })
+          setSearchParams({}, { replace: true })
+          setPage(1)
+        }}
+        actionLabel={t('homeSearch', 'Search')}
+        heading={t('medicineSearchTitle', 'Check medicine availability')}
+        description={t('medicineAvailabilityNotice', 'Availability can change. Call the pharmacy before travelling.')}
+      />
 
       {error && <ErrorState message={error} onRetry={() => setReloadKey((key) => key + 1)} />}
       {loading && <LoadingState label={t('medicineLoading', 'Loading medicine listings')} />}

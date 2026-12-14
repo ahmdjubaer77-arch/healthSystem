@@ -1,7 +1,6 @@
 import { motion } from 'framer-motion'
-import { Activity, HeartPulse, ShieldCheck, Stethoscope } from 'lucide-react'
+import { Activity, ArrowRight, HeartPulse, ShieldCheck, Stethoscope } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import GlassCard from '../common/GlassCard'
 
 function DoctorHero() {
   return (
@@ -9,50 +8,51 @@ function DoctorHero() {
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.35 }}
-      className="overflow-hidden rounded-[30px] border border-cyan-300/20 bg-[radial-gradient(circle_at_top_left,_rgba(34,211,238,0.18),rgba(15,23,42,0.72)_30%,rgba(15,23,42,1)_100%)] p-5 sm:p-6 lg:p-8"
+      className="doctor-hero"
     >
-      <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="max-w-2xl">
-          <div className="inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-400/10 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-cyan-100">
-            <Stethoscope size={12} />
-            trusted care
+      <div className="doctor-hero-main">
+        <div className="doctor-hero-copy">
+          <div className="doctor-hero-kicker">
+            <Stethoscope size={14} aria-hidden="true" />
+            <span>Trusted care</span>
           </div>
-          <h1 className="mt-4 text-3xl font-black tracking-[-0.06em] text-white sm:text-4xl">সঠিক চিকিৎসক খুঁজে নিন</h1>
-          <p className="mt-2 text-lg font-medium text-cyan-100">Find the Right Doctor</p>
-          <p className="mt-3 max-w-xl text-sm text-slate-200 sm:text-base">
+          <h1>সঠিক চিকিৎসক খুঁজে নিন</h1>
+          <p className="doctor-hero-english">Find the Right Doctor</p>
+          <p className="doctor-hero-description">
             আপনার প্রয়োজন অনুযায়ী বিশেষজ্ঞ চিকিৎসক ও স্বাস্থ্যসেবা প্রদানকারী খুঁজে নিন। Discover healthcare providers by specialty, location and hospital.
           </p>
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-3">
-          <div className="rounded-2xl border border-white/10 bg-slate-950/20 p-3 text-sm text-slate-200">
-            <div className="mb-2 flex items-center gap-2 text-cyan-100"><Stethoscope size={15} /> Specialists</div>
-            Trusted care pathways
+        <div className="doctor-hero-trust">
+          <div className="doctor-hero-trust-item">
+            <span className="doctor-hero-trust-icon"><Stethoscope size={17} aria-hidden="true" /></span>
+            <span><strong>Specialists</strong><small>Trusted care pathways</small></span>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-slate-950/20 p-3 text-sm text-slate-200">
-            <div className="mb-2 flex items-center gap-2 text-cyan-100"><HeartPulse size={15} /> Care</div>
-            Profiles reviewed before publication
+          <div className="doctor-hero-trust-item">
+            <span className="doctor-hero-trust-icon"><HeartPulse size={17} aria-hidden="true" /></span>
+            <span><strong>Reviewed care</strong><small>Profiles checked before publication</small></span>
           </div>
-          <div className="rounded-2xl border border-white/10 bg-slate-950/20 p-3 text-sm text-slate-200">
-            <div className="mb-2 flex items-center gap-2 text-cyan-100"><ShieldCheck size={15} /> Trust</div>
-            Credential review by administrators
+          <div className="doctor-hero-trust-item">
+            <span className="doctor-hero-trust-icon"><ShieldCheck size={17} aria-hidden="true" /></span>
+            <span><strong>Verified trust</strong><small>Credential review by administrators</small></span>
           </div>
         </div>
       </div>
 
-      <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        <Link to="/doctors" className="inline-flex items-center justify-center rounded-2xl border border-cyan-300/30 bg-cyan-400/10 px-4 py-3 text-sm font-semibold text-cyan-100 hover:bg-cyan-400/15">
-          Find doctors
+      <div className="doctor-hero-actions">
+        <Link to="/doctors" className="doctor-hero-primary">
+          <span>Find doctors</span>
+          <ArrowRight size={15} aria-hidden="true" />
         </Link>
-        <Link to="/providers" className="inline-flex items-center justify-center rounded-2xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-semibold text-white hover:bg-white/10">
+        <Link to="/providers" className="doctor-hero-secondary">
           Provider directory
         </Link>
-        <Link to="/emergency" className="inline-flex items-center justify-center rounded-2xl border border-red-300/30 bg-red-500/10 px-4 py-3 text-sm font-semibold text-red-100 hover:bg-red-500/15">
-          Need emergency care?
+        <Link to="/emergency" className="doctor-hero-emergency">
+          Need emergency care
         </Link>
-        <div className="inline-flex items-center justify-center gap-2 rounded-2xl border border-emerald-300/20 bg-emerald-500/10 px-4 py-3 text-sm font-semibold text-emerald-100">
-          <Activity size={14} />
-          Verified doctor directory
+        <div className="doctor-hero-status">
+          <Activity size={14} aria-hidden="true" />
+          <span>Verified directory</span>
         </div>
       </div>
     </motion.section>
