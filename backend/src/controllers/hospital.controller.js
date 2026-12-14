@@ -2,6 +2,7 @@ const mongoose = require('mongoose')
 const NearbyHospital = require('../models/NearbyHospital')
 const Provider = require('../models/Provider')
 const User = require('../models/User')
+const nearbyHospitalService = require('../services/nearby-hospital.service')
 
 const QUICK_ACCESS_CATEGORIES = new Set(['hospitals', 'blood', 'doctors', 'ambulance'])
 
@@ -153,13 +154,22 @@ async function getNearbyHospital(req, res, next) {
 
     const hospital = await NearbyHospital.findById(req.params.id, {
       name: 1,
+      nameBn: 1,
       address: 1,
+      area: 1,
       phone: 1,
+      website: 1,
+      openingHours: 1,
+      facilityCategory: 1,
       type: 1,
       services: 1,
       emergencyAvailable: 1,
+      emergencyStatusKnown: 1,
       operatingStatus: 1,
       verificationStatus: 1,
+      source: 1,
+      sourceId: 1,
+      sourceTags: 1,
       location: 1,
       lastUpdated: 1,
     }).lean()
@@ -184,13 +194,22 @@ async function getNearbyHospital(req, res, next) {
         hospital: {
           id: hospital._id.toString(),
           name: hospital.name,
-          address: hospital.address,
-          phone: hospital.phone,
-          type: hospital.type,
+          nameBn: hospital.nameBn || '',
+          address: hospital.address || '',
+          area: hospital.area || '',
+          phone: hospital.phone || '',
+          website: hospital.website || '',
+          openingHours: hospital.openingHours || '',
+          facilityCategory: hospital.facilityCategory || 'hospital',
+          type: hospital.type || 'Unknown',
           services: hospital.services || [],
           emergencyAvailable: Boolean(hospital.emergencyAvailable),
+          emergencyStatusKnown: Boolean(hospital.emergencyStatusKnown),
           operatingStatus: hospital.operatingStatus,
           verificationStatus: hospital.verificationStatus,
+          source: hospital.source || 'PLATFORM',
+          sourceId: hospital.sourceId || '',
+          sourceTags: hospital.sourceTags || {},
           coordinates: { latitude, longitude },
           distanceKm,
           lastUpdated: hospital.lastUpdated,
@@ -204,88 +223,37 @@ async function getNearbyHospital(req, res, next) {
 
 async function getNearbyHospitals(req, res, next) {
   try {
-    const lat = Number(req.query.lat)
-    const lng = Number(req.query.lng)
-    const radius = Number(req.query.radius || 10)
-    const searchTerm = String(req.query.q || '').trim()
-
-    if (!Number.isFinite(lat) || lat < -90 || lat > 90 || !Number.isFinite(lng) || lng < -180 || lng > 180) {
+    const rawLatitude = req.query.latitude ?? req.query.lat
+    const rawLongitude = req.query.longitude ?? req.query.lng
+    const rawRadius = req.query.radius === undefined ? '10' : req.query.radius
+    const rawSearch = req.query.q === undefined ? '' : req.query.q
+    if (typeof rawLatitude !== 'string' || !rawLatitude.trim() || typeof rawLongitude !== 'string' || !rawLongitude.trim()) {
       return res.status(400).json({ success: false, message: 'Valid latitude and longitude are required.' })
     }
-
-    if (!Number.isFinite(radius) || radius <= 0 || radius > 100) {
-      return res.status(400).json({ success: false, message: 'Radius must be between 0 and 100 kilometers.' })
+    const latitude = Number(rawLatitude)
+    const longitude = Number(rawLongitude)
+    const radiusKm = Number(rawRadius)
+    if (!Number.isFinite(latitude) || latitude < -90 || latitude > 90 || !Number.isFinite(longitude) || longitude < -180 || longitude > 180) {
+      return res.status(400).json({ success: false, message: 'Coordinates must be valid latitude/longitude values.' })
+    }
+    if (!Number.isFinite(radiusKm) || radiusKm < 1 || radiusKm > 50) {
+      return res.status(400).json({ success: false, message: 'Radius must be between 1 and 50 kilometers.' })
+    }
+    if (typeof rawSearch !== 'string' || rawSearch.trim().length > 120) {
+      return res.status(400).json({ success: false, message: 'Search text must be 120 characters or fewer.' })
     }
 
-    const query = {
-      location: {
-        $near: {
-          $geometry: { type: 'Point', coordinates: [lng, lat] },
-          $maxDistance: radius * 1000,
-        },
-      },
-    }
-
-    if (searchTerm) {
-      const escapedSearchTerm = searchTerm.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      const searchPattern = new RegExp(escapedSearchTerm, 'i')
-      query.$or = [
-        { name: searchPattern },
-        { address: searchPattern },
-        { area: searchPattern },
-        { services: searchPattern },
-      ]
-    }
-
-    const hospitals = await NearbyHospital.find(query, {
-      name: 1,
-      address: 1,
-      area: 1,
-      phone: 1,
-      type: 1,
-      services: 1,
-      emergencyAvailable: 1,
-      operatingStatus: 1,
-      verificationStatus: 1,
-      location: 1,
-      lastUpdated: 1,
-    }).lean()
-
-    const results = hospitals.map((hospital) => {
-      const [longitude, latitude] = hospital.location.coordinates
-      const earthRadiusKm = 6371
-      const latDifference = (latitude - lat) * (Math.PI / 180)
-      const lngDifference = (longitude - lng) * (Math.PI / 180)
-      const latOne = lat * (Math.PI / 180)
-      const latTwo = latitude * (Math.PI / 180)
-      const haversine =
-        Math.sin(latDifference / 2) ** 2 +
-        Math.cos(latOne) * Math.cos(latTwo) * Math.sin(lngDifference / 2) ** 2
-      const distanceKm = earthRadiusKm * 2 * Math.atan2(Math.sqrt(haversine), Math.sqrt(1 - haversine))
-
-      return {
-        id: hospital._id.toString(),
-        name: hospital.name,
-        address: hospital.address,
-        area: hospital.area || '',
-        phone: hospital.phone,
-        type: hospital.type,
-        services: hospital.services || [],
-        emergencyAvailable: Boolean(hospital.emergencyAvailable),
-        operatingStatus: hospital.operatingStatus,
-        verificationStatus: hospital.verificationStatus,
-        coordinates: { latitude, longitude },
-        distanceKm,
-        lastUpdated: hospital.lastUpdated,
-      }
+    const { hospitals, sourceStatus } = await nearbyHospitalService.findNearbyHospitals({
+      latitude,
+      longitude,
+      radiusKm,
+      searchTerm: rawSearch.trim(),
     })
-
-    results.sort((first, second) => first.distanceKm - second.distanceKm)
 
     return res.status(200).json({
       success: true,
       message: 'Nearby healthcare facilities retrieved successfully.',
-      data: { hospitals: results },
+      data: { hospitals, sourceStatus },
     })
   } catch (error) {
     next(error)

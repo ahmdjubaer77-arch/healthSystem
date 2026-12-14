@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState } from 'react'
 import { Navigate, Routes, Route, useLocation } from 'react-router-dom'
 import FloatingAssistant from './components/chat/FloatingAssistant'
 import Navbar from './components/layout/Navbar'
@@ -55,6 +55,7 @@ const NotFound = lazy(() => import('./pages/NotFound'))
 
 function App() {
   const location = useLocation()
+  const mainRef = useRef(null)
   const { accessToken, user } = useAuth()
   const isAdminUser = ['ADMIN', 'SUPER_ADMIN'].includes(user?.role)
   const isAdminRoute = location.pathname === '/admin' || location.pathname.startsWith('/admin/')
@@ -63,6 +64,90 @@ function App() {
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [location.pathname])
+
+  useEffect(() => {
+    const main = mainRef.current
+    if (!main || isAdminRoute) {
+      document.documentElement.classList.remove('scroll-reveal-ready')
+      return undefined
+    }
+
+    const revealSelector = 'section, article, .glass-panel, [class*="-card"], [class*="-panel"]'
+    const revealElements = new Set()
+    let intersectionObserver
+    let mutationObserver
+
+    const reveal = (element) => {
+      element.classList.add('is-scroll-reveal-visible')
+      intersectionObserver?.unobserve(element)
+    }
+
+    const prepareElement = (element) => {
+      if (
+        element.dataset.scrollReveal === 'true'
+        || element.closest('[aria-hidden="true"]')
+        || element.closest('[role="dialog"]')
+      ) return
+
+      element.dataset.scrollReveal = 'true'
+      element.classList.add('scroll-reveal')
+      const siblingIndex = element.parentElement
+        ? Array.from(element.parentElement.children).indexOf(element)
+        : 0
+      element.style.setProperty('--scroll-reveal-delay', `${Math.min(siblingIndex, 5) * 55}ms`)
+      element.style.setProperty('--scroll-reveal-x', siblingIndex % 2 === 0 ? '-2.25rem' : '2.25rem')
+      element.style.setProperty('--scroll-reveal-mobile-x', siblingIndex % 2 === 0 ? '-1.25rem' : '1.25rem')
+      revealElements.add(element)
+      intersectionObserver?.observe(element)
+    }
+
+    const prepareContent = (root = main) => {
+      root.querySelectorAll(revealSelector).forEach(prepareElement)
+    }
+
+    if (!('IntersectionObserver' in window)) {
+      prepareContent()
+      revealElements.forEach((element) => element.classList.add('is-scroll-reveal-visible'))
+      document.documentElement.classList.add('scroll-reveal-ready')
+      return undefined
+    }
+
+    intersectionObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) reveal(entry.target)
+      })
+    }, {
+      rootMargin: '0px 0px -8% 0px',
+      threshold: 0.08,
+    })
+
+    prepareContent()
+    document.documentElement.classList.add('scroll-reveal-ready')
+
+    mutationObserver = new MutationObserver((mutations) => {
+      mutations.forEach((mutation) => {
+        mutation.addedNodes.forEach((node) => {
+          if (!(node instanceof Element)) return
+          if (node.matches(revealSelector)) prepareElement(node)
+          prepareContent(node)
+        })
+      })
+    })
+    mutationObserver.observe(main, { childList: true, subtree: true })
+
+    return () => {
+      mutationObserver?.disconnect()
+      intersectionObserver?.disconnect()
+      document.documentElement.classList.remove('scroll-reveal-ready')
+      revealElements.forEach((element) => {
+        element.classList.remove('scroll-reveal', 'is-scroll-reveal-visible')
+        element.removeAttribute('data-scroll-reveal')
+        element.style.removeProperty('--scroll-reveal-delay')
+        element.style.removeProperty('--scroll-reveal-x')
+        element.style.removeProperty('--scroll-reveal-mobile-x')
+      })
+    }
+  }, [isAdminRoute, location.pathname])
 
   if (isAdminUser && !isAdminRoute && location.pathname !== '/register') {
     return <Navigate to="/admin" replace />
@@ -73,7 +158,7 @@ function App() {
       <div className="app-shell min-h-screen text-[var(--text-soft)]">
         <div className={`mx-auto max-w-[1440px] px-3 pb-10 pt-3 sm:px-5 lg:px-8 ${isAdminRoute ? 'admin-app-frame' : ''}`}>
           {!isAdminRoute && <Navbar />}
-          <main className={isAdminRoute ? 'admin-route-host' : 'mt-5'}>
+          <main ref={mainRef} className={isAdminRoute ? 'admin-route-host' : 'mt-5'}>
             <Suspense fallback={<div className="app-route-loading" role="status">Loading page…</div>}>
               <Routes location={location}>
                 <Route

@@ -1,7 +1,4 @@
-import {
-  nearbyHospitals,
-  homeServices,
-} from '../data/mockData'
+import { homeServices } from '../data/mockData'
 import { providerDirectory } from '../data/doctorMockData'
 import { createBearerHeaders } from '../utils/auth-headers'
 
@@ -1343,7 +1340,59 @@ export const getMedicalDocumentContent = async (accessToken, documentId) => {
 
 export const getHomeServices = async () => homeServices
 
-export const getNearbyHospitals = async () => nearbyHospitals
+export const getNearbyHospitals = async ({ latitude, longitude, radius = 10, search = '' }, options = {}) => {
+  if (!API_BASE_URL) throw new Error('Hospital service is not configured.')
+  const params = new URLSearchParams({
+    latitude: String(latitude),
+    longitude: String(longitude),
+    radius: String(radius),
+  })
+  if (search.trim()) params.set('q', search.trim())
+
+  const timeoutController = new AbortController()
+  const timeout = window.setTimeout(() => timeoutController.abort(), 30000)
+  const upstreamSignal = options.signal
+  const abortFromUpstream = () => timeoutController.abort()
+  if (upstreamSignal) {
+    if (upstreamSignal.aborted) timeoutController.abort()
+    else upstreamSignal.addEventListener('abort', abortFromUpstream, { once: true })
+  }
+
+  let response
+  let result
+  try {
+    response = await fetch(`${API_BASE_URL}/hospitals/nearby?${params.toString()}`, {
+      cache: 'no-store',
+      signal: timeoutController.signal,
+    })
+    result = await response.json()
+  } catch (error) {
+    if (error.name === 'AbortError') {
+      if (upstreamSignal?.aborted) throw error
+      throw new Error('The nearby hospital search timed out. Please try again.')
+    }
+    throw new Error('Unable to connect to the nearby hospital service.')
+  } finally {
+    window.clearTimeout(timeout)
+    upstreamSignal?.removeEventListener('abort', abortFromUpstream)
+  }
+
+  if (!response.ok || result?.success !== true) {
+    const statusMessages = {
+      400: result?.message || 'The location or radius is invalid.',
+      401: 'Authentication is required for this request.',
+      403: 'Access to nearby hospitals is forbidden.',
+      404: 'The nearby hospital service could not be found.',
+      429: 'Too many searches. Please wait before trying again.',
+      500: 'The hospital service encountered a server error.',
+    }
+    throw new Error(statusMessages[response.status] || result?.message || 'Unable to load nearby hospitals.')
+  }
+  if (!Array.isArray(result.data?.hospitals)) {
+    throw new Error('The hospital service returned invalid listing data.')
+  }
+  return result.data
+}
 
 export const getPublicHospitals = async (query = {}) => {
   if (!API_BASE_URL) throw new Error('Hospital service is not configured.')

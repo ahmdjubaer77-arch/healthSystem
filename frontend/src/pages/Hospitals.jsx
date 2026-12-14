@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import { MapPin } from 'lucide-react'
+import { MapPin, RotateCcw, Search } from 'lucide-react'
 import HospitalCard from '../components/hospitals/HospitalCard'
 import HospitalSearch from '../components/hospitals/HospitalSearch'
 import SectionHeader from '../components/common/SectionHeader'
@@ -69,9 +69,30 @@ function Hospitals() {
         onFilterChange={updateLocationFilter}
       />
 
-      <div className="flex items-center justify-between gap-3">
-        <div className="text-sm text-slate-300">{pagination.total} verified hospital result(s)</div>
-        <div className="flex gap-2"><button type="button" onClick={applyFilters} disabled={loading} className="rounded-full border border-cyan-300/30 bg-cyan-400/10 px-3 py-2 text-sm font-medium text-cyan-100 disabled:opacity-50">Search hospitals</button><button type="button" onClick={clearFilters} disabled={loading} className="rounded-full border border-white/10 px-3 py-2 text-sm text-slate-300 disabled:opacity-50">Clear</button></div>
+      <div className="hospital-result-toolbar flex items-center justify-between gap-3">
+        <div className="hospital-result-count text-sm text-slate-300">{pagination.total} verified hospital result(s)</div>
+        <div className="hospital-result-actions flex gap-2">
+          <button
+            type="button"
+            onClick={applyFilters}
+            disabled={loading}
+            className="hospital-action-button hospital-search-action"
+            aria-label="Search hospitals"
+          >
+            <Search size={16} aria-hidden="true" />
+            <span className="hospital-action-label">Search hospitals</span>
+          </button>
+          <button
+            type="button"
+            onClick={clearFilters}
+            disabled={loading}
+            className="hospital-action-button hospital-clear-action"
+            aria-label="Clear hospital filters"
+          >
+            <RotateCcw size={15} aria-hidden="true" />
+            <span className="hospital-action-label">Clear</span>
+          </button>
+        </div>
       </div>
 
       {loading ? (

@@ -6,27 +6,33 @@ import { useLanguage } from '../../context/LanguageContext'
 function BloodDonorCard({ donor }) {
   const { t } = useLanguage()
   const badgeVariant = donor.availability === 'AVAILABLE' ? 'success' : 'warning'
+  const location = [donor.location?.upazila, donor.location?.district].filter(Boolean).join(', ')
 
   return (
-    <GlassCard className="p-4 sm:p-5">
-      <div className="flex items-start justify-between gap-3">
-        <div>
-          <h3 className="text-lg font-semibold text-white">{t('homeDonorVerified', 'Verified donor')}</h3>
-          <p className="mt-1 text-sm text-cyan-100">{t('homeBloodGroup', 'Blood Group')}: {donor.bloodGroup}</p>
-        </div>
+    <GlassCard className="home-blood-card">
+      <div className="home-blood-card-top">
+        <h3 className="home-blood-card-title">{t('homeDonorVerified', 'Verified donor')}</h3>
         <StatusBadge label={t('available', 'Available')} variant={badgeVariant} />
       </div>
 
-      <div className="mt-4 rounded-2xl border border-white/10 bg-slate-950/20 p-3">
-        <div className="flex items-center gap-2 text-sm text-slate-200">
-          <MapPin size={14} className="text-cyan-200" />
-          {t('homeApproximate', 'Approx.')} {[donor.location?.upazila, donor.location?.district].filter(Boolean).join(', ') || t('homeLocationNotListed', 'Location not listed')}
+      <div className="home-blood-group">
+        <span>{t('homeBloodGroup', 'Blood Group')}</span>
+        <strong>{donor.bloodGroup}</strong>
+      </div>
+
+      <div className="home-blood-location">
+        <span className="home-blood-location-icon" aria-hidden="true">
+          <MapPin size={16} />
+        </span>
+        <div>
+          <span className="home-blood-location-label">{t('homeApproximate', 'Approx.')}</span>
+          <p>{location || t('homeLocationNotListed', 'Location not listed')}</p>
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3 text-xs text-slate-300">
-        <span className="flex items-center gap-1 text-emerald-300">
-          <ShieldCheck size={12} />
+      <div className="home-blood-card-footer">
+        <span>
+          <ShieldCheck size={14} aria-hidden="true" />
           {t('homeVerifiedListing', 'Verified listing')}
         </span>
       </div>

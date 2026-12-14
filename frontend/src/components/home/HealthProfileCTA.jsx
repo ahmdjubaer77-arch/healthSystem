@@ -1,10 +1,35 @@
-import { ArrowRight, ShieldCheck } from 'lucide-react'
+import { ArrowRight, Droplets, MapPin, ShieldCheck, UserRound } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import GlassCard from '../common/GlassCard'
 import { useLanguage } from '../../context/LanguageContext'
+import { useAuth } from '../../context/AuthContext'
 
 function HealthProfileCTA() {
   const { t } = useLanguage()
+  const { user } = useAuth()
+  const location = [user?.location?.area, user?.location?.district]
+    .filter(Boolean)
+    .join(', ')
+  const profileItems = [
+    {
+      key: 'name',
+      label: t('profileName', 'Name'),
+      value: user?.name,
+      icon: UserRound,
+    },
+    {
+      key: 'bloodGroup',
+      label: t('bloodGroup', 'Blood group'),
+      value: user?.bloodGroup,
+      icon: Droplets,
+    },
+    {
+      key: 'location',
+      label: t('location', 'Location'),
+      value: location,
+      icon: MapPin,
+    },
+  ].filter((item) => item.value)
 
   return (
     <section className="home-health-promo">
@@ -16,6 +41,22 @@ function HealthProfileCTA() {
             <p className="home-health-description">
               {t('homeHealthDescription', 'Keep your medical history, prescriptions, reports, doctor visits, and emergency contacts together.')}
             </p>
+            {profileItems.length > 0 && (
+              <div className="home-health-user-summary" aria-label={t('profileSummary', 'Available profile information')}>
+                {profileItems.map((item) => {
+                  const Icon = item.icon
+                  return (
+                    <div key={item.key} className="home-health-user-item">
+                      <Icon size={15} aria-hidden="true" />
+                      <span>
+                        <small>{item.label}</small>
+                        <strong>{item.value}</strong>
+                      </span>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
           </div>
 
           <div className="flex flex-col items-start gap-4">

@@ -130,6 +130,79 @@
   }
 }
 
+.hospital-action-button {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.55rem 0.85rem;
+  border: 1px solid var(--page-border);
+  border-radius: 9999px;
+  background: var(--page-surface-raised);
+  color: var(--page-text);
+  font-size: 0.78rem;
+  font-weight: 650;
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+.hospital-search-action {
+  border-color: color-mix(in srgb, var(--page-accent) 40%, var(--page-border));
+  background: color-mix(in srgb, var(--page-accent) 10%, var(--page-surface-raised));
+  color: var(--page-accent);
+}
+
+.hospital-action-button:hover:not(:disabled) {
+  border-color: var(--page-accent);
+  transform: translateY(-1px);
+}
+
+.hospital-action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+/* Premium scroll reveal: elements are revealed only when they enter the viewport. */
+html.scroll-reveal-ready .scroll-reveal:not(.is-scroll-reveal-visible) {
+  opacity: 0;
+  transform: translate(var(--scroll-reveal-x, -2.25rem), 1.35rem) scale(0.985);
+  filter: blur(4px);
+  will-change: opacity, transform, filter;
+}
+
+html.scroll-reveal-ready .scroll-reveal {
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-reveal-delay, 0ms),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-reveal-delay, 0ms),
+    filter 720ms cubic-bezier(0.22, 1, 0.36, 1) var(--scroll-reveal-delay, 0ms);
+}
+
+html.scroll-reveal-ready .scroll-reveal.is-scroll-reveal-visible {
+  opacity: 1;
+  transform: translate(0, 0) scale(1);
+  filter: none;
+  will-change: auto;
+}
+
+@media (max-width: 639px) {
+  html.scroll-reveal-ready .scroll-reveal:not(.is-scroll-reveal-visible) {
+    transform: translate(var(--scroll-reveal-mobile-x, -1.25rem), 0.85rem) scale(0.99);
+    filter: blur(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.scroll-reveal-ready .scroll-reveal,
+  html.scroll-reveal-ready .scroll-reveal:not(.is-scroll-reveal-visible),
+  html.scroll-reveal-ready .scroll-reveal.is-scroll-reveal-visible {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+    will-change: auto;
+  }
+}
+
 .ambulance-search-page input:focus-visible,
 .ambulance-search-page select:focus-visible {
   outline: none !important;
@@ -6032,6 +6105,63 @@ body {
   line-height: 1.65;
 }
 
+.home-health-user-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.home-health-user-item {
+  display: inline-flex;
+  min-width: 0;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0.8rem;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+}
+
+.home-health-user-item > svg {
+  flex: 0 0 auto;
+  color: #b6d9ce;
+}
+
+.home-health-user-item > span {
+  display: grid;
+  min-width: 0;
+  gap: 0.12rem;
+}
+
+.home-health-user-item small {
+  color: #a9a9ae;
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.home-health-user-item strong {
+  overflow: hidden;
+  max-width: 16rem;
+  font-size: 0.75rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+:root[data-theme='light'] .home-health-user-item {
+  border-color: var(--page-border);
+  background: rgba(255, 255, 255, 0.72);
+  color: var(--page-text);
+}
+
+:root[data-theme='light'] .home-health-user-item small {
+  color: var(--page-muted);
+}
+
 .home-health-link {
   display: inline-flex;
   align-items: center;
@@ -6064,25 +6194,193 @@ body {
 }
 
 .home-blood-section {
-  padding: 1.25rem;
+  padding: clamp(1.1rem, 2.2vw, 1.5rem);
 }
 
-.home-blood-section > div:first-child {
-  margin-bottom: 0.8rem;
+.home-blood-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.home-blood-intro {
+  min-width: 0;
+}
+
+.home-blood-section .home-section-title {
+  margin-top: 0.35rem;
 }
 
 .home-blood-section .home-section-description {
+  max-width: 28rem;
   margin-top: 0.35rem;
   font-size: 0.78rem;
 }
 
-.home-blood-section > .home-section-link {
+.home-blood-action {
+  display: inline-flex;
   min-height: 2.3rem;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
   padding: 0.5rem 0.8rem;
+  border: 1px solid var(--page-accent-strong);
+  border-radius: 9999px;
+  background: var(--page-accent-strong);
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 680;
+  transition: background-color 160ms ease, border-color 160ms ease;
 }
 
-.home-blood-section > .mt-5 {
-  margin-top: 0.85rem;
+.home-blood-action:hover {
+  border-color: var(--page-accent);
+  background: var(--page-accent);
+  color: #102c27;
+}
+
+:root[data-theme='dark'] .home-blood-action {
+  border-color: #f5f5f7;
+  background: #f5f5f7;
+  color: #000000;
+}
+
+:root[data-theme='dark'] .home-blood-action:hover {
+  border-color: #d7d7da;
+  background: #d7d7da;
+  color: #000000;
+}
+
+.home-blood-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: stretch;
+  gap: 0.8rem;
+  margin-top: 1rem;
+}
+
+.home-blood-grid > .home-feedback {
+  grid-column: 1 / -1;
+  margin-top: 0;
+}
+
+.home-page .home-blood-card {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 1rem;
+  border-color: var(--page-border);
+  border-radius: 0.95rem;
+  background: var(--page-surface);
+  box-shadow: none;
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.home-page .home-blood-card:hover {
+  border-color: color-mix(in srgb, var(--page-accent) 48%, var(--page-border));
+  box-shadow: 0 7px 18px rgba(23, 53, 47, 0.07);
+}
+
+.home-blood-card-top {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.home-blood-card-title {
+  color: var(--page-text);
+  font-size: 0.86rem;
+  font-weight: 680;
+}
+
+.home-blood-card-top > span {
+  flex: 0 0 auto;
+  border-color: color-mix(in srgb, var(--page-accent) 34%, transparent);
+  background: color-mix(in srgb, var(--page-accent) 12%, var(--page-surface));
+  color: var(--page-accent);
+  font-size: 0.68rem;
+  letter-spacing: 0;
+}
+
+.home-blood-group {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.6rem;
+  margin-top: 0.8rem;
+}
+
+.home-blood-group > span {
+  color: var(--page-muted);
+  font-size: 0.7rem;
+}
+
+.home-blood-group > strong {
+  color: var(--page-emergency);
+  font-size: 1.4rem;
+  font-weight: 720;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.home-blood-location {
+  display: flex;
+  min-height: 3.8rem;
+  align-items: center;
+  gap: 0.65rem;
+  margin-top: 0.75rem;
+  padding: 0.65rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.75rem;
+  background: var(--page-surface-raised);
+}
+
+.home-blood-location-icon {
+  display: grid;
+  width: 2rem;
+  height: 2rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.6rem;
+  background: color-mix(in srgb, var(--page-accent) 12%, var(--page-surface));
+  color: var(--page-accent);
+}
+
+.home-blood-location-label {
+  color: var(--page-muted);
+  font-size: 0.64rem;
+}
+
+.home-blood-location p {
+  color: var(--page-text);
+  font-size: 0.72rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.home-blood-card-footer {
+  display: flex;
+  align-items: center;
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--page-border);
+}
+
+.home-blood-card-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--page-accent);
+  font-size: 0.68rem;
+  font-weight: 620;
+}
+
+.home-blood-card-footer svg {
+  flex: 0 0 auto;
 }
 
 .home-doctor-link {
@@ -6163,6 +6461,11 @@ body {
   }
 
   .home-emergency-heading {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .home-blood-header {
     align-items: flex-start;
     flex-direction: column;
   }
@@ -8735,5 +9038,562 @@ body {
     width: 100%;
     max-width: 100%;
     min-width: 0;
+  }
+}
+
+/* Shared route polish: keep every public page visually consistent without
+   changing the page-specific layouts or component behavior. */
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page) {
+  width: min(100%, 76rem);
+  margin-inline: auto;
+  padding-block: clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  > .space-y-6 {
+  --tw-space-y-reverse: 0;
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  .glass-panel {
+  border-radius: 1.35rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  .glass-panel:hover {
+  border-color: color-mix(in srgb, var(--page-accent) 32%, var(--page-border));
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  .mb-6.max-w-2xl {
+  max-width: 48rem;
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  .mb-6.max-w-2xl h2 {
+  font-size: clamp(1.65rem, 4vw, 2.35rem);
+  line-height: 1.12;
+  letter-spacing: -0.035em;
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  .mb-6.max-w-2xl p:last-child {
+  max-width: 44rem;
+  line-height: 1.7;
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  input:not([type='checkbox']):not([type='radio']),
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  textarea,
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  select {
+  min-height: 2.75rem;
+  border-radius: 0.85rem;
+  transition: border-color 160ms ease, box-shadow 160ms ease, background-color 160ms ease;
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  input:not([type='checkbox']):not([type='radio']):focus-visible,
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  textarea:focus-visible,
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  select:focus-visible {
+  border-color: var(--page-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--page-accent) 16%, transparent);
+  outline: none;
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  button:not(:disabled),
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  a[class*='rounded'] {
+  transition: border-color 160ms ease, background-color 160ms ease, color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  button:not(:disabled):active,
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  a[class*='rounded']:active {
+  transform: translateY(1px);
+}
+
+.app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+  [class*='overflow-x-auto'] {
+  scrollbar-width: thin;
+  -webkit-overflow-scrolling: touch;
+}
+
+.hospital-search-panel {
+  padding: clamp(0.85rem, 2vw, 1.25rem);
+  border-radius: 1.25rem;
+  background: color-mix(in srgb, var(--page-surface-raised) 94%, var(--page-surface));
+}
+
+.hospital-search-toolbar {
+  padding: 0.15rem;
+}
+
+.hospital-search-field,
+.hospital-filter-field {
+  display: block;
+  min-width: 0;
+}
+
+.hospital-search-input {
+  display: flex;
+  min-height: 3.75rem;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 0.55rem;
+  border: 1px solid var(--page-border);
+  border-radius: 1rem;
+  background: var(--page-surface);
+  transition: border-color 160ms ease, box-shadow 160ms ease;
+}
+
+.hospital-search-input:focus-within {
+  border-color: var(--page-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--page-accent) 13%, transparent);
+}
+
+.hospital-search-icon {
+  display: grid;
+  width: 2.55rem;
+  height: 2.55rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 0.8rem;
+  background: color-mix(in srgb, var(--page-accent) 13%, var(--page-surface));
+  color: var(--page-accent);
+}
+
+.hospital-search-input input {
+  min-width: 0;
+  min-height: 2.55rem;
+  flex: 1;
+  padding: 0 0.25rem;
+  border: 0;
+  background: transparent;
+  color: var(--page-text);
+  font-size: 0.84rem;
+  outline: none;
+}
+
+.hospital-search-input input::placeholder {
+  color: var(--page-muted);
+  opacity: 0.82;
+}
+
+.hospital-search-clear {
+  display: grid;
+  width: 2.35rem;
+  height: 2.35rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 0;
+  border-radius: 0.7rem;
+  background: color-mix(in srgb, var(--page-muted) 10%, transparent);
+  color: var(--page-muted);
+}
+
+.hospital-filter-tray {
+  margin-top: 0.8rem;
+  padding: 0.8rem;
+  border: 1px solid color-mix(in srgb, var(--page-border) 72%, transparent);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--page-surface) 82%, transparent);
+}
+
+.hospital-filter-heading {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-bottom: 0.65rem;
+  color: var(--page-muted);
+  font-size: 0.68rem;
+  font-weight: 680;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.hospital-filter-heading svg {
+  color: var(--page-accent);
+}
+
+.hospital-filter-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+
+.hospital-filter-field input {
+  width: 100%;
+  min-height: 2.7rem;
+  padding-inline: 0.9rem;
+  border: 1px solid var(--page-border);
+  border-radius: 0.8rem;
+  background: var(--page-surface);
+  color: var(--page-text);
+  font-size: 0.8rem;
+}
+
+.hospital-filter-icon {
+  display: none;
+}
+
+.hospital-filter-icons,
+.hospital-active-filter {
+  display: none;
+}
+
+.hospital-filter-field input:focus {
+  border-color: var(--page-accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--page-accent) 11%, transparent);
+  outline: none;
+}
+
+@media (max-width: 639px) {
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page) {
+    padding-block: 1.1rem 1.75rem;
+  }
+
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    .glass-panel {
+    border-radius: 1.1rem;
+  }
+
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    .mb-6.max-w-2xl h2 {
+    font-size: 1.55rem;
+  }
+
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    [class*='grid-cols-['] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .directory-search-panel,
+  .directory-filter-panel {
+    padding: 0.75rem !important;
+    border-radius: 1rem !important;
+  }
+
+  .directory-panel-heading,
+  .directory-filter-note {
+    display: none !important;
+  }
+
+  .directory-search-grid,
+  .directory-filter-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+
+  .directory-search-grid > label:first-child,
+  .directory-search-grid > label:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  .directory-field-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .directory-search-panel input,
+  .directory-filter-panel input,
+  .directory-filter-panel [role='combobox'],
+  .directory-filter-panel button,
+  .directory-search-panel button {
+    min-height: 2.55rem;
+  }
+
+  .directory-search-panel input,
+  .directory-filter-panel input,
+  .directory-filter-panel [role='combobox'] {
+    padding-block: 0.55rem;
+    font-size: 0.8rem;
+  }
+
+  .directory-search-panel [class*='rounded-2xl'],
+  .directory-filter-panel [class*='rounded-2xl'] {
+    border-radius: 0.75rem;
+  }
+
+  .directory-search-panel .directory-button-label,
+  .directory-filter-panel .directory-button-label {
+    display: none;
+  }
+
+  .directory-search-panel button,
+  .directory-filter-panel button {
+    min-width: 2.55rem;
+    padding-inline: 0.7rem;
+  }
+
+  .hospital-search-panel {
+    padding: 0.7rem !important;
+    border-color: color-mix(in srgb, var(--page-border) 78%, transparent) !important;
+    border-radius: 1.35rem !important;
+    background: color-mix(in srgb, var(--page-surface-raised) 94%, var(--page-surface)) !important;
+    box-shadow: 0 10px 28px rgba(8, 31, 27, 0.08) !important;
+  }
+
+  .hospital-filter-grid {
+    gap: 0.45rem;
+  }
+
+  .hospital-search-toolbar {
+    padding: 0.15rem;
+  }
+
+  .hospital-search-field {
+    display: block;
+  }
+
+  .hospital-search-field,
+  .hospital-filter-field {
+    min-width: 0;
+  }
+
+  .hospital-search-input {
+    display: flex;
+    min-height: 3.55rem;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem;
+    border-color: color-mix(in srgb, var(--page-border) 84%, transparent);
+    border-radius: 1.1rem;
+    background: var(--page-surface);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
+  }
+
+  .hospital-search-input:focus-within {
+    border-color: var(--page-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--page-accent) 13%, transparent);
+  }
+
+  .hospital-search-input svg {
+    width: 1.15rem;
+    height: 1.15rem;
+  }
+
+  .hospital-search-icon {
+    display: grid;
+    width: 2.45rem;
+    height: 2.45rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--page-accent) 13%, var(--page-surface));
+    color: var(--page-accent);
+  }
+
+  .hospital-search-input input,
+  .hospital-filter-field input {
+    min-height: 2.55rem;
+    border: 0;
+    background: transparent;
+    font-size: 0.78rem;
+  }
+
+  .hospital-search-input input {
+    min-width: 0;
+    flex: 1;
+    padding: 0.45rem 0.65rem;
+    border-radius: 0.85rem;
+    background: color-mix(in srgb, var(--page-surface) 88%, var(--page-surface-raised));
+  }
+
+  .hospital-search-clear {
+    display: grid;
+    width: 2.25rem;
+    height: 2.25rem;
+    flex: 0 0 auto;
+    place-items: center;
+    border: 0;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--page-muted) 10%, transparent);
+    color: var(--page-muted);
+  }
+
+  .hospital-filter-tray {
+    margin-top: 0.65rem;
+    padding: 0.65rem;
+    border: 1px solid color-mix(in srgb, var(--page-border) 72%, transparent);
+    border-radius: 1.2rem;
+    background: color-mix(in srgb, var(--page-surface) 82%, transparent);
+  }
+
+  .hospital-desktop-filter-grid {
+    display: none;
+  }
+
+  .hospital-filter-icons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem;
+  }
+
+  .hospital-filter-icon {
+    display: grid;
+    width: 2.65rem;
+    height: 2.65rem;
+    flex: 1 1 0;
+    place-items: center;
+    border: 1px solid color-mix(in srgb, var(--page-border) 86%, transparent);
+    border-radius: 1.05rem;
+    background: var(--page-surface);
+    color: var(--page-accent);
+    box-shadow: 0 4px 14px rgba(8, 31, 27, 0.07);
+  }
+
+  .hospital-filter-icon.is-active {
+    border-color: var(--page-accent);
+    background: color-mix(in srgb, var(--page-accent) 13%, var(--page-surface));
+  }
+
+  .hospital-active-filter {
+    display: block;
+    margin-top: 0.65rem;
+  }
+
+  .hospital-active-filter input {
+    display: block;
+    width: 100%;
+    min-height: 2.85rem;
+    padding-inline: 0.9rem;
+    border: 1px solid var(--page-border);
+    border-radius: 1.05rem;
+    background: var(--page-surface);
+    color: var(--page-text);
+    font-size: 0.8rem;
+    animation: hospital-filter-reveal 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  @keyframes hospital-filter-reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-0.45rem) scaleY(0.96);
+      transform-origin: top center;
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scaleY(1);
+      transform-origin: top center;
+    }
+  }
+
+  .hospital-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin-bottom: 0.55rem;
+    color: var(--page-muted);
+    font-size: 0.68rem;
+    font-weight: 680;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .hospital-filter-heading svg {
+    color: var(--page-accent);
+  }
+
+  .hospital-filter-field input {
+    padding-inline: 0.85rem;
+    border: 1px solid color-mix(in srgb, var(--page-border) 84%, transparent);
+    border-radius: 0.75rem;
+    background: var(--page-surface);
+  }
+
+  .hospital-filter-field input:focus {
+    border-color: var(--page-accent);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--page-accent) 11%, transparent);
+  }
+
+  .hospital-search-input input::placeholder,
+  .hospital-filter-field input::placeholder {
+    color: var(--page-muted);
+    opacity: 0.82;
+  }
+
+  .hospital-result-toolbar {
+    gap: 0.75rem;
+  }
+
+  .hospital-result-count {
+    min-width: 0;
+    font-size: 0.72rem;
+    line-height: 1.35;
+  }
+
+  .hospital-result-actions {
+    flex: 0 0 auto;
+    gap: 0.45rem;
+  }
+
+  .hospital-action-button {
+    display: inline-flex;
+    width: 2.65rem;
+    height: 2.65rem;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    border: 1px solid var(--page-border);
+    border-radius: 0.85rem;
+    background: var(--page-surface-raised);
+    color: var(--page-text);
+    box-shadow: 0 4px 14px rgba(8, 31, 27, 0.08);
+  }
+
+  .hospital-action-button svg {
+    width: 1.05rem;
+    height: 1.05rem;
+  }
+
+  .hospital-search-action {
+    border-color: color-mix(in srgb, var(--page-accent) 42%, var(--page-border));
+    background: color-mix(in srgb, var(--page-accent) 11%, var(--page-surface-raised));
+    color: var(--page-accent);
+  }
+
+  .hospital-clear-action {
+    color: var(--page-muted);
+  }
+
+  .hospital-action-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    .glass-panel,
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    input,
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    textarea,
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    select,
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    button,
+  .app-shell > div > main > div:not(.admin-route-host):not(.home-page):not(.health-page):not(.login-page)
+    a {
+    transition: none;
   }
 }

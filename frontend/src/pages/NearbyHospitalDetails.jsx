@@ -10,6 +10,15 @@ function formatDistance(distanceKm) {
   return `${distanceKm.toFixed(1)} km away`
 }
 
+function safeWebsite(value) {
+  try {
+    const url = new URL(value)
+    return ['http:', 'https:'].includes(url.protocol) ? url.href : ''
+  } catch {
+    return ''
+  }
+}
+
 function NearbyHospitalDetails() {
   const { id } = useParams()
   const [searchParams] = useSearchParams()
@@ -19,26 +28,30 @@ function NearbyHospitalDetails() {
 
   useEffect(() => {
     let active = true
+    const controller = new AbortController()
+    const timeout = window.setTimeout(() => controller.abort(), 15000)
     const loadHospital = async () => {
       try {
         const params = new URLSearchParams(searchParams)
-        const response = await fetch(`${API_BASE_URL}/hospitals/${id}?${params.toString()}`)
+        const response = await fetch(`${API_BASE_URL}/hospitals/${id}?${params.toString()}`, { signal: controller.signal })
         const result = await response.json()
-        if (!response.ok || !result.success) throw new Error('Unable to load hospital details.')
-        if (active) {
-          setHospital(result.data.hospital)
-          setLoading(false)
-        }
-      } catch {
-        if (active) {
-          setError('Hospital details are temporarily unavailable.')
-          setLoading(false)
-        }
+        if (!response.ok || !result.success) throw new Error(result.message || 'Unable to load hospital details.')
+        if (active) setHospital(result.data.hospital)
+      } catch (requestError) {
+        if (active && requestError.name !== 'AbortError') setError(requestError.message || 'Hospital details are temporarily unavailable.')
+        else if (active) setError('Hospital details request timed out. Please try again.')
+      } finally {
+        window.clearTimeout(timeout)
+        if (active) setLoading(false)
       }
     }
     loadHospital()
-    return () => { active = false }
-  }, [id])
+    return () => {
+      active = false
+      controller.abort()
+      window.clearTimeout(timeout)
+    }
+  }, [id, searchParams])
 
   if (loading) return <GlassCard className="p-8 text-center text-slate-300">Loading hospital details...</GlassCard>
   if (error || !hospital) return <GlassCard className="p-8 text-center text-rose-100">{error}</GlassCard>
@@ -51,10 +64,11 @@ function NearbyHospitalDetails() {
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-100/80">Nearby facility</p>
             <h1 className="mt-2 text-3xl font-bold text-white">{hospital.name}</h1>
-            <p className="mt-2 text-sm text-slate-300">{hospital.type} facility</p>
+            {hospital.nameBn && <p lang="bn" className="mt-2 text-sm text-slate-300">{hospital.nameBn}</p>}
+            <p className="mt-2 text-sm text-slate-300">{hospital.facilityCategory || 'Facility type not available'} • {hospital.type || 'Ownership not available'}</p>
           </div>
           <div className="flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-400/10 px-3 py-2 text-xs font-medium text-emerald-100">
-            <ShieldCheck size={14} /> {hospital.verificationStatus === 'VERIFIED' ? 'Verified' : 'Verification pending'}
+            <ShieldCheck size={14} /> {hospital.source === 'OSM' ? 'OpenStreetMap • Community-mapped, unverified' : hospital.verificationStatus === 'VERIFIED' ? 'Verified platform record' : 'Platform record • Unverified'}
           </div>
         </div>
       </GlassCard>
@@ -69,18 +83,19 @@ function NearbyHospitalDetails() {
           <GlassCard className="p-5 sm:p-6">
             <div className="flex items-center gap-3"><MapPin size={18} className="text-cyan-200" /><h2 className="text-xl font-bold text-white">Facility information</h2></div>
             <div className="mt-5 space-y-4 text-sm text-slate-300">
-              <p className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-cyan-200" />{hospital.address}</p>
-              <p className="flex items-center gap-2"><Phone size={15} className="text-cyan-200" />{hospital.phone || 'Phone not listed'}</p>
-              <p className="flex items-center gap-2"><Clock3 size={15} className="text-cyan-200" />{hospital.operatingStatus}</p>
+              <p className="flex items-start gap-2"><MapPin size={15} className="mt-0.5 shrink-0 text-cyan-200" />{hospital.address || 'Address not available'}</p>
+              <p className="flex items-center gap-2"><Phone size={15} className="text-cyan-200" />{hospital.phone || 'Not available'}</p>
+              <p className="flex items-center gap-2"><Clock3 size={15} className="text-cyan-200" />{hospital.openingHours || 'Opening hours not available'}</p>
               <p className="flex items-center gap-2"><Building2 size={15} className="text-cyan-200" />{formatDistance(hospital.distanceKm)}</p>
+              {safeWebsite(hospital.website) && <p><a href={safeWebsite(hospital.website)} target="_blank" rel="noreferrer" className="text-cyan-100 underline">Website (source data)</a></p>}
             </div>
             <div className="mt-5 grid gap-2">
-              <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/20 p-3"><span className="text-slate-300">Emergency</span><span className="font-semibold text-emerald-300">{hospital.emergencyAvailable ? 'Available' : 'Not listed'}</span></div>
-              <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/20 p-3"><span className="text-slate-300">Services</span><span className="text-right text-sm text-slate-200">{hospital.services.length ? hospital.services.join(', ') : 'Not listed'}</span></div>
+              <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/20 p-3"><span className="text-slate-300">Emergency</span><span className="font-semibold text-emerald-300">{hospital.source === 'OSM' && hospital.emergencyStatusKnown ? `OSM tag: ${hospital.emergencyAvailable ? 'yes' : 'no'} (unverified)` : hospital.source !== 'OSM' && hospital.verificationStatus === 'VERIFIED' && hospital.emergencyStatusKnown ? (hospital.emergencyAvailable ? 'Available' : 'Not available') : 'Not available'}</span></div>
+              <div className="flex items-center justify-between rounded-2xl border border-white/10 bg-slate-950/20 p-3"><span className="text-slate-300">Services</span><span className="text-right text-sm text-slate-200">{hospital.services?.length ? hospital.services.join(', ') : 'Not available'}</span></div>
             </div>
           </GlassCard>
           <div className="flex flex-wrap gap-3">
-            <a href={`tel:${hospital.phone}`} className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-4 py-2.5 text-sm text-cyan-100"><Phone size={15} /> Call</a>
+            {hospital.phone && <a href={`tel:${hospital.phone}`} className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-4 py-2.5 text-sm text-cyan-100"><Phone size={15} /> Call Now</a>}
             <a href={`https://www.openstreetmap.org/?mlat=${hospital.coordinates.latitude}&mlon=${hospital.coordinates.longitude}#map=14/${hospital.coordinates.latitude}/${hospital.coordinates.longitude}`} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm text-slate-100"><Navigation size={15} /> Directions</a>
           </div>
         </div>

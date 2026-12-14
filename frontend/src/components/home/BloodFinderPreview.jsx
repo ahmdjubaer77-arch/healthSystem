@@ -27,18 +27,20 @@ function BloodFinderPreview() {
   }, [reloadKey])
 
   return (
-    <section className="home-blood-section">
-      <div className="mb-6">
-        <p className="home-section-kicker">{t('homeBloodKicker', 'Blood support')}</p>
-        <h2 className="home-section-title">{t('homeBloodTitle', 'Find a blood donor')}</h2>
-        <p className="home-section-description">{t('homeBloodDescription', 'Search registered donor listings by blood group and location.')}</p>
-      </div>
+    <section className="home-blood-section" aria-labelledby="home-blood-title">
+      <header className="home-blood-header">
+        <div className="home-blood-intro">
+          <p className="home-section-kicker">{t('homeBloodKicker', 'Blood support')}</p>
+          <h2 id="home-blood-title" className="home-section-title">{t('homeBloodTitle', 'Find a blood donor')}</h2>
+          <p className="home-section-description">{t('homeBloodDescription', 'Search registered donor listings by blood group and location.')}</p>
+        </div>
 
-      <Link to="/blood" className="home-section-link">
-        {t('homeBrowseDonors', 'Find donors')} <ArrowRight size={15} />
-      </Link>
+        <Link to="/blood" className="home-blood-action">
+          {t('homeBrowseDonors', 'Find donors')} <ArrowRight size={15} aria-hidden="true" />
+        </Link>
+      </header>
 
-      <div className="mt-5 grid gap-4 lg:grid-cols-3">
+      <div className="home-blood-grid">
         {loading && <p role="status" className="home-feedback">{t('homeLoading', 'Loading donor listings…')}</p>}
         {!loading && error && (
           <div role="alert" className="home-feedback home-feedback-error">
