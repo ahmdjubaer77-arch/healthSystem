@@ -332,7 +332,7 @@
   .medicine-cover-viewport {
     width: 100%;
     max-width: 19rem;
-    height: 10.5rem;
+    height: 6rem;
   }
 }
 
@@ -442,6 +442,10 @@
   font-size: 0.68rem;
   font-weight: 660;
   text-align: center;
+}
+
+.arogga-order-button-label-short {
+  display: none;
 }
 
 .arogga-order-button {
@@ -690,7 +694,8 @@
   }
 
   .medicine-catalogue-grid {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
   }
 
   .medicine-catalogue-toolbar {
@@ -707,16 +712,87 @@
   }
 
   .medicine-catalogue-card {
-    border-radius: 1.1rem;
+    border-radius: 0.75rem;
   }
 
   .medicine-catalogue-card-body {
     min-height: 0;
-    padding: 1rem;
+    padding: 0.65rem;
+  }
+
+  .medicine-catalogue-category {
+    font-size: 0.52rem;
+  }
+
+  .medicine-catalogue-name {
+    margin-top: 0.16rem;
+    font-size: 0.82rem;
+    line-height: 1.22;
+  }
+
+  .medicine-catalogue-generic {
+    margin-top: 0.12rem;
+    font-size: 0.62rem;
+  }
+
+  .medicine-catalogue-facts {
+    gap: 0.22rem;
+    margin-top: 0.42rem;
+  }
+
+  .medicine-catalogue-facts > span {
+    gap: 0.28rem;
+    font-size: 0.58rem;
+  }
+
+  .medicine-catalogue-facts svg {
+    width: 0.62rem;
+    height: 0.62rem;
+  }
+
+  .medicine-catalogue-card-footer {
+    gap: 0.42rem;
+    padding-top: 0.5rem;
+  }
+
+  .medicine-catalogue-card-footer strong {
+    font-size: 0.88rem;
+  }
+
+  .medicine-catalogue-card-footer > div:first-child > span,
+  .medicine-catalogue-card-footer small {
+    font-size: 0.56rem;
   }
 
   .medicine-catalogue-actions {
-    grid-template-columns: minmax(0, 1fr);
+    gap: 0.32rem;
+  }
+
+  .medicine-catalogue-details-link,
+  .medicine-catalogue-actions .arogga-order-button {
+    min-height: 1.55rem;
+    padding: 0.22rem 0.28rem;
+    font-size: 0.54rem;
+    line-height: 1;
+    white-space: nowrap;
+  }
+
+  .medicine-catalogue-actions .arogga-order-button svg {
+    width: 0.56rem;
+    height: 0.56rem;
+  }
+
+  .medicine-catalogue-actions .arogga-order-button-label-full {
+    display: none;
+  }
+
+  .medicine-catalogue-actions .arogga-order-button-label-short {
+    display: inline;
+  }
+
+  .medicine-catalogue-image > svg {
+    width: 1.1rem;
+    height: 1.1rem;
   }
 
   .medicine-catalogue-pagination {

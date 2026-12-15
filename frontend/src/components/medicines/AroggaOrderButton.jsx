@@ -6,6 +6,16 @@ function AroggaOrderButton({ productUrl, className = '' }) {
   const [isRedirecting, setIsRedirecting] = useState(false)
   const timerRef = useRef(null)
   const safeUrl = getSafeAroggaProductUrl(productUrl)
+  const buttonLabel = (
+    <span className="arogga-order-button-label">
+      <span className="arogga-order-button-label-full">
+        {isRedirecting ? 'Opening Arogga…' : 'Order on Arogga'}
+      </span>
+      <span className="arogga-order-button-label-short">
+        {isRedirecting ? 'Opening' : 'Order'}
+      </span>
+    </span>
+  )
 
   useEffect(() => () => {
     if (timerRef.current) window.clearTimeout(timerRef.current)
@@ -22,7 +32,7 @@ function AroggaOrderButton({ productUrl, className = '' }) {
     return (
       <button type="button" disabled className={`arogga-order-button is-disabled ${className}`.trim()}>
         <ExternalLink size={11} strokeWidth={1.7} aria-hidden="true" />
-        <span>Order on Arogga</span>
+        {buttonLabel}
       </button>
     )
   }
@@ -38,7 +48,7 @@ function AroggaOrderButton({ productUrl, className = '' }) {
       {isRedirecting
         ? <LoaderCircle size={11} strokeWidth={1.7} className="arogga-order-spinner" aria-hidden="true" />
         : <ExternalLink size={11} strokeWidth={1.7} aria-hidden="true" />}
-      <span>{isRedirecting ? 'Opening Arogga…' : 'Order on Arogga'}</span>
+      {buttonLabel}
     </button>
   )
 }
