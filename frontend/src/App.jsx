@@ -16,6 +16,7 @@ const AdminProviders = lazy(() => import('./pages/AdminProviders'))
 const AdminHospitals = lazy(() => import('./pages/AdminHospitals'))
 const AdminDoctors = lazy(() => import('./pages/AdminDoctors'))
 const AdminPharmacies = lazy(() => import('./pages/AdminPharmacies'))
+const AdminMedicines = lazy(() => import('./pages/AdminMedicines'))
 const AdminAmbulances = lazy(() => import('./pages/AdminAmbulances'))
 const AdminVerifications = lazy(() => import('./pages/AdminVerifications'))
 const AdminBloodRequests = lazy(() => import('./pages/AdminBloodRequests'))
@@ -41,6 +42,7 @@ const DoctorDetails = lazy(() => import('./pages/DoctorDetails'))
 const DoctorAppointment = lazy(() => import('./pages/DoctorAppointment'))
 const Providers = lazy(() => import('./pages/Providers'))
 const Medicines = lazy(() => import('./pages/Medicines'))
+const MedicineDetails = lazy(() => import('./pages/MedicineDetails'))
 const Profile = lazy(() => import('./pages/Profile'))
 const Login = lazy(() => import('./pages/Login'))
 const Register = lazy(() => import('./pages/Register'))
@@ -180,6 +182,7 @@ function App() {
                 <Route path="/doctors/:id/appointments" element={<DoctorAppointment />} />
                 <Route path="/providers" element={<Providers />} />
                 <Route path="/medicines" element={<Medicines />} />
+                <Route path="/medicines/:id" element={<MedicineDetails />} />
                 <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
                 <Route path="/health/setup" element={<ProtectedRoute><HealthSetup /></ProtectedRoute>} />
                 <Route path="/settings" element={<ProtectedRoute><Settings /></ProtectedRoute>} />
@@ -210,6 +213,7 @@ function App() {
                   <Route path="doctors" element={<AdminDoctors />} />
                   <Route path="hospitals" element={<AdminHospitals />} />
                   <Route path="pharmacies" element={<AdminPharmacies />} />
+                  <Route path="medicines" element={<AdminMedicines />} />
                   <Route path="ambulances" element={<AdminAmbulances />} />
                   <Route path="blood" element={<AdminPage page="Blood requests" />} />
                   <Route path="emergency" element={<AdminPage page="Emergency requests" />} />

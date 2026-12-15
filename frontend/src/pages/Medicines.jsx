@@ -1,57 +1,82 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Clock3, Mail, MapPin, Phone } from 'lucide-react'
-import GlassCard from '../components/common/GlassCard'
+import { BadgeCheck, Building2, FlaskConical, LayoutGrid, Pill, Scale } from 'lucide-react'
 import SectionHeader from '../components/common/SectionHeader'
+import ThemedSelect from '../components/common/ThemedSelect'
 import LoadingState from '../components/common/LoadingState'
 import ErrorState from '../components/common/ErrorState'
 import EmptyState from '../components/common/EmptyState'
 import DirectorySearchPanel from '../components/common/DirectorySearchPanel'
-import { searchMedicineAvailability } from '../services/api'
+import MedicineCard from '../components/medicines/MedicineCard'
+import {
+  getMedicineCatalogue,
+  getMedicineCatalogueCategories,
+} from '../services/api'
 import { useLanguage } from '../context/LanguageContext'
 
 const PAGE_SIZE = 20
-
-function formatUpdatedAt(value, language) {
-  const date = new Date(value)
-  if (Number.isNaN(date.getTime())) return 'Availability date unavailable'
-  return new Intl.DateTimeFormat(language === 'bn' ? 'bn-BD' : 'en-US', {
-    dateStyle: 'medium',
-    timeStyle: 'short',
-  }).format(date)
+const EMPTY_FILTERS = {
+  category: '',
+  brand: '',
+  manufacturer: '',
+  genericName: '',
+  strength: '',
+  dosageForm: '',
 }
 
 function Medicines() {
-  const { language, t } = useLanguage()
+  const { t } = useLanguage()
   const [searchParams, setSearchParams] = useSearchParams()
-  const initialSearch = searchParams.get('search') || ''
-  const [searchText, setSearchText] = useState(initialSearch)
-  const [locationText, setLocationText] = useState(searchParams.get('location') || '')
-  const [filters, setFilters] = useState({ search: initialSearch, location: searchParams.get('location') || '' })
+  const [searchText, setSearchText] = useState(searchParams.get('q') || '')
+  const [filterValues, setFilterValues] = useState(() => ({
+    category: searchParams.get('category') || '',
+    brand: searchParams.get('brand') || '',
+    manufacturer: searchParams.get('manufacturer') || '',
+    genericName: searchParams.get('genericName') || '',
+    strength: searchParams.get('strength') || '',
+    dosageForm: searchParams.get('dosageForm') || '',
+  }))
+  const [submittedFilters, setSubmittedFilters] = useState(() => ({
+    q: searchParams.get('q') || '',
+    category: searchParams.get('category') || '',
+    brand: searchParams.get('brand') || '',
+    manufacturer: searchParams.get('manufacturer') || '',
+    genericName: searchParams.get('genericName') || '',
+    strength: searchParams.get('strength') || '',
+    dosageForm: searchParams.get('dosageForm') || '',
+  }))
+  const [sort, setSort] = useState(searchParams.get('sort') || 'newest')
   const [page, setPage] = useState(1)
   const [records, setRecords] = useState([])
   const [pagination, setPagination] = useState({ page: 1, limit: PAGE_SIZE, total: 0, pages: 0 })
+  const [categories, setCategories] = useState([])
+  const [categoryError, setCategoryError] = useState('')
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [reloadKey, setReloadKey] = useState(0)
 
   useEffect(() => {
-    const search = searchParams.get('search') || ''
-    const location = searchParams.get('location') || ''
-    setSearchText(search)
-    setLocationText(location)
-    setFilters({ search, location })
-    setPage(1)
-  }, [searchParams])
+    let active = true
+    setCategoryError('')
+    getMedicineCatalogueCategories()
+      .then((result) => { if (active) setCategories(Array.isArray(result) ? result : []) })
+      .catch((requestError) => {
+        if (active) {
+          setCategories([])
+          setCategoryError(requestError.message)
+        }
+      })
+    return () => { active = false }
+  }, [])
 
   useEffect(() => {
     let active = true
     setLoading(true)
     setError('')
-    searchMedicineAvailability({ ...filters, page, limit: PAGE_SIZE })
+    getMedicineCatalogue({ ...submittedFilters, sort, page, limit: PAGE_SIZE })
       .then((result) => {
         if (!Array.isArray(result?.medicines) || !result?.pagination) {
-          throw new Error('The medicine service returned invalid listing data.')
+          throw new Error('The medicine catalogue returned invalid listing data.')
         }
         if (!active) return
         setRecords(result.medicines)
@@ -64,110 +89,128 @@ function Medicines() {
         if (active) setLoading(false)
       })
     return () => { active = false }
-  }, [filters, page, reloadKey])
+  }, [page, reloadKey, sort, submittedFilters])
+
+  const updateParams = (nextFilters, nextSort = sort) => {
+    const params = new URLSearchParams()
+    Object.entries(nextFilters).forEach(([key, value]) => {
+      if (value) params.set(key, value)
+    })
+    if (nextSort && nextSort !== 'newest') params.set('sort', nextSort)
+    setSearchParams(params, { replace: true })
+  }
 
   const submitSearch = (event) => {
     event?.preventDefault()
-    const nextFilters = { search: searchText.trim(), location: locationText.trim() }
-    setFilters(nextFilters)
-    const nextParams = new URLSearchParams()
-    Object.entries(nextFilters).forEach(([key, value]) => {
-      if (value) nextParams.set(key, value)
-    })
-    setSearchParams(nextParams, { replace: true })
+    const nextFilters = {
+      q: searchText.trim(),
+      ...filterValues,
+    }
+    setSubmittedFilters(nextFilters)
     setPage(1)
+    updateParams(nextFilters)
+  }
+
+  const clearFilters = () => {
+    setSearchText('')
+    setFilterValues(EMPTY_FILTERS)
+    setSubmittedFilters({ q: '', ...EMPTY_FILTERS })
+    setSort('newest')
+    setPage(1)
+    setSearchParams({}, { replace: true })
+  }
+
+  const selectCategory = (category) => {
+    const nextFilterValues = { ...filterValues, category }
+    const nextFilters = { q: searchText.trim(), ...nextFilterValues }
+    setFilterValues(nextFilterValues)
+    setSubmittedFilters(nextFilters)
+    setPage(1)
+    updateParams(nextFilters)
+  }
+
+  const changeSort = (value) => {
+    setSort(value)
+    setPage(1)
+    updateParams(submittedFilters, value)
   }
 
   return (
-    <div className="space-y-6 py-4">
+    <div className="medicine-catalogue-page">
       <SectionHeader
         kicker={t('medicines', 'Medicines')}
-        title={t('medicineSearchTitle', 'Check medicine availability')}
-        subtitle={t('medicineSearchDescription', 'Find medicines listed by verified pharmacies and contact the pharmacy to confirm current stock.')}
+        title="Medicine catalogue"
+        subtitle="Browse authorized, admin-managed medicine information and continue to Arogga for purchase."
       />
 
       <DirectorySearchPanel
         searchValue={searchText}
         onSearchChange={setSearchText}
-        searchLabel={t('medicineNameLabel', 'Medicine name or generic')}
-        searchPlaceholder={t('medicineSearchPlaceholder', 'Search by medicine name')}
-        filterOptions={[{ key: 'location', label: t('location', 'Location'), icon: MapPin }]}
-        filters={{ location: locationText }}
-        onFilterChange={(_, value) => setLocationText(value)}
+        searchLabel="Medicine name"
+        searchPlaceholder="Search medicine name"
+        filterOptions={[
+          { key: 'category', label: 'Category', icon: LayoutGrid },
+          { key: 'brand', label: 'Brand', icon: BadgeCheck },
+          { key: 'manufacturer', label: 'Manufacturer', icon: Building2 },
+          { key: 'genericName', label: 'Generic name', icon: FlaskConical },
+          { key: 'strength', label: 'Strength', icon: Scale },
+          { key: 'dosageForm', label: 'Dosage form', icon: Pill },
+        ]}
+        filters={filterValues}
+        onFilterChange={(field, value) => setFilterValues((current) => ({ ...current, [field]: value }))}
         onSearch={submitSearch}
-        onClear={() => {
-          setSearchText('')
-          setLocationText('')
-          setFilters({ search: '', location: '' })
-          setSearchParams({}, { replace: true })
-          setPage(1)
-        }}
-        actionLabel={t('homeSearch', 'Search')}
-        heading={t('medicineSearchTitle', 'Check medicine availability')}
-        description={t('medicineAvailabilityNotice', 'Availability can change. Call the pharmacy before travelling.')}
+        onClear={clearFilters}
+        actionLabel="Search"
+        heading="Find a medicine"
+        description="Search by name, generic name, brand, manufacturer or dosage."
       />
 
+      {categories.length > 0 && (
+        <nav className="medicine-category-nav" aria-label="Medicine categories">
+          <button type="button" onClick={() => selectCategory('')} className={!submittedFilters.category ? 'is-active' : ''}>All</button>
+          {categories.map((category) => (
+            <button
+              key={category}
+              type="button"
+              onClick={() => selectCategory(category)}
+              className={submittedFilters.category === category ? 'is-active' : ''}
+            >
+              {category}
+            </button>
+          ))}
+        </nav>
+      )}
+
+      {categoryError && <p className="medicine-category-error" role="alert">{categoryError}</p>}
+
+      <div className="medicine-catalogue-toolbar">
+        <p>{pagination.total} medicine{pagination.total === 1 ? '' : 's'}</p>
+        <label>
+          <span>Sort</span>
+          <ThemedSelect value={sort} onChange={(event) => changeSort(event.target.value)}>
+            <option value="newest">Newest</option>
+            <option value="name">Name</option>
+            <option value="priceAsc">Price: low to high</option>
+            <option value="priceDesc">Price: high to low</option>
+          </ThemedSelect>
+        </label>
+      </div>
+
       {error && <ErrorState message={error} onRetry={() => setReloadKey((key) => key + 1)} />}
-      {loading && <LoadingState label={t('medicineLoading', 'Loading medicine listings')} />}
+      {loading && <LoadingState label="Loading medicine catalogue" />}
       {!loading && !error && records.length === 0 && (
-        <EmptyState
-          title={t('medicineNoResults', 'No medicine listings found')}
-          description={t('medicineNoResultsDescription', 'Try another name or location, or check back later.')}
-        />
+        <EmptyState title="No medicines found" description="Try another name or remove a filter." />
       )}
       {!loading && !error && records.length > 0 && (
         <>
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
-            {records.map((record) => (
-              <GlassCard key={record.id} className="flex h-full flex-col p-5">
-                <div className="flex items-start justify-between gap-3">
-                  <div className="min-w-0">
-                    <h2 className="text-lg font-semibold text-[var(--page-text)]">{record.name}</h2>
-                    {record.genericName && <p className="mt-1 text-sm text-[var(--page-muted)]">{record.genericName}</p>}
-                  </div>
-                  <span className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium ${
-                    record.availability === 'AVAILABLE'
-                      ? 'border-emerald-700/20 bg-emerald-50 text-emerald-800'
-                      : 'border-amber-700/20 bg-amber-50 text-amber-800'
-                  }`}>
-                    {record.availability === 'AVAILABLE'
-                      ? t('available', 'Available')
-                      : t('medicineUnavailable', 'Unavailable')}
-                  </span>
-                </div>
-                <p className="mt-4 text-sm font-medium text-[var(--page-text)]">{record.strength} · {record.dosageForm}</p>
-                <div className="mt-4 rounded-xl bg-[var(--page-surface-sunken)] p-3">
-                  <p className="font-medium text-[var(--page-text)]">{record.pharmacy.name}</p>
-                  <p className="mt-1 flex items-start gap-2 text-sm leading-5 text-[var(--page-muted)]">
-                    <MapPin size={15} className="mt-0.5 shrink-0" aria-hidden="true" />
-                    <span>{[record.pharmacy.address, record.pharmacy.upazila, record.pharmacy.district, record.pharmacy.division].filter(Boolean).join(', ') || t('notProvided', 'Location not listed')}</span>
-                  </p>
-                  <p className="mt-2 flex items-center gap-2 text-xs text-[var(--page-muted)]">
-                    <Clock3 size={14} aria-hidden="true" />
-                    {t('medicineUpdated', 'Updated')} {formatUpdatedAt(record.updatedAt, language)}
-                  </p>
-                </div>
-                <div className="mt-auto flex flex-wrap gap-2 pt-4">
-                  {record.pharmacy.contactPhone && (
-                    <a href={`tel:${record.pharmacy.contactPhone}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--page-border)] px-3 py-2 text-sm font-medium text-[var(--page-text)] transition-colors hover:bg-[var(--page-surface-sunken)]">
-                      <Phone size={15} aria-hidden="true" /> {t('homeCall', 'Call pharmacy')}
-                    </a>
-                  )}
-                  {record.pharmacy.contactEmail && (
-                    <a href={`mailto:${record.pharmacy.contactEmail}`} className="inline-flex min-h-10 items-center gap-2 rounded-lg border border-[var(--page-border)] px-3 py-2 text-sm font-medium text-[var(--page-text)] transition-colors hover:bg-[var(--page-surface-sunken)]">
-                      <Mail size={15} aria-hidden="true" /> {t('medicineEmail', 'Email')}
-                    </a>
-                  )}
-                </div>
-              </GlassCard>
-            ))}
+          <div className="medicine-catalogue-grid">
+            {records.map((medicine) => <MedicineCard key={medicine.id} medicine={medicine} />)}
           </div>
-          <div className="flex items-center justify-between gap-3 text-sm text-[var(--page-muted)]">
-            <span>{pagination.total} {t('medicineListings', 'listings')}</span>
-            <div className="flex items-center gap-2">
-              <button type="button" disabled={page <= 1 || loading} onClick={() => setPage((current) => current - 1)} className="min-h-10 rounded-lg border border-[var(--page-border)] px-3 disabled:opacity-40">{t('previous', 'Previous')}</button>
-              <span>{page} / {Math.max(pagination.pages, 1)}</span>
-              <button type="button" disabled={page >= pagination.pages || loading} onClick={() => setPage((current) => current + 1)} className="min-h-10 rounded-lg border border-[var(--page-border)] px-3 disabled:opacity-40">{t('next', 'Next')}</button>
+          <div className="medicine-catalogue-pagination">
+            <span>{pagination.total} products · Page {pagination.page} of {Math.max(pagination.pages, 1)}</span>
+            <div>
+              <button type="button" disabled={page <= 1 || loading} onClick={() => setPage((current) => current - 1)}>Previous</button>
+              <button type="button" disabled={page >= pagination.pages || loading} onClick={() => setPage((current) => current + 1)}>Next</button>
             </div>
           </div>
         </>

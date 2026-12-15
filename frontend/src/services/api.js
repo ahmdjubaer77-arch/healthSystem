@@ -268,11 +268,12 @@ const requestAdminApi = async (path, options = {}) => {
   if (!API_BASE_URL) throw new Error('Admin service is not configured.')
   if (!options.accessToken) throw new Error('Please sign in again to access the admin panel.')
 
+  const isFormData = typeof FormData !== 'undefined' && options.body instanceof FormData
   const response = await fetch(`${API_BASE_URL}/admin${path}`, {
     ...options,
     headers: {
       Authorization: `Bearer ${options.accessToken}`,
-      'Content-Type': 'application/json',
+      ...(isFormData ? {} : { 'Content-Type': 'application/json' }),
       ...options.headers,
     },
     cache: 'no-store',
@@ -1501,6 +1502,59 @@ export const searchMedicineAvailability = async (query = {}) => {
     if (value !== '' && value !== null && value !== undefined) params.set(key, String(value))
   })
   return requestApi(`/medicines?${params.toString()}`)
+}
+
+export const getMedicineCatalogue = async (query = {}) => {
+  const params = new URLSearchParams()
+  Object.entries(query).forEach(([key, value]) => {
+    if (value !== '' && value !== null && value !== undefined) params.set(key, String(value))
+  })
+  return requestApi(`/medicine-catalogue?${params.toString()}`)
+}
+
+export const getMedicineCatalogueCategories = async () => requestApi('/medicine-catalogue/categories')
+
+export const getMedicineCatalogueById = async (id) => requestApi(
+  `/medicine-catalogue/${encodeURIComponent(id)}`,
+)
+
+export const getAdminMedicines = async (accessToken, query = {}) => {
+  const params = new URLSearchParams()
+  Object.entries(query).forEach(([key, value]) => {
+    if (value !== '' && value !== null && value !== undefined) params.set(key, String(value))
+  })
+  return requestAdminApi(`/medicines?${params.toString()}`, { accessToken })
+}
+
+export const getAdminMedicine = async (accessToken, id) => requestAdminApi(
+  `/medicines/${encodeURIComponent(id)}`,
+  { accessToken },
+)
+
+export const createAdminMedicine = async (accessToken, payload) => requestAdminApi('/medicines', {
+  accessToken,
+  method: 'POST',
+  body: JSON.stringify(payload),
+})
+
+export const updateAdminMedicine = async (accessToken, id, payload) => requestAdminApi(
+  `/medicines/${encodeURIComponent(id)}`,
+  { accessToken, method: 'PATCH', body: JSON.stringify(payload) },
+)
+
+export const deleteAdminMedicine = async (accessToken, id) => requestAdminApi(
+  `/medicines/${encodeURIComponent(id)}`,
+  { accessToken, method: 'DELETE' },
+)
+
+export const uploadAdminMedicineImage = async (accessToken, id, file) => {
+  const formData = new FormData()
+  formData.append('image', file)
+  return requestAdminApi(`/medicines/${encodeURIComponent(id)}/image`, {
+    accessToken,
+    method: 'POST',
+    body: formData,
+  })
 }
 
 export const getProviders = async () => providerDirectory

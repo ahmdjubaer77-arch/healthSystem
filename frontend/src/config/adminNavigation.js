@@ -24,6 +24,7 @@ export const adminNavigation = [
   { label: 'Doctors', path: '/admin/doctors', icon: Stethoscope },
   { label: 'Hospitals', path: '/admin/hospitals', icon: Building2 },
   { label: 'Pharmacies', path: '/admin/pharmacies', icon: Pill },
+  { label: 'Medicines', path: '/admin/medicines', icon: Pill },
   { label: 'Ambulances', path: '/admin/ambulances', icon: Ambulance },
   { label: 'Blood requests', path: '/admin/blood/requests', icon: Droplets },
   { label: 'Blood donors', path: '/admin/blood/donors', icon: Droplets },

@@ -15,6 +15,8 @@ const ADMIN_PERMISSIONS = [
   'pharmacies.read',
   'pharmacies.verify',
   'pharmacies.update',
+  'medicines.read',
+  'medicines.update',
   'ambulances.read',
   'ambulances.verify',
   'ambulances.update',

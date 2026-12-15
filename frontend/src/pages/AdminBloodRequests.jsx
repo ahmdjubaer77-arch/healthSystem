@@ -1,7 +1,7 @@
 import ThemedSelect from '../components/common/ThemedSelect'
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { Activity, Droplets, FileText, FileWarning, Filter, MapPin, Search, ShieldAlert, X } from 'lucide-react'
+import { Activity, Droplets, FileText, FileWarning, Filter, MapPin, Search, ShieldAlert, ShieldCheck, UserRound, X } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import { getAdminBloodRequests, getAdminBloodRequest, updateAdminBloodRequestStatus, verifyAdminBloodRequest, reportAdminBloodRequest } from '../services/api'
 import AdminPageContainer from '../components/admin/AdminPageContainer'
@@ -34,16 +34,10 @@ function formatDate(value) {
 
 function RequestDetails({ request, loading, nextStatus, onNextStatus, onChangeStatus, onVerify, onReject, onFlag, onClose }) {
   if (!request) return null
+  const location = [request.upazila, request.district, request.division].filter(Boolean).join(' · ')
   const details = [
-    ['Blood group', request.bloodGroup],
-    ['Quantity', `${request.quantity} ${request.unit}`],
-    ['Urgency', request.urgency || 'STANDARD'],
     ['Hospital', request.hospitalName],
-    ['Division', request.division],
-    ['District', request.district],
-    ['Upazila', request.upazila],
     ['Location type', request.locationType],
-    ['Required by', formatDate(request.requiredAt)],
     ['Public contact consent', request.contactPhoneConsent ? 'Yes, after verification' : 'No'],
     ['Created', formatDate(request.createdAt)],
     ['Updated', formatDate(request.updatedAt)],
@@ -51,30 +45,62 @@ function RequestDetails({ request, loading, nextStatus, onNextStatus, onChangeSt
   const transitions = WORKFLOW_TRANSITIONS[request.status] || []
 
   return (
-    <div className="fixed inset-0 z-[90] flex justify-end bg-slate-950/65 backdrop-blur-sm" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
-      <aside className="h-full w-full max-w-xl overflow-y-auto border-l border-white/10 bg-slate-950/95 p-5 shadow-2xl sm:p-7">
-        <div className="flex items-start justify-between gap-4"><div><p className="text-xs uppercase tracking-[0.18em] text-cyan-300/70">Blood request</p><h2 className="mt-2 text-2xl font-semibold text-white">{request.requesterName}</h2><p className="mt-1 text-sm text-slate-400">Request review</p></div><button type="button" onClick={onClose} aria-label="Close request details" className="rounded-full border border-white/10 p-2 text-slate-300 hover:bg-white/5"><X size={18} /></button></div>
-        <div className="mt-5 flex flex-wrap items-center gap-3"><StatusBadge status={request.status} /><span className="text-xs text-slate-500">Verification: {request.verificationStatus}</span></div>
-        <div className="mt-6 grid gap-3 sm:grid-cols-2">{details.map(([label, value]) => <div key={label} className="rounded-2xl border border-white/10 bg-white/[0.035] p-4"><p className="text-[10px] uppercase tracking-widest text-slate-500">{label}</p><p className="mt-2 break-words text-sm text-slate-200">{value || 'Not provided'}</p></div>)}</div>
-        {request.requestNotes && <section className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4"><div className="flex items-center gap-2 text-sm font-medium text-white"><FileText size={16} className="text-cyan-300" />Additional logistics</div><p className="mt-2 whitespace-pre-wrap break-words text-sm leading-6 text-slate-300">{request.requestNotes}</p></section>}
-        {request.reportReason && <div className="mt-4 rounded-2xl border border-amber-300/15 bg-amber-400/[0.06] p-4"><p className="text-[10px] uppercase tracking-widest text-amber-200/70">Flagged for review</p><p className="mt-2 text-sm text-slate-300">{request.reportReason}</p><p className="mt-2 text-xs text-slate-500">Flagged {formatDate(request.reportedAt)}</p></div>}
-        <section className="mt-7 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-          <div className="flex items-center gap-2 text-sm font-medium text-white"><Activity size={17} className="text-cyan-300" /> Workflow status</div>
-          {transitions.length ? <div className="mt-4 flex flex-wrap items-center gap-2"><ThemedSelect aria-label="Next workflow status" value={nextStatus} onChange={(event) => onNextStatus(event.target.value)} className="h-10 min-w-40 rounded-xl border border-white/10 bg-slate-900/80 px-3 text-sm text-white outline-none">{transitions.map((status) => <option key={status} value={status}>{status}</option>)}</ThemedSelect><Button size="sm" disabled={loading || !nextStatus} onClick={() => onChangeStatus(nextStatus)}>Update status</Button></div> : <p className="mt-3 text-sm text-slate-500">This request has no available workflow transitions.</p>}
-          <p className="mt-3 text-xs leading-5 text-slate-500">Status changes do not match donors or confirm hospitals. Donor matching and fulfillment confirmation are not available here.</p>
+    <div className="admin-request-preview-backdrop" onMouseDown={(event) => event.target === event.currentTarget && onClose()}>
+      <aside className="admin-request-preview">
+        <header className="admin-request-preview-header">
+          <div>
+            <p className="admin-request-preview-eyebrow">Blood request review</p>
+            <h2>{request.requesterName}</h2>
+            <span>Requester profile</span>
+          </div>
+          <button type="button" onClick={onClose} aria-label="Close request details" className="admin-request-preview-close"><X size={18} /></button>
+        </header>
+
+        <div className="admin-request-preview-status">
+          <StatusBadge status={request.status} />
+          <span><ShieldCheck size={14} /> Verification: {request.verificationStatus}</span>
+        </div>
+
+        <section className="admin-request-preview-summary">
+          <div className="admin-request-preview-blood">
+            <span><Droplets size={20} /></span>
+            <div><small>Blood group</small><strong>{request.bloodGroup}</strong></div>
+          </div>
+          <div><small>Quantity</small><strong>{request.quantity} {request.unit}</strong></div>
+          <div><small>Urgency</small><strong>{request.urgency || 'STANDARD'}</strong></div>
+          <div><small>Required by</small><strong>{formatDate(request.requiredAt)}</strong></div>
+        </section>
+
+        <section className="admin-request-preview-location">
+          <MapPin size={17} />
+          <div><small>Care location</small><strong>{location || request.hospitalName || 'Location not provided'}</strong></div>
+        </section>
+
+        <section className="admin-request-preview-section">
+          <div className="admin-request-preview-section-title"><UserRound size={16} /><span>Request information</span></div>
+          <div className="admin-request-preview-grid">{details.map(([label, value]) => <div key={label}><small>{label}</small><strong>{value || 'Not provided'}</strong></div>)}</div>
+        </section>
+
+        {request.requestNotes && <section className="admin-request-preview-section"><div className="admin-request-preview-section-title"><FileText size={16} /><span>Additional logistics</span></div><p className="admin-request-preview-note">{request.requestNotes}</p></section>}
+        {request.reportReason && <div className="admin-request-preview-report"><p>Flagged for review</p><span>{request.reportReason}</span><small>Flagged {formatDate(request.reportedAt)}</small></div>}
+
+        <section className="admin-request-preview-workflow">
+          <div className="admin-request-preview-section-title"><Activity size={16} /><span>Workflow status</span></div>
+          {transitions.length ? <div className="admin-request-preview-workflow-controls"><ThemedSelect aria-label="Next workflow status" value={nextStatus} onChange={(event) => onNextStatus(event.target.value)} className="admin-request-preview-select">{transitions.map((status) => <option key={status} value={status}>{status}</option>)}</ThemedSelect><Button size="sm" disabled={loading || !nextStatus} onClick={() => onChangeStatus(nextStatus)}>Update status</Button></div> : <p className="admin-request-preview-empty">This request has no available workflow transitions.</p>}
+          <p className="admin-request-preview-help">Status changes do not match donors or confirm hospitals.</p>
         </section>
         {request.verificationStatus === 'PENDING' && request.status === 'PENDING' && (
-          <section className="mt-4 rounded-2xl border border-white/10 bg-white/[0.03] p-4">
-            <div className="text-sm font-medium text-white">Publication review</div>
-            <p className="mt-2 text-xs leading-5 text-slate-500">A request must be verified before it appears in the public directory.</p>
-            <div className="mt-4 flex flex-wrap gap-2">
+          <section className="admin-request-preview-section">
+            <div className="admin-request-preview-section-title"><ShieldCheck size={16} /><span>Publication review</span></div>
+            <p className="admin-request-preview-help">A request must be verified before it appears in the public directory.</p>
+            <div className="admin-request-preview-actions">
               <Button size="sm" disabled={loading} onClick={onVerify}>Verify and publish</Button>
               <Button size="sm" variant="emergency" disabled={loading} onClick={onReject}>Reject request</Button>
             </div>
           </section>
         )}
-        <section className="mt-4 rounded-2xl border border-amber-300/10 bg-amber-400/[0.035] p-4"><div className="flex items-center gap-2 text-sm font-medium text-white"><ShieldAlert size={17} className="text-amber-200" /> Moderation</div><p className="mt-2 text-xs leading-5 text-slate-500">Flagging records a review reason without changing the request status.</p><div className="mt-4"><Button size="sm" variant="secondary" disabled={loading} onClick={onFlag}><FileWarning size={15} /> Flag suspicious</Button></div></section>
-        <p className="mt-6 text-xs leading-5 text-slate-600">Requester account identifiers and contact details are not shown. Only general location labels are available.</p>
+        <section className="admin-request-preview-moderation"><div className="admin-request-preview-section-title"><ShieldAlert size={16} /><span>Moderation</span></div><p>Flagging records a review reason without changing the request status.</p><Button size="sm" variant="secondary" disabled={loading} onClick={onFlag}><FileWarning size={15} /> Flag suspicious</Button></section>
+        <p className="admin-request-preview-privacy">Requester account identifiers and contact details are not shown.</p>
       </aside>
     </div>
   )
