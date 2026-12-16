@@ -44,6 +44,8 @@ function createRequest(data) {
     verificationStatus: 'PENDING',
     verificationReason: '',
     metadata: { exactLocation: 'private coordinates', contactPhone: 'private phone' },
+    contactPhone: '+8801700000000',
+    contactPhoneConsent: true,
     createdAt: new Date(),
     updatedAt: new Date(),
     async save() { this.updatedAt = new Date(); return this },
@@ -111,12 +113,14 @@ test('emergency search, filters, details, workflow audit, and normal-user access
   const filtered = await emergencyService.getEmergencyRequests({ status: 'IN_PROGRESS', requestType: 'medical transport', location: 'Gazipur', page: '1', limit: '5' })
   assert.equal(filtered.pagination.total, 1)
   assert.equal(filtered.requests[0].id, active._id.toString())
+  assert.equal(Object.hasOwn(filtered.requests[0], 'contactPhone'), false)
   assert.equal((await emergencyService.getEmergencyRequests({ search: 'Active Requester' })).pagination.total, 1)
   await assert.rejects(emergencyService.getEmergencyRequests({ status: 'UNKNOWN' }), { statusCode: 400 })
   await assert.rejects(emergencyService.getEmergencyRequests({ extra: 'field' }), { statusCode: 400 })
 
   const details = await emergencyService.getEmergencyRequestById(pending._id.toString())
   assert.equal(details.hospitalName, 'Central Hospital')
+  assert.equal(details.contactPhone, '+8801700000000')
   assert.equal(details.ambulanceName, 'City Ambulance Service')
   assert.equal(details.division, 'Dhaka')
   assert.equal(Object.hasOwn(details, 'requesterId'), false)
@@ -132,6 +136,7 @@ test('emergency search, filters, details, workflow audit, and normal-user access
   )
   const started = await emergencyService.updateEmergencyRequestStatus(pending._id.toString(), { status: 'IN_PROGRESS' }, actor)
   assert.equal(started.status, 'IN_PROGRESS')
+  assert.equal(Object.hasOwn(started, 'contactPhone'), false)
   await assert.rejects(
     emergencyService.updateEmergencyRequestStatus(pending._id.toString(), { status: 'CANCELLED' }, actor),
     { statusCode: 400 },

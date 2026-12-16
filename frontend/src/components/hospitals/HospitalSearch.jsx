@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Map, MapPin, Navigation, Search, SlidersHorizontal, X } from 'lucide-react'
 import GlassCard from '../common/GlassCard'
 
-function HospitalSearch({ query, onQueryChange, filters, onFilterChange }) {
+function HospitalSearch({ query, onQueryChange, filters, onFilterChange, onSearch }) {
   const [activeFilter, setActiveFilter] = useState(null)
   const filterOptions = [
     { key: 'division', label: 'Division', icon: Map },
@@ -16,7 +16,14 @@ function HospitalSearch({ query, onQueryChange, filters, onFilterChange }) {
   }
 
   return (
-    <GlassCard className="directory-search-panel hospital-search-panel">
+    <GlassCard
+      as="form"
+      onSubmit={(event) => {
+        event.preventDefault()
+        onSearch()
+      }}
+      className="directory-search-panel hospital-search-panel"
+    >
       <div className="directory-panel-heading mb-4">
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-cyan-100/80">Search hospital</p>
         <h2 className="mt-2 text-2xl font-bold text-white">Find a hospital</h2>
@@ -30,6 +37,7 @@ function HospitalSearch({ query, onQueryChange, filters, onFilterChange }) {
               <Search size={19} />
             </span>
             <input
+              type="search"
               value={query}
               onChange={(event) => onQueryChange(event.target.value)}
               placeholder="Search by hospital name or location"

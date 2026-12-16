@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 560" fill="none">
+  <defs>
+    <linearGradient id="coat" x1="147" y1="318" x2="397" y2="558" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#d9f2e6"/>
+    </linearGradient>
+    <linearGradient id="shirt" x1="236" y1="305" x2="310" y2="500" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0d6b58"/>
+      <stop offset="1" stop-color="#06483d"/>
+    </linearGradient>
+    <linearGradient id="skin" x1="235" y1="151" x2="323" y2="286" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#c88a65"/>
+      <stop offset="1" stop-color="#a86649"/>
+    </linearGradient>
+    <linearGradient id="hair" x1="208" y1="95" x2="348" y2="199" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#202b29"/>
+      <stop offset="1" stop-color="#101b19"/>
+    </linearGradient>
+    <filter id="shadow" x="85" y="52" width="370" height="530" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="13"/>
+      <feOffset dy="12"/>
+      <feColorMatrix values="0 0 0 0 0.0039 0 0 0 0 0.1059 0 0 0 0 0.0784 0 0 0 .22 0"/>
+      <feBlend in2="SourceGraphic" result="shadow"/>
+      <feBlend in="SourceGraphic" in2="shadow" result="shape"/>
+    </filter>
+  </defs>
+  <ellipse cx="296" cy="516" rx="160" ry="20" fill="#002b24" fill-opacity=".24"/>
+  <g filter="url(#shadow)">
+    <path d="M131 560c5-107 43-178 116-203h91c83 25 119 98 123 203H131Z" fill="url(#coat)"/>
+    <path d="M222 322c19-20 41-30 70-30 31 0 55 10 72 30l-37 79h-68l-37-79Z" fill="url(#shirt)"/>
+    <path d="m219 318 52 69-30 76-61-100c11-18 24-33 39-45Z" fill="#fff"/>
+    <path d="m363 318-52 69 30 76 61-100c-10-18-23-33-39-45Z" fill="#edf8f2"/>
+    <path d="m272 386 20 17 20-17 17 174h-74l17-174Z" fill="#fff"/>
+    <path d="M259 260h67v77c-8 15-20 24-34 24s-26-9-33-24v-77Z" fill="url(#skin)"/>
+    <path d="M206 170c0-61 34-101 89-101 53 0 87 40 87 101v40c0 60-37 99-87 99-52 0-89-39-89-99v-40Z" fill="url(#skin)"/>
+    <path d="M200 191c-18-74 18-132 83-143 22-4 44 2 62 12 27 15 43 41 45 74-15-9-28-21-38-37-14 20-39 34-72 39-27 4-50 2-68-5 1 21-3 42-12 60Z" fill="url(#hair)"/>
+    <path d="M207 177c-11 0-19 10-19 23 0 15 8 26 21 29l-2-52Zm174 0c11 0 19 10 19 23 0 15-8 26-21 29l2-52Z" fill="#ae704f"/>
+    <path d="M237 195c9-7 19-9 29-7m50 0c10-2 20 0 29 7" stroke="#382823" stroke-width="5" stroke-linecap="round"/>
+    <path d="M246 213v2m77-2v2" stroke="#211b18" stroke-width="7" stroke-linecap="round"/>
+    <path d="M284 214c-1 16-6 28-13 37 8 6 18 7 28 3" stroke="#8c503d" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M265 266c14 10 31 11 47 0" stroke="#6b352e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M178 356c-26 35-41 83-44 143h44l31-112-31-31Zm225 0c27 35 41 83 44 143h-44l-31-112 31-31Z" fill="url(#coat)"/>
+    <path d="M203 357c2 48 18 86 47 113m101-113c-1 48-18 86-47 113" stroke="#a9cbb9" stroke-width="4" stroke-linecap="round"/>
+    <path d="M242 370c-8 39-2 74 17 105m60-105c8 39 2 74-17 105" stroke="#b8f5d0" stroke-width="5" stroke-linecap="round"/>
+    <path d="M259 475v15c0 16 11 28 26 28 16 0 27-12 27-28v-15" stroke="#36564d" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="312" cy="488" r="8" fill="#42e88b" stroke="#fff" stroke-width="4"/>
+    <rect x="343" y="403" width="44" height="62" rx="8" fill="#fff" stroke="#d7e8df" stroke-width="3"/>
+    <path d="M355 420h20m-20 10h14m-14 10h18" stroke="#8ca99a" stroke-width="3" stroke-linecap="round"/>
+    <path d="M359 454h13" stroke="#42e88b" stroke-width="5" stroke-linecap="round"/>
+  </g>
+</svg>

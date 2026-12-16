@@ -646,6 +646,14 @@ export const verifyAdminBloodRequest = async (accessToken, id, status, reason = 
 
 export const reportAdminBloodRequest = async (accessToken, id, reason) => requestAdminApi(`/blood/requests/${id}/report`, { accessToken, method: 'POST', body: JSON.stringify({ reason }) })
 
+export const createEmergencyRequest = async (accessToken, payload) => requestApi('/emergency/requests', {
+  accessToken,
+  method: 'POST',
+  body: JSON.stringify(payload),
+})
+
+export const getMyEmergencyRequests = async (accessToken) => requestApi('/emergency/requests/mine', { accessToken })
+
 export const getAdminEmergencyRequests = async (accessToken, query = {}) => {
   const params = new URLSearchParams()
   Object.entries(query).forEach(([key, value]) => { if (value !== '' && value !== null && value !== undefined) params.set(key, String(value)) })
@@ -1442,6 +1450,22 @@ export const getPublicLocationOptions = async (category, filters = {}) => {
     throw new Error('Unable to load location options.')
   }
   if (!response.ok || result?.success !== true) throw new Error(result?.message || 'Unable to load location options.')
+  return result.data
+}
+
+export const getPublicBangladeshLocations = async () => {
+  if (!API_BASE_URL) throw new Error('Location service is not configured.')
+  let response
+  let result
+  try {
+    response = await fetch(`${API_BASE_URL}/locations/bangladesh`, { cache: 'no-store' })
+    result = await response.json()
+  } catch {
+    throw new Error('Unable to load Bangladesh administrative locations.')
+  }
+  if (!response.ok || result?.success !== true) {
+    throw new Error(result?.message || 'Unable to load Bangladesh administrative locations.')
+  }
   return result.data
 }
 

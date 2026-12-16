@@ -43,6 +43,8 @@ test('public frontend API endpoints are registered exactly once under /api', () 
     '/api/blood/donors',
     '/api/blood/requests',
     '/api/medicines',
+    '/api/emergency/requests/mine',
+    '/api/locations/bangladesh',
     '/api/locations/options',
   ]) {
     assert.equal(findMountedGetRoutes(path).length, 1, `${path} should have one public GET route`)

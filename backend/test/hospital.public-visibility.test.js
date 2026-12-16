@@ -39,6 +39,7 @@ function matches(provider, filter) {
     if (field === '$and') return expected.every((condition) => matches(provider, condition))
     if (field === '$or') return expected.some((condition) => matches(provider, condition))
     const value = provider[field]
+    if (expected && expected.$in) return expected.$in.includes(value)
     if (expected && expected.$regex) return new RegExp(expected.$regex, expected.$options).test(value || '')
     return value?.toString() === expected?.toString()
   })
@@ -69,7 +70,13 @@ function installModelStubs() {
     }
   }
   Provider.countDocuments = async (filter) => providers.filter((provider) => matches(provider, filter)).length
-  Provider.distinct = async (field, filter) => [...new Set(providers.filter((provider) => matches(provider, filter)).map((provider) => field.split('.').reduce((value, key) => value?.[key], provider)).filter(Boolean))]
+  Provider.distinct = async (field, filter) => [...new Set(providers
+    .filter((provider) => matches(provider, filter))
+    .flatMap((provider) => {
+      const value = field.split('.').reduce((current, key) => current?.[key], provider)
+      return Array.isArray(value) ? value : [value]
+    })
+    .filter(Boolean))]
   AdminAuditLog.create = async (entry) => { auditEntries.push(entry); return entry }
 }
 
@@ -143,4 +150,27 @@ test('Admin Provider hospital remains hidden while pending, then appears in publ
   assert.equal(detailResponse.body.data.hospital.name, 'Cedar Town Hospital')
   assert.equal(Object.hasOwn(detailResponse.body.data.hospital, 'contactEmail'), false)
   assert.equal(auditEntries.map((entry) => entry.action).join(','), 'hospital.created,hospital.verified')
+})
+
+test('ambulance service areas are limited to verified providers in the selected upazila', async () => {
+  providers.push(createProvider({
+    providerType: 'Ambulance Provider',
+    verificationStatus: 'VERIFIED',
+    operationalStatus: 'AVAILABLE',
+    contactPhone: '01700000000',
+    division: 'Dhaka',
+    district: 'Dhaka',
+    upazila: 'Savar',
+    serviceAreas: ['Ashulia', 'Baipail'],
+  }))
+
+  const savarOptions = await invokeController(hospitalController.getPublicLocationOptions, {
+    query: { category: 'ambulance', division: 'Dhaka', district: 'Dhaka', upazila: 'Savar' },
+  })
+  const dhamraiOptions = await invokeController(hospitalController.getPublicLocationOptions, {
+    query: { category: 'ambulance', division: 'Dhaka', district: 'Dhaka', upazila: 'Dhamrai' },
+  })
+
+  assert.deepEqual(savarOptions.body.data.areas, ['Ashulia', 'Baipail'])
+  assert.deepEqual(dhamraiOptions.body.data.areas, [])
 })

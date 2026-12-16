@@ -66,7 +66,7 @@ function AdminEmergencyRequests() {
     try {
       const updated = await updateAdminEmergencyRequestStatus(accessToken, action.id, action.status, reason)
       setRecords((current) => current.map((record) => record.id === updated.id ? updated : record))
-      setSelected(updated)
+      setSelected((current) => current ? { ...updated, contactPhone: current.contactPhone } : updated)
       setAction(null)
       setReason('')
       await load(pagination.page)

@@ -3,6 +3,7 @@ const NearbyHospital = require('../models/NearbyHospital')
 const Provider = require('../models/Provider')
 const User = require('../models/User')
 const nearbyHospitalService = require('../services/nearby-hospital.service')
+const bangladeshAdminLocationsService = require('../services/bangladesh-admin-locations.service')
 
 const QUICK_ACCESS_CATEGORIES = new Set(['hospitals', 'blood', 'doctors', 'ambulance'])
 
@@ -67,6 +68,14 @@ async function getPublicLocationOptions(req, res, next) {
   } catch (error) {
     next(error)
   }
+}
+
+function getPublicBangladeshAdministrativeLocations(req, res) {
+  return res.status(200).json({
+    success: true,
+    message: 'Bangladesh administrative locations retrieved successfully.',
+    data: { divisions: bangladeshAdminLocationsService.getBangladeshAdministrativeLocations() },
+  })
 }
 
 async function getPublicHospitals(req, res, next) {
@@ -260,4 +269,10 @@ async function getNearbyHospitals(req, res, next) {
   }
 }
 
-module.exports = { getPublicHospitals, getNearbyHospital, getNearbyHospitals, getPublicLocationOptions }
+module.exports = {
+  getPublicHospitals,
+  getNearbyHospital,
+  getNearbyHospitals,
+  getPublicLocationOptions,
+  getPublicBangladeshAdministrativeLocations,
+}

@@ -1,0 +1,865 @@
+﻿{
+    "source":  {
+                   "name":  "nuhil/bangladesh-geocode",
+                   "commit":  "c4b950b5cd2a65d42d75b12f7fad459e12777df6",
+                   "license":  "MIT",
+                   "url":  "https://github.com/nuhil/bangladesh-geocode/tree/c4b950b5cd2a65d42d75b12f7fad459e12777df6"
+               },
+    "divisions":  [
+                      {
+                          "name":  "Chattogram",
+                          "districts":  [
+                                            {
+                                                "name":  "Cumilla",
+                                                "upazilas":  [
+                                                                 "Debidwar",
+                                                                 "Barura",
+                                                                 "Brahmanpara",
+                                                                 "Chandina",
+                                                                 "Chauddagram",
+                                                                 "Daudkandi",
+                                                                 "Homna",
+                                                                 "Laksam",
+                                                                 "Muradnagar",
+                                                                 "Nangalkot",
+                                                                 "Adarsha Sadar",
+                                                                 "Meghna",
+                                                                 "Manoharganj",
+                                                                 "Sadar Dakkhin",
+                                                                 "Titas",
+                                                                 "Burichang",
+                                                                 "Lalmai"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Feni",
+                                                "upazilas":  [
+                                                                 "Chhagalnaiya",
+                                                                 "Feni Sadar",
+                                                                 "Sonagazi",
+                                                                 "Fulgazi",
+                                                                 "Parashuram",
+                                                                 "Daganbhuiyan"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Brahmanbaria",
+                                                "upazilas":  [
+                                                                 "Brahmanbaria Sadar",
+                                                                 "Kasba",
+                                                                 "Nasirnagar",
+                                                                 "Sarail",
+                                                                 "Ashuganj",
+                                                                 "Akhaura",
+                                                                 "Nabinagar",
+                                                                 "Banchharampur",
+                                                                 "Bijoynagar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Rangamati",
+                                                "upazilas":  [
+                                                                 "Rangamati Sadar",
+                                                                 "Kaptai",
+                                                                 "Kawkhali",
+                                                                 "Baghaichhari",
+                                                                 "Barkal",
+                                                                 "Langadu",
+                                                                 "Rajasthali",
+                                                                 "Belaichhari",
+                                                                 "Jurachhari",
+                                                                 "Naniarchar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Noakhali",
+                                                "upazilas":  [
+                                                                 "Noakhali Sadar",
+                                                                 "Companiganj",
+                                                                 "Begumganj",
+                                                                 "Hatiya",
+                                                                 "Subarnachar",
+                                                                 "Kabirhat",
+                                                                 "Senbag",
+                                                                 "Chatkhil",
+                                                                 "Sonaimuri"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Chandpur",
+                                                "upazilas":  [
+                                                                 "Haimchar",
+                                                                 "Kachua",
+                                                                 "Shahrasti",
+                                                                 "Chandpur Sadar",
+                                                                 "Matlab Dakkhin",
+                                                                 "Hajiganj",
+                                                                 "Matlab Uttar",
+                                                                 "Faridganj"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Lakshmipur",
+                                                "upazilas":  [
+                                                                 "Lakshmipur Sadar",
+                                                                 "Kamalnagar",
+                                                                 "Raipur",
+                                                                 "Ramgati",
+                                                                 "Ramganj"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Chattogram",
+                                                "upazilas":  [
+                                                                 "Rangunia",
+                                                                 "Sitakunda",
+                                                                 "Mirsarai",
+                                                                 "Patiya",
+                                                                 "Sandwip",
+                                                                 "Banshkhali",
+                                                                 "Boalkhali",
+                                                                 "Anwara",
+                                                                 "Chandanaish",
+                                                                 "Satkania",
+                                                                 "Lohagara",
+                                                                 "Hathazari",
+                                                                 "Fatikchhari",
+                                                                 "Raozan",
+                                                                 "Karnaphuli"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Cox\u0027s Bazar",
+                                                "upazilas":  [
+                                                                 "Coxs Bazar Sadar",
+                                                                 "Chakaria",
+                                                                 "Kutubdia",
+                                                                 "Ukhia",
+                                                                 "Maheshkhali",
+                                                                 "Pekua",
+                                                                 "Ramu",
+                                                                 "Teknaf",
+                                                                 "Eidgaon"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Khagrachhari",
+                                                "upazilas":  [
+                                                                 "Khagrachhari Sadar",
+                                                                 "Dighinala",
+                                                                 "Panchhari",
+                                                                 "Lakkhichhari",
+                                                                 "Mahalchhari",
+                                                                 "Manikchhari",
+                                                                 "Ramgarh",
+                                                                 "Matiranga",
+                                                                 "Guimara"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Bandarban",
+                                                "upazilas":  [
+                                                                 "Bandarban Sadar",
+                                                                 "Alikadam",
+                                                                 "Naikkhongchhari",
+                                                                 "Rowangchhari",
+                                                                 "Lama",
+                                                                 "Ruma",
+                                                                 "Thanchi"
+                                                             ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "name":  "Rajshahi",
+                          "districts":  [
+                                            {
+                                                "name":  "Sirajganj",
+                                                "upazilas":  [
+                                                                 "Belkuchi",
+                                                                 "Chouhali",
+                                                                 "Kamarkhanda",
+                                                                 "Kazipur",
+                                                                 "Rayganj",
+                                                                 "Shahjadpur",
+                                                                 "Sirajganj Sadar",
+                                                                 "Tarash",
+                                                                 "Ullapara"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Pabna",
+                                                "upazilas":  [
+                                                                 "Sujanagar",
+                                                                 "Ishwardi",
+                                                                 "Bhangura",
+                                                                 "Pabna Sadar",
+                                                                 "Bera",
+                                                                 "Atgharia",
+                                                                 "Chatmohar",
+                                                                 "Santhia",
+                                                                 "Faridpur"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Bogura",
+                                                "upazilas":  [
+                                                                 "Kahaloo",
+                                                                 "Bogura Sadar",
+                                                                 "Sariakandi",
+                                                                 "Shajahanpur",
+                                                                 "Dupchachia",
+                                                                 "Adamdighi",
+                                                                 "Nandigram",
+                                                                 "Sonatala",
+                                                                 "Dhunat",
+                                                                 "Gabtali",
+                                                                 "Sherpur",
+                                                                 "Shibganj"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Rajshahi",
+                                                "upazilas":  [
+                                                                 "Paba",
+                                                                 "Durgapur",
+                                                                 "Mohanpur",
+                                                                 "Charghat",
+                                                                 "Puthia",
+                                                                 "Bagha",
+                                                                 "Godagari",
+                                                                 "Tanore",
+                                                                 "Bagmara"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Natore",
+                                                "upazilas":  [
+                                                                 "Natore Sadar",
+                                                                 "Singra",
+                                                                 "Baraigram",
+                                                                 "Bagatipara",
+                                                                 "Lalpur",
+                                                                 "Gurudaspur",
+                                                                 "Naldanga"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Joypurhat",
+                                                "upazilas":  [
+                                                                 "Akkelpur",
+                                                                 "Kalai",
+                                                                 "Khetlal",
+                                                                 "Panchbibi",
+                                                                 "Joypurhat Sadar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Chapainababganj",
+                                                "upazilas":  [
+                                                                 "Chapainawabganj Sadar",
+                                                                 "Gomastapur",
+                                                                 "Nachole",
+                                                                 "Bholahat",
+                                                                 "Shibganj"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Naogaon",
+                                                "upazilas":  [
+                                                                 "Mahadebpur",
+                                                                 "Badalgachhi",
+                                                                 "Patnitala",
+                                                                 "Dhamoirhat",
+                                                                 "Niamatpur",
+                                                                 "Manda",
+                                                                 "Atrai",
+                                                                 "Raninagar",
+                                                                 "Naogaon Sadar",
+                                                                 "Porsha",
+                                                                 "Sapahar"
+                                                             ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "name":  "Khulna",
+                          "districts":  [
+                                            {
+                                                "name":  "Jashore",
+                                                "upazilas":  [
+                                                                 "Manirampur",
+                                                                 "Abhaynagar",
+                                                                 "Bagharpara",
+                                                                 "Chaugachha",
+                                                                 "Jhikargachha",
+                                                                 "Keshabpur",
+                                                                 "Jashore Sadar",
+                                                                 "Sharsha"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Satkhira",
+                                                "upazilas":  [
+                                                                 "Ashashuni",
+                                                                 "Debhata",
+                                                                 "Kalaroa",
+                                                                 "Satkhira Sadar",
+                                                                 "Shyamnagar",
+                                                                 "Tala",
+                                                                 "Kaliganj"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Meherpur",
+                                                "upazilas":  [
+                                                                 "Mujibnagar",
+                                                                 "Meherpur Sadar",
+                                                                 "Gangni"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Narail",
+                                                "upazilas":  [
+                                                                 "Narail Sadar",
+                                                                 "Lohagara",
+                                                                 "Kalia"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Chuadanga",
+                                                "upazilas":  [
+                                                                 "Chuadanga Sadar",
+                                                                 "Alamdanga",
+                                                                 "Damurhuda",
+                                                                 "Jibannagar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Kushtia",
+                                                "upazilas":  [
+                                                                 "Kushtia Sadar",
+                                                                 "Kumarkhali",
+                                                                 "Khoksa",
+                                                                 "Mirpur",
+                                                                 "Daulatpur",
+                                                                 "Bheramara"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Magura",
+                                                "upazilas":  [
+                                                                 "Shalikha",
+                                                                 "Sreepur",
+                                                                 "Magura Sadar",
+                                                                 "Mohammadpur"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Khulna",
+                                                "upazilas":  [
+                                                                 "Paikgachha",
+                                                                 "Phultala",
+                                                                 "Dighalia",
+                                                                 "Rupsa",
+                                                                 "Terokhada",
+                                                                 "Dumuria",
+                                                                 "Batiaghata",
+                                                                 "Dacope",
+                                                                 "Koyra"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Bagerhat",
+                                                "upazilas":  [
+                                                                 "Fakirhat",
+                                                                 "Bagerhat Sadar",
+                                                                 "Mollahat",
+                                                                 "Sharankhola",
+                                                                 "Rampal",
+                                                                 "Morelganj",
+                                                                 "Kachua",
+                                                                 "Mongla",
+                                                                 "Chitalmari"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Jhenaidah",
+                                                "upazilas":  [
+                                                                 "Jhenaidah Sadar",
+                                                                 "Shailkupa",
+                                                                 "Harinakundu",
+                                                                 "Kaliganj",
+                                                                 "Kotchandpur",
+                                                                 "Maheshpur"
+                                                             ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "name":  "Barishal",
+                          "districts":  [
+                                            {
+                                                "name":  "Jhalokati",
+                                                "upazilas":  [
+                                                                 "Jhalokathi Sadar",
+                                                                 "Kanthalia",
+                                                                 "Nalchhity",
+                                                                 "Rajapur"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Patuakhali",
+                                                "upazilas":  [
+                                                                 "Bauphal",
+                                                                 "Patuakhali Sadar",
+                                                                 "Dumki",
+                                                                 "Dashmina",
+                                                                 "Kalapara",
+                                                                 "Mirzaganj",
+                                                                 "Galachipa",
+                                                                 "Rangabali"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Pirojpur",
+                                                "upazilas":  [
+                                                                 "Pirojpur Sadar",
+                                                                 "Nazirpur",
+                                                                 "Kawkhali",
+                                                                 "Indurkani",
+                                                                 "Bhandaria",
+                                                                 "Mathbaria",
+                                                                 "Nesarabad (Swarupkathi)"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Barishal",
+                                                "upazilas":  [
+                                                                 "Barishal Sadar (Kotwali)",
+                                                                 "Bakerganj",
+                                                                 "Babuganj",
+                                                                 "Ujirpur",
+                                                                 "Banaripara",
+                                                                 "Gaurnadi",
+                                                                 "Agailjhara",
+                                                                 "Mehendiganj",
+                                                                 "Muladi",
+                                                                 "Hijla"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Bhola",
+                                                "upazilas":  [
+                                                                 "Bhola Sadar",
+                                                                 "Borhanuddin",
+                                                                 "Charfasson",
+                                                                 "Daulatkhan",
+                                                                 "Monpura",
+                                                                 "Tazumuddin",
+                                                                 "Lalmohan"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Barguna",
+                                                "upazilas":  [
+                                                                 "Amtali",
+                                                                 "Barguna Sadar",
+                                                                 "Betagi",
+                                                                 "Bamna",
+                                                                 "Patharghata",
+                                                                 "Taltali"
+                                                             ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "name":  "Sylhet",
+                          "districts":  [
+                                            {
+                                                "name":  "Sylhet",
+                                                "upazilas":  [
+                                                                 "Balaganj",
+                                                                 "Beanibazar",
+                                                                 "Bishwanath",
+                                                                 "Companiganj",
+                                                                 "Fenchuganj",
+                                                                 "Golapganj",
+                                                                 "Gowainghat",
+                                                                 "Jaintapur",
+                                                                 "Kanaighat",
+                                                                 "Sylhet Sadar",
+                                                                 "Zakiganj",
+                                                                 "Dakkhin Surma",
+                                                                 "Osmaninagar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Moulvibazar",
+                                                "upazilas":  [
+                                                                 "Baralekha",
+                                                                 "Kamalganj",
+                                                                 "Kulaura",
+                                                                 "Moulvibazar Sadar",
+                                                                 "Rajnagar",
+                                                                 "Sreemangal",
+                                                                 "Juri"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Habiganj",
+                                                "upazilas":  [
+                                                                 "Nabiganj",
+                                                                 "Bahubal",
+                                                                 "Ajmiriganj",
+                                                                 "Baniachong",
+                                                                 "Lakhai",
+                                                                 "Chunarughat",
+                                                                 "Habiganj Sadar",
+                                                                 "Madhabpur",
+                                                                 "Shayestaganj"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Sunamganj",
+                                                "upazilas":  [
+                                                                 "Sunamganj Sadar",
+                                                                 "Shantiganj",
+                                                                 "Bishwambharpur",
+                                                                 "Chhatak",
+                                                                 "Jagannathpur",
+                                                                 "Dowarabazar",
+                                                                 "Tahirpur",
+                                                                 "Dharmapasha",
+                                                                 "Jamalganj",
+                                                                 "Shalla",
+                                                                 "Derai",
+                                                                 "Madhyanagar"
+                                                             ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "name":  "Dhaka",
+                          "districts":  [
+                                            {
+                                                "name":  "Narsingdi",
+                                                "upazilas":  [
+                                                                 "Belabo",
+                                                                 "Manohardi",
+                                                                 "Narsingdi Sadar",
+                                                                 "Palash",
+                                                                 "Raipura",
+                                                                 "Shibpur"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Gazipur",
+                                                "upazilas":  [
+                                                                 "Kaliganj",
+                                                                 "Kaliakair",
+                                                                 "Kapasia",
+                                                                 "Gazipur Sadar",
+                                                                 "Sreepur"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Shariatpur",
+                                                "upazilas":  [
+                                                                 "Shariatpur Sadar",
+                                                                 "Naria",
+                                                                 "Zajira",
+                                                                 "Gosairhat",
+                                                                 "Bhedarganj",
+                                                                 "Damudya"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Narayanganj",
+                                                "upazilas":  [
+                                                                 "Araihazar",
+                                                                 "Bandar",
+                                                                 "Narayanganj Sadar",
+                                                                 "Rupganj",
+                                                                 "Sonargaon"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Tangail",
+                                                "upazilas":  [
+                                                                 "Basail",
+                                                                 "Bhuanpur",
+                                                                 "Delduar",
+                                                                 "Ghatail",
+                                                                 "Gopalpur",
+                                                                 "Madhupur",
+                                                                 "Mirzapur",
+                                                                 "Nagarpur",
+                                                                 "Sakhipur",
+                                                                 "Tangail Sadar",
+                                                                 "Kalihati",
+                                                                 "Dhanbari"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Kishoreganj",
+                                                "upazilas":  [
+                                                                 "Itna",
+                                                                 "Katiadi",
+                                                                 "Bhairab",
+                                                                 "Tarail",
+                                                                 "Hossainpur",
+                                                                 "Pakundia",
+                                                                 "Kuliarchar",
+                                                                 "Kishoreganj Sadar",
+                                                                 "Karimganj",
+                                                                 "Bajitpur",
+                                                                 "Austagram",
+                                                                 "Mithamain",
+                                                                 "Nikli"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Manikganj",
+                                                "upazilas":  [
+                                                                 "Harirampur",
+                                                                 "Saturia",
+                                                                 "Manikganj Sadar",
+                                                                 "Ghior",
+                                                                 "Shibalay",
+                                                                 "Daulatpur",
+                                                                 "Singair"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Dhaka",
+                                                "upazilas":  [
+                                                                 "Savar",
+                                                                 "Dhamrai",
+                                                                 "Keraniganj",
+                                                                 "Nawabganj",
+                                                                 "Dohar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Munshiganj",
+                                                "upazilas":  [
+                                                                 "Munshiganj Sadar",
+                                                                 "Sreenagar",
+                                                                 "Sirajdikhan",
+                                                                 "Louhajang",
+                                                                 "Gazaria",
+                                                                 "Tongibari"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Rajbari",
+                                                "upazilas":  [
+                                                                 "Rajbari Sadar",
+                                                                 "Goalanda",
+                                                                 "Pangsha",
+                                                                 "Baliakandi",
+                                                                 "Kalukhali"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Madaripur",
+                                                "upazilas":  [
+                                                                 "Madaripur Sadar",
+                                                                 "Shibchar",
+                                                                 "Kalkini",
+                                                                 "Rajoir",
+                                                                 "Dasar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Gopalganj",
+                                                "upazilas":  [
+                                                                 "Gopalganj Sadar",
+                                                                 "Kashiani",
+                                                                 "Tungipara",
+                                                                 "Kotalipara",
+                                                                 "Muksudpur"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Faridpur",
+                                                "upazilas":  [
+                                                                 "Faridpur Sadar",
+                                                                 "Alfadanga",
+                                                                 "Boalmari",
+                                                                 "Sadarpur",
+                                                                 "Nagarkanda",
+                                                                 "Bhanga",
+                                                                 "Char Bhadrasan",
+                                                                 "Madhukhali",
+                                                                 "Saltha"
+                                                             ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "name":  "Rangpur",
+                          "districts":  [
+                                            {
+                                                "name":  "Panchagarh",
+                                                "upazilas":  [
+                                                                 "Panchagarh Sadar",
+                                                                 "Debiganj",
+                                                                 "Boda",
+                                                                 "Atowari",
+                                                                 "Tentulia"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Dinajpur",
+                                                "upazilas":  [
+                                                                 "Nababganj",
+                                                                 "Birganj",
+                                                                 "Ghoraghat",
+                                                                 "Birampur",
+                                                                 "Parbatipur",
+                                                                 "Bochaganj",
+                                                                 "Kaharole",
+                                                                 "Fulbari",
+                                                                 "Dinajpur Sadar",
+                                                                 "Hakimpur",
+                                                                 "Khansama",
+                                                                 "Birol",
+                                                                 "Chirirbandar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Lalmonirhat",
+                                                "upazilas":  [
+                                                                 "Lalmonirhat Sadar",
+                                                                 "Kaliganj",
+                                                                 "Hatibandha",
+                                                                 "Patgram",
+                                                                 "Aditmari"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Nilphamari",
+                                                "upazilas":  [
+                                                                 "Saidpur",
+                                                                 "Domar",
+                                                                 "Dimla",
+                                                                 "Jaldhaka",
+                                                                 "Kishoreganj",
+                                                                 "Nilphamari Sadar"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Gaibandha",
+                                                "upazilas":  [
+                                                                 "Sadullapur",
+                                                                 "Gaibandha Sadar",
+                                                                 "Palashbari",
+                                                                 "Saghata",
+                                                                 "Gobindaganj",
+                                                                 "Sundarganj",
+                                                                 "Fulchhari"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Thakurgaon",
+                                                "upazilas":  [
+                                                                 "Thakurgaon Sadar",
+                                                                 "Pirganj",
+                                                                 "Ranishankail",
+                                                                 "Haripur",
+                                                                 "Baliadangi"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Rangpur",
+                                                "upazilas":  [
+                                                                 "Rangpur Sadar",
+                                                                 "Gangachara",
+                                                                 "Taraganj",
+                                                                 "Badarganj",
+                                                                 "Mithapukur",
+                                                                 "Pirganj",
+                                                                 "Kaunia",
+                                                                 "Pirgachha"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Kurigram",
+                                                "upazilas":  [
+                                                                 "Kurigram Sadar",
+                                                                 "Nageshwari",
+                                                                 "Bhurungamari",
+                                                                 "Phulbari",
+                                                                 "Rajarhat",
+                                                                 "Ulipur",
+                                                                 "Chilmari",
+                                                                 "Roumari",
+                                                                 "Rajibpur"
+                                                             ]
+                                            }
+                                        ]
+                      },
+                      {
+                          "name":  "Mymensingh",
+                          "districts":  [
+                                            {
+                                                "name":  "Sherpur",
+                                                "upazilas":  [
+                                                                 "Sherpur Sadar",
+                                                                 "Nalitabari",
+                                                                 "Sreebardi",
+                                                                 "Nakla",
+                                                                 "Jhenaigati"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Mymensingh",
+                                                "upazilas":  [
+                                                                 "Fulbaria",
+                                                                 "Trishal",
+                                                                 "Bhaluka",
+                                                                 "Muktagachha",
+                                                                 "Mymensingh Sadar",
+                                                                 "Dhobaura",
+                                                                 "Fulpur",
+                                                                 "Haluaghat",
+                                                                 "Gouripur",
+                                                                 "Gafargaon",
+                                                                 "Ishwarganj",
+                                                                 "Nandail",
+                                                                 "Tarakanda"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Jamalpur",
+                                                "upazilas":  [
+                                                                 "Jamalpur Sadar",
+                                                                 "Melandaha",
+                                                                 "Islampur",
+                                                                 "Dewanganj",
+                                                                 "Sarishabari",
+                                                                 "Madarganj",
+                                                                 "Bakshiganj"
+                                                             ]
+                                            },
+                                            {
+                                                "name":  "Netrakona",
+                                                "upazilas":  [
+                                                                 "Barhatta",
+                                                                 "Durgapur",
+                                                                 "Kendua",
+                                                                 "Atpara",
+                                                                 "Madan",
+                                                                 "Khaliajuri",
+                                                                 "Kalmakanda",
+                                                                 "Mohanganj",
+                                                                 "Purbadhala",
+                                                                 "Netrakona Sadar"
+                                                             ]
+                                            }
+                                        ]
+                      }
+                  ]
+}

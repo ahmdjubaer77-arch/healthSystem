@@ -43,8 +43,8 @@ function normalizeFilter(value, field) {
   return normalized
 }
 
-function sanitizeRequest(request) {
-  return {
+function sanitizeRequest(request, { includeContact = false } = {}) {
+  const sanitized = {
     id: request._id.toString(),
     requesterName: request.requesterName,
     requestType: request.requestType,
@@ -53,6 +53,7 @@ function sanitizeRequest(request) {
     division: request.division || null,
     district: request.district || null,
     upazila: request.upazila || null,
+    area: request.area || null,
     locationType: request.locationType || null,
     status: request.status,
     verificationStatus: request.verificationStatus,
@@ -60,6 +61,10 @@ function sanitizeRequest(request) {
     createdAt: request.createdAt,
     updatedAt: request.updatedAt,
   }
+  if (includeContact && request.contactPhoneConsent && request.contactPhone) {
+    sanitized.contactPhone = request.contactPhone
+  }
+  return sanitized
 }
 
 async function getEmergencyRequests(query = {}) {
@@ -82,12 +87,12 @@ async function getEmergencyRequests(query = {}) {
     const pattern = { $regex: escapeRegex(search), $options: 'i' }
     conditions.push({ $or: [
       { requesterName: pattern }, { requestType: pattern }, { hospitalName: pattern }, { ambulanceName: pattern },
-      { division: pattern }, { district: pattern }, { upazila: pattern },
+      { division: pattern }, { district: pattern }, { upazila: pattern }, { area: pattern },
     ] })
   }
   if (location) {
     const pattern = { $regex: escapeRegex(location), $options: 'i' }
-    conditions.push({ $or: [{ division: pattern }, { district: pattern }, { upazila: pattern }] })
+    conditions.push({ $or: [{ division: pattern }, { district: pattern }, { upazila: pattern }, { area: pattern }] })
   }
   if (conditions.length) filter.$and = conditions
   const [requests, total] = await Promise.all([
@@ -101,7 +106,7 @@ async function getEmergencyRequestById(id) {
   if (!mongoose.isValidObjectId(id)) throw createError('Emergency request not found', 404)
   const request = await EmergencyRequest.findById(id).lean()
   if (!request) throw createError('Emergency request not found', 404)
-  return sanitizeRequest(request)
+  return sanitizeRequest(request, { includeContact: true })
 }
 
 async function updateEmergencyRequestStatus(id, input, actor) {

@@ -160,7 +160,10 @@ function App() {
       <div className="app-shell min-h-screen text-[var(--text-soft)]">
         <div className={`mx-auto max-w-[1440px] px-3 pb-10 pt-3 sm:px-5 lg:px-8 ${isAdminRoute ? 'admin-app-frame' : ''}`}>
           {!isAdminRoute && <Navbar />}
-          <main ref={mainRef} className={isAdminRoute ? 'admin-route-host' : 'mt-5'}>
+          <main
+            ref={mainRef}
+            className={isAdminRoute ? 'admin-route-host' : location.pathname === '/' ? 'home-route-host' : 'mt-5'}
+          >
             <Suspense fallback={<div className="app-route-loading" role="status">Loading page…</div>}>
               <Routes location={location}>
                 <Route

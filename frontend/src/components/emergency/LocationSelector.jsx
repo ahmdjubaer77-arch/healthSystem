@@ -2,44 +2,81 @@ import ThemedSelect from '../common/ThemedSelect'
 import { LocateFixed, MapPin } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import GlassCard from '../common/GlassCard'
-import { getPublicLocationOptions } from '../../services/api'
+import { getPublicBangladeshLocations, getPublicLocationOptions } from '../../services/api'
 import { useLanguage } from '../../context/LanguageContext'
 
-const EMPTY_OPTIONS = { divisions: [], districts: [], upazilas: [], areas: [] }
 const LOCATION_FIELDS = ['division', 'district', 'upazila', 'area']
 
 function LocationSelector({ selectedLocation, onChange }) {
   const { t } = useLanguage()
-  const [options, setOptions] = useState(EMPTY_OPTIONS)
-  const [loadingOptions, setLoadingOptions] = useState(true)
-  const [optionsError, setOptionsError] = useState('')
-  const [optionsReloadKey, setOptionsReloadKey] = useState(0)
+  const [divisions, setDivisions] = useState([])
+  const [loadingDivisions, setLoadingDivisions] = useState(true)
+  const [divisionsError, setDivisionsError] = useState('')
+  const [divisionsReloadKey, setDivisionsReloadKey] = useState(0)
+  const [areas, setAreas] = useState([])
+  const [loadingAreas, setLoadingAreas] = useState(false)
+  const [areasError, setAreasError] = useState('')
+  const [areasReloadKey, setAreasReloadKey] = useState(0)
   const [isLocating, setIsLocating] = useState(false)
   const [permissionState, setPermissionState] = useState('Location has not been requested')
 
   useEffect(() => {
     let active = true
-    setLoadingOptions(true)
-    setOptionsError('')
-    setOptions(EMPTY_OPTIONS)
+    setLoadingDivisions(true)
+    setDivisionsError('')
 
+    getPublicBangladeshLocations().then((result) => {
+      if (!Array.isArray(result?.divisions) || result.divisions.some((division) => (
+        typeof division.name !== 'string'
+        || !Array.isArray(division.districts)
+        || division.districts.some((district) => (
+          typeof district.name !== 'string' || !Array.isArray(district.upazilas)
+        ))
+      ))) {
+        throw new Error('The administrative-location service returned invalid options.')
+      }
+      if (active) setDivisions(result.divisions)
+    }).catch((error) => {
+      if (active) setDivisionsError(error.message)
+    }).finally(() => {
+      if (active) setLoadingDivisions(false)
+    })
+
+    return () => { active = false }
+  }, [divisionsReloadKey])
+
+  useEffect(() => {
+    let active = true
+    setAreas([])
+    setAreasError('')
+    if (!selectedLocation.upazila) {
+      setLoadingAreas(false)
+      return () => { active = false }
+    }
+
+    setLoadingAreas(true)
     getPublicLocationOptions('ambulance', {
       division: selectedLocation.division,
       district: selectedLocation.district,
       upazila: selectedLocation.upazila,
     }).then((result) => {
-      if (!result || LOCATION_FIELDS.some((field) => !Array.isArray(result[`${field}s`]))) {
-        throw new Error('The location service returned invalid options.')
+      if (!Array.isArray(result?.areas)) {
+        throw new Error('The service-area lookup returned invalid options.')
       }
-      if (active) setOptions(result)
+      if (active) setAreas(result.areas)
     }).catch((error) => {
-      if (active) setOptionsError(error.message)
+      if (active) setAreasError(error.message)
     }).finally(() => {
-      if (active) setLoadingOptions(false)
+      if (active) setLoadingAreas(false)
     })
 
     return () => { active = false }
-  }, [optionsReloadKey, selectedLocation.district, selectedLocation.division, selectedLocation.upazila])
+  }, [areasReloadKey, selectedLocation.district, selectedLocation.division, selectedLocation.upazila])
+
+  const selectedDivision = divisions.find((division) => division.name === selectedLocation.division)
+  const selectedDistrict = selectedDivision?.districts.find((district) => district.name === selectedLocation.district)
+  const districts = selectedDivision?.districts || []
+  const upazilas = selectedDistrict?.upazilas || []
 
   const updateLocation = (field, value) => {
     const nextLocation = { ...selectedLocation, [field]: value, approx: '' }
@@ -70,7 +107,7 @@ function LocationSelector({ selectedLocation, onChange }) {
           ...selectedLocation,
           approx: `Approx. ${coords.latitude.toFixed(3)}, ${coords.longitude.toFixed(3)}`,
         })
-        setPermissionState('Approximate coordinates stay on this device until you choose to share them')
+        setPermissionState('Location captured on this device. Select the area fields manually; automatic address lookup is not configured.')
         setIsLocating(false)
       },
       (error) => {
@@ -109,17 +146,17 @@ function LocationSelector({ selectedLocation, onChange }) {
 
       <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
         {[
-          { key: 'division', label: 'Division', placeholder: 'Any division', choices: options.divisions, disabled: false },
-          { key: 'district', label: 'District', placeholder: 'Any district', choices: options.districts, disabled: !selectedLocation.division },
-          { key: 'upazila', label: 'Upazila', placeholder: 'Any upazila', choices: options.upazilas, disabled: !selectedLocation.district },
-          { key: 'area', label: 'Service area', placeholder: 'Any service area', choices: options.areas, disabled: !selectedLocation.upazila },
+          { key: 'division', label: 'Division', placeholder: 'Choose a division', choices: divisions.map((item) => item.name), disabled: loadingDivisions || divisions.length === 0 },
+          { key: 'district', label: 'District', placeholder: 'Choose a district', choices: districts.map((item) => item.name), disabled: loadingDivisions || !selectedDivision },
+          { key: 'upazila', label: 'Upazila', placeholder: 'Choose an upazila', choices: upazilas, disabled: loadingDivisions || !selectedDistrict },
+          { key: 'area', label: 'Service area', placeholder: 'Optional service area', choices: areas, disabled: loadingAreas || !selectedLocation.upazila || areas.length === 0 },
         ].map(({ key, label, placeholder, choices, disabled }) => (
           <label key={key} className="block text-sm text-slate-200">
             <span className="mb-2 block text-xs uppercase tracking-[0.14em] text-slate-300">{label}</span>
             <ThemedSelect
               value={selectedLocation[key] || ''}
               onChange={(event) => updateLocation(key, event.target.value)}
-              disabled={loadingOptions || disabled || choices.length === 0}
+              disabled={disabled || choices.length === 0}
               className="w-full rounded-2xl border border-white/10 bg-slate-950/20 px-3 py-3 text-white focus:outline-none focus:ring-2 focus:ring-cyan-300/70 disabled:cursor-not-allowed disabled:opacity-60"
             >
               <option value="">{placeholder}</option>
@@ -129,17 +166,26 @@ function LocationSelector({ selectedLocation, onChange }) {
         ))}
       </div>
 
-      {!loadingOptions && !optionsError && options.divisions.length === 0 && (
+      {divisionsError && (
+        <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-rose-200" role="alert">
+          <span>{divisionsError}</span>
+          <button type="button" onClick={() => setDivisionsReloadKey((current) => current + 1)} className="underline underline-offset-2">
+            Retry location options
+          </button>
+        </div>
+      )}
+
+      {selectedLocation.upazila && !loadingAreas && !areasError && areas.length === 0 && (
         <p className="mt-4 text-sm text-slate-300" role="status">
-          {t('emergencyNoAreas', 'No verified ambulance service locations are listed right now.')}
+          {t('emergencyNoAreas', 'No verified ambulance service areas are listed for this upazila.')}
         </p>
       )}
 
-      {optionsError && (
+      {areasError && (
         <div className="mt-4 flex flex-wrap items-center gap-3 text-sm text-rose-200" role="alert">
-          <span>{optionsError}</span>
-          <button type="button" onClick={() => setOptionsReloadKey((current) => current + 1)} className="underline underline-offset-2">
-            Retry location options
+          <span>{areasError}</span>
+          <button type="button" onClick={() => setAreasReloadKey((current) => current + 1)} className="underline underline-offset-2">
+            Retry service areas
           </button>
         </div>
       )}

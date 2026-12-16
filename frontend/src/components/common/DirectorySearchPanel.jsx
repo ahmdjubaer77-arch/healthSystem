@@ -18,9 +18,13 @@ function DirectorySearchPanel({
 }) {
   const [activeFilter, setActiveFilter] = useState(null)
   const activeOption = filterOptions.find((option) => option.key === activeFilter)
+  const submitSearch = (event) => {
+    event.preventDefault()
+    onSearch?.(event)
+  }
 
   return (
-    <GlassCard className="directory-search-panel unified-search-panel">
+    <GlassCard as="form" onSubmit={submitSearch} className="directory-search-panel unified-search-panel">
       {(heading || description) && (
         <div className="directory-panel-heading unified-search-heading">
           {heading && <h2>{heading}</h2>}
@@ -113,7 +117,7 @@ function DirectorySearchPanel({
             </button>
           )}
           {onSearch && (
-            <button type="button" onClick={onSearch} className="unified-action-button unified-primary-action">
+            <button type="submit" className="unified-action-button unified-primary-action">
               <Search size={15} aria-hidden="true" />
               <span>{actionLabel || 'Search'}</span>
             </button>

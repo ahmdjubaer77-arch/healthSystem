@@ -3,7 +3,6 @@ import { ArrowRight, MapPin, Pill, Stethoscope } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Hero from '../components/home/Hero'
 import QuickSearch from '../components/home/QuickSearch'
-import ServiceGrid from '../components/home/ServiceGrid'
 import EmergencyPanel from '../components/home/EmergencyPanel'
 import NearbyHospitals from '../components/home/NearbyHospitals'
 import BloodFinderPreview from '../components/home/BloodFinderPreview'
@@ -39,7 +38,6 @@ function Home() {
     <div className="home-page pb-6">
       <Hero />
       <QuickSearch />
-      <ServiceGrid />
       <EmergencyPanel />
 
       <div className="home-discovery-grid">

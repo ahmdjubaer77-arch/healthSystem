@@ -67,6 +67,7 @@ function Hospitals() {
         onQueryChange={setQuery}
         filters={filters}
         onFilterChange={updateLocationFilter}
+        onSearch={applyFilters}
       />
 
       <div className="hospital-result-toolbar flex items-center justify-between gap-3">
