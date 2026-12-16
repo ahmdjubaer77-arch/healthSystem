@@ -13383,12 +13383,26 @@ body {
   color: #ffffff !important;
 }
 
+:root[data-theme='light'] .app-shell .navbar-shell:not(.navbar-home) .navbar-link,
+:root[data-theme='dark'] .app-shell .navbar-shell:not(.navbar-home) .navbar-link {
+  min-height: 2.3rem;
+  padding: 0.45rem 0.82rem;
+  border-radius: 999px !important;
+  font-size: 0.76rem;
+  line-height: 1;
+}
+
 :root[data-theme='light'] .app-shell .navbar-shell:not(.navbar-home) .navbar-link[aria-current='page'],
 :root[data-theme='dark'] .app-shell .navbar-shell:not(.navbar-home) .navbar-link[aria-current='page'] {
   border-color: rgba(66, 232, 139, 0.72) !important;
   background: var(--nirogix-mint) !important;
   box-shadow: 0 4px 14px rgba(0, 25, 19, 0.14) !important;
   color: var(--nirogix-emerald-950) !important;
+}
+
+:root[data-theme='light'] .app-shell .navbar-shell:not(.navbar-home) .navbar-link[aria-current='page']::after,
+:root[data-theme='dark'] .app-shell .navbar-shell:not(.navbar-home) .navbar-link[aria-current='page']::after {
+  display: none !important;
 }
 
 :root[data-theme='light'] .app-shell .navbar-shell:not(.navbar-home) .navbar-search-trigger,
@@ -13946,5 +13960,67 @@ body {
 
   :root .app-shell .navbar-shell.navbar-home .navbar-profile-slot {
     align-self: center;
+  }
+}
+
+:root .app-shell .navbar-shell,
+:root .app-shell .navbar-shell.is-scrolled,
+:root .app-shell .navbar-shell.navbar-home,
+:root .app-shell .navbar-shell.navbar-home.is-scrolled {
+  min-height: 4rem;
+}
+
+@media (min-width: 1024px) {
+  :root .app-shell .navbar-shell .navbar-layout,
+  :root .app-shell .navbar-shell.is-scrolled .navbar-layout,
+  :root .app-shell .navbar-shell.navbar-home .navbar-layout,
+  :root .app-shell .navbar-shell.navbar-home.is-scrolled .navbar-layout {
+    min-height: 3.9rem;
+    padding-block: 0.5rem;
+  }
+}
+
+@media (max-width: 1023px) {
+  :root .app-shell .navbar-shell,
+  :root .app-shell .navbar-shell.is-scrolled,
+  :root .app-shell .navbar-shell.navbar-home,
+  :root .app-shell .navbar-shell.navbar-home.is-scrolled {
+    display: flex;
+    align-items: center;
+  }
+
+  :root .app-shell .navbar-shell .navbar-layout,
+  :root .app-shell .navbar-shell.is-scrolled .navbar-layout,
+  :root .app-shell .navbar-shell.navbar-home .navbar-layout,
+  :root .app-shell .navbar-shell.navbar-home.is-scrolled .navbar-layout {
+    width: 100%;
+    min-height: 3.25rem;
+    align-items: center !important;
+    padding-block: 0 !important;
+  }
+}
+
+:root .app-shell .navbar-shell,
+:root .app-shell .navbar-shell.is-scrolled,
+:root .app-shell .navbar-shell.navbar-home,
+:root .app-shell .navbar-shell.navbar-home.is-scrolled {
+  margin-inline: auto !important;
+}
+
+:root .app-shell .navbar-layout,
+:root .app-shell .navbar-shell.is-scrolled .navbar-layout,
+:root .app-shell .navbar-shell.navbar-home .navbar-layout,
+:root .app-shell .navbar-shell.navbar-home.is-scrolled .navbar-layout {
+  align-items: center !important;
+}
+
+@media (max-width: 639px) {
+  :root .app-shell .navbar-shell,
+  :root .app-shell .navbar-shell.is-scrolled,
+  :root .app-shell .navbar-shell.navbar-home,
+  :root .app-shell .navbar-shell.navbar-home.is-scrolled {
+    width: calc(100% - 1rem);
+    max-width: 1440px;
+    margin-inline: auto !important;
   }
 }
