@@ -78,6 +78,7 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
   const reducedMotion = useReducedMotion()
   const messageListRef = useRef(null)
   const launcherRef = useRef(null)
+  const viewportRef = useRef(null)
   const requestControllerRef = useRef(null)
   const requestInFlightRef = useRef(false)
   const labels = copy[language]
@@ -99,6 +100,33 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
     window.addEventListener('keydown', handleKeyDown)
     return () => window.removeEventListener('keydown', handleKeyDown)
   }, [closeChat, isOpen])
+
+  useEffect(() => {
+    if (!isOpen || !window.visualViewport) return undefined
+
+    const viewport = window.visualViewport
+    const updateViewport = () => {
+      const root = viewportRef.current
+      if (!root) return
+
+      root.style.setProperty('--assistant-viewport-offset-top', `${viewport.offsetTop}px`)
+      root.style.setProperty(
+        '--assistant-keyboard-inset',
+        `${Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)}px`,
+      )
+    }
+
+    updateViewport()
+    viewport.addEventListener('resize', updateViewport)
+    viewport.addEventListener('scroll', updateViewport)
+    window.addEventListener('resize', updateViewport)
+
+    return () => {
+      viewport.removeEventListener('resize', updateViewport)
+      viewport.removeEventListener('scroll', updateViewport)
+      window.removeEventListener('resize', updateViewport)
+    }
+  }, [isOpen])
 
   useEffect(() => () => requestControllerRef.current?.abort(), [])
 
@@ -193,7 +221,7 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
   if (typeof document === 'undefined') return null
 
   return createPortal(
-    <div className="pointer-events-none fixed inset-0 z-[70]">
+    <div ref={viewportRef} className="pointer-events-none fixed inset-0 z-[70]">
       <AnimatePresence>
         {isOpen && (
           <motion.section
@@ -347,7 +375,7 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
         aria-expanded={isOpen}
         whileHover={reducedMotion ? undefined : { scale: 1.05 }}
         whileTap={reducedMotion ? undefined : { scale: 0.96 }}
-        className={`assistant-launcher pointer-events-auto fixed right-4 flex h-14 w-14 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:right-6 ${isHealthPage ? 'bottom-[calc(5.5rem+env(safe-area-inset-bottom))] xl:bottom-6' : 'bottom-4 sm:bottom-6'}`}
+        className={`assistant-launcher pointer-events-auto fixed right-4 flex h-14 w-14 items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-200 focus-visible:ring-offset-2 focus-visible:ring-offset-slate-950 sm:right-6 ${isHealthPage ? 'bottom-[calc(5.5rem+env(safe-area-inset-bottom))] xl:bottom-6' : 'bottom-4 sm:bottom-6'}${isOpen ? ' is-chat-open' : ''}`}
       >
         {isOpen ? <X size={22} /> : <img src="/ai-assistant.png" alt="" aria-hidden="true" className="assistant-avatar-image h-9 w-9" />}
       </motion.button>

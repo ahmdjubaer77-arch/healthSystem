@@ -14024,3 +14024,370 @@ body {
     margin-inline: auto !important;
   }
 }
+
+@media (max-width: 480px) {
+  :root .app-shell .home-page .quick-location-search {
+    gap: 0.4rem;
+  }
+
+  :root .app-shell .home-page .quick-location-search-field {
+    flex: 1 1 0;
+  }
+
+  :root .app-shell .home-page .quick-location-search-field input {
+    font-size: 0.74rem;
+  }
+
+  :root .app-shell .home-page .quick-location-submit {
+    width: 2.65rem;
+    min-width: 2.65rem;
+    max-width: 2.65rem;
+    min-height: 2.65rem;
+    flex: 0 0 2.65rem;
+    padding: 0;
+  }
+
+  :root .app-shell .home-page .quick-location-submit svg {
+    width: 0.875rem;
+    height: 0.875rem;
+  }
+}
+
+@media (max-width: 360px) {
+  :root .app-shell .home-page .quick-location-submit {
+    width: 2.4rem;
+    min-width: 2.4rem;
+    max-width: 2.4rem;
+    min-height: 2.4rem;
+    flex-basis: 2.4rem;
+  }
+}
+
+.app-shell .home-page .quick-access-shell {
+  border-color: rgba(130, 165, 149, 0.38) !important;
+  background: linear-gradient(145deg, #0b211c, #102922) !important;
+  box-shadow: 0 18px 42px rgba(0, 20, 15, 0.2);
+  color: #f5faf7;
+}
+
+.app-shell .home-page .quick-access-content {
+  gap: 1.35rem;
+}
+
+.app-shell .home-page .quick-access-heading {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+.app-shell .home-page .quick-access-eyebrow {
+  color: #63e9a5;
+}
+
+.app-shell .home-page .quick-access-heading h2 {
+  color: #f6f8f7;
+  font-size: clamp(1.75rem, 4vw, 2.65rem);
+  line-height: 1.08;
+}
+
+.app-shell .home-page .quick-access-heading h2 span {
+  color: #52e5a0;
+}
+
+.app-shell .home-page .quick-access-heading > div:first-child > p:last-child {
+  color: #b2c2bb;
+  font-size: 0.92rem;
+}
+
+.app-shell .home-page .quick-location-search {
+  gap: 0.8rem;
+}
+
+.app-shell .home-page .quick-location-search-field {
+  height: 3.65rem;
+  gap: 0.85rem;
+  padding-inline: 1rem;
+  border-color: #50685f;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.025);
+  color: #63e9a5;
+}
+
+.app-shell .home-page .quick-location-search-field:focus-within {
+  border-color: #52e5a0;
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: 0 0 0 3px rgba(82, 229, 160, 0.13);
+}
+
+.app-shell .home-page .quick-location-search-field input {
+  color: #f5faf7 !important;
+  font-size: 0.95rem;
+}
+
+.app-shell .home-page .quick-location-search-field input::placeholder {
+  color: #b5c3bd;
+}
+
+.app-shell .home-page .quick-location-submit {
+  width: 4.1rem;
+  min-width: 4.1rem;
+  max-width: 4.1rem;
+  min-height: 3.55rem;
+  flex: 0 0 4.1rem;
+  border-color: #70efb0;
+  border-radius: 0.9rem;
+  background: #70efb0;
+  color: #06241a;
+  box-shadow: none;
+}
+
+.app-shell .home-page .quick-location-submit span {
+  display: none;
+}
+
+.app-shell .home-page .quick-location-submit:hover:not(:disabled) {
+  background: #9af5c6;
+}
+
+.app-shell .home-page .quick-service-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.app-shell .home-page .quick-service-card {
+  min-height: 6rem;
+  gap: 0.85rem;
+  padding: 0.85rem 1rem;
+  border-color: #354e45;
+  border-radius: 1rem;
+  background: linear-gradient(145deg, #102820, #10251f);
+  color: #f5faf7;
+  box-shadow: none;
+}
+
+.app-shell .home-page .quick-service-card:last-child {
+  grid-column: 1 / -1;
+}
+
+.app-shell .home-page .quick-service-card:hover {
+  border-color: #5bd99b;
+  background: #15372a;
+}
+
+.app-shell .home-page .quick-service-card.is-selected {
+  border-color: #54d89a;
+  background: linear-gradient(130deg, #176242, #155239);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(112, 239, 176, 0.12);
+}
+
+.app-shell .home-page .quick-service-icon,
+:root[data-theme='dark'] .app-shell .home-page .quick-service-icon {
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 0;
+  background: transparent;
+  color: #63e9a5;
+}
+
+.app-shell .home-page .quick-service-icon svg {
+  width: 2rem;
+  height: 2rem;
+}
+
+.app-shell .home-page .quick-service-indicator {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.app-shell .home-page .quick-service-card:hover .quick-service-icon {
+  background: transparent;
+}
+
+.app-shell .home-page .quick-service-title {
+  color: #f5faf7;
+  font-size: 0.98rem;
+}
+
+.app-shell .home-page .quick-service-detail {
+  color: #b5c3bd;
+  font-size: 0.76rem;
+}
+
+.app-shell .home-page .quick-service-indicator {
+  color: #dce8e1;
+}
+
+@media (max-width: 700px) {
+  .app-shell .home-page .quick-access-shell {
+    margin: -2.35rem 0 1.35rem;
+    padding: 1rem;
+  }
+
+  .app-shell .home-page .quick-access-content {
+    gap: 1rem;
+  }
+
+  .app-shell .home-page .quick-access-heading {
+    gap: 0.85rem;
+  }
+
+  .app-shell .home-page .quick-access-heading h2 {
+    font-size: clamp(1.6rem, 7vw, 2rem);
+  }
+
+  .app-shell .home-page .quick-access-heading > div:first-child > p:last-child {
+    font-size: 0.8rem;
+  }
+
+  .app-shell .home-page .quick-location-search {
+    gap: 0.5rem;
+  }
+
+  .app-shell .home-page .quick-location-search-field {
+    height: 3rem;
+    gap: 0.55rem;
+    padding-inline: 0.7rem;
+    border-radius: 0.85rem;
+  }
+
+  .app-shell .home-page .quick-location-search-field input {
+    font-size: 0.78rem;
+  }
+
+  .app-shell .home-page .quick-location-submit {
+    width: 3rem;
+    min-width: 3rem;
+    max-width: 3rem;
+    min-height: 3rem;
+    flex: 0 0 3rem;
+    padding: 0;
+    border-radius: 0.8rem;
+  }
+
+  .app-shell .home-page .quick-location-submit span {
+    display: none;
+  }
+
+  .app-shell .home-page .quick-service-grid {
+    gap: 0.55rem;
+  }
+
+  .app-shell .home-page .quick-service-card {
+    min-height: 4.25rem;
+    gap: 0.5rem;
+    padding: 0.6rem;
+    border-radius: 0.85rem;
+  }
+
+  .app-shell .home-page .quick-service-icon {
+    width: 2.15rem;
+    height: 2.15rem;
+  }
+
+  .app-shell .home-page .quick-service-icon svg {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+
+  .app-shell .home-page .quick-service-title {
+    font-size: 0.78rem;
+  }
+
+  .app-shell .home-page .quick-service-detail {
+    font-size: 0.63rem;
+  }
+
+  .app-shell .home-page .quick-service-indicator {
+    width: 0.85rem;
+  }
+}
+
+:root[data-theme] .app-shell .home-page .quick-access-shell {
+  background: linear-gradient(145deg, #0b211c, #102922) !important;
+}
+
+:root[data-theme] .app-shell .home-page .quick-access-heading h2,
+:root[data-theme] .app-shell .home-page .quick-service-card,
+:root[data-theme] .app-shell .home-page .quick-service-title {
+  color: #f5faf7;
+}
+
+:root[data-theme] .app-shell .home-page .quick-access-heading h2 span,
+:root[data-theme] .app-shell .home-page .quick-access-eyebrow,
+:root[data-theme] .app-shell .home-page .quick-service-icon {
+  color: #63e9a5;
+}
+
+:root[data-theme] .app-shell .home-page .quick-access-heading > div:first-child > p:last-child,
+:root[data-theme] .app-shell .home-page .quick-service-detail,
+:root[data-theme] .app-shell .home-page .quick-service-indicator {
+  color: #b5c3bd;
+}
+
+:root[data-theme] .app-shell .home-page .quick-location-search-field {
+  border-color: #50685f;
+  background: rgba(255, 255, 255, 0.025);
+  color: #63e9a5;
+}
+
+:root[data-theme] .app-shell .home-page .quick-location-search-field input {
+  color: #f5faf7 !important;
+}
+
+:root[data-theme] .app-shell .home-page .quick-location-search-field input::placeholder {
+  color: #b5c3bd;
+}
+
+:root[data-theme] .app-shell .home-page .quick-service-card {
+  border-color: #354e45;
+  background: linear-gradient(145deg, #102820, #10251f);
+  box-shadow: none;
+}
+
+:root[data-theme] .app-shell .home-page .quick-service-card:hover {
+  border-color: #5bd99b;
+  background: #15372a;
+}
+
+:root[data-theme] .app-shell .home-page .quick-service-card.is-selected {
+  border-color: #54d89a;
+  background: linear-gradient(130deg, #176242, #155239);
+  color: #ffffff;
+}
+
+:root[data-theme] .app-shell .home-page .quick-service-icon,
+:root[data-theme] .app-shell .home-page .quick-service-card:hover .quick-service-icon {
+  background: transparent;
+}
+
+@media (max-width: 640px) {
+  .assistant-panel {
+    top: calc(var(--assistant-viewport-offset-top, 0px) + 0.5rem) !important;
+    right: max(0.5rem, env(safe-area-inset-right, 0px)) !important;
+    bottom: calc(var(--assistant-keyboard-inset, 0px) + max(0.5rem, env(safe-area-inset-bottom, 0px))) !important;
+    left: max(0.5rem, env(safe-area-inset-left, 0px)) !important;
+    width: auto !important;
+    height: auto !important;
+    max-height: none;
+    min-height: 0;
+    border-radius: 1.25rem !important;
+  }
+
+  .assistant-panel-header {
+    padding: 0.8rem 0.85rem;
+  }
+
+  .assistant-panel-composer {
+    padding: 0.65rem 0.7rem 0.7rem;
+  }
+
+  .chat-composer-input {
+    min-height: 2.75rem !important;
+    max-height: 7rem;
+    font-size: 16px !important;
+  }
+
+  .assistant-launcher.is-chat-open {
+    display: none !important;
+  }
+}

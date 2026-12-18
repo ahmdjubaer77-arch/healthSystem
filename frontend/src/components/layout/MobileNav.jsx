@@ -38,7 +38,7 @@ function MobileNav({ isOpen, onToggle, isLoggedIn = false, user, onLogout, class
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', stiffness: 260, damping: 26 }}
-              className="mobile-menu-panel fixed right-3 top-[76px] z-50 w-[88vw] max-w-sm rounded-[28px] border border-white/10 bg-slate-950/60 p-4 shadow-[0_20px_50px_rgba(2,8,23,0.45)] backdrop-blur-xl"
+              className="mobile-menu-panel absolute right-0 top-full z-50 mt-3 w-[88vw] max-w-sm rounded-[28px] border border-white/10 bg-slate-950/60 p-4 shadow-[0_20px_50px_rgba(2,8,23,0.45)] backdrop-blur-xl"
             >
               <div className="flex flex-col gap-2">
                 <div className="flex justify-end border-b border-white/10 pb-3">

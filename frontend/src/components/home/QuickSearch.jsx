@@ -167,10 +167,10 @@ function QuickSearch() {
             <p className="quick-access-eyebrow">{t('homeDirectoryKicker', 'Healthcare Directory')}</p>
             <h2>
               {language === 'en' ? (
-                <>Find healthcare <span>near you</span></>
+                <>Find <span>Health Care</span><br />Near You</>
               ) : t('homeSearchTitle', 'কাছাকাছি স্বাস্থ্যসেবা খুঁজুন')}
             </h2>
-            <p>{t('homeSearchDescription', 'Choose a service, then narrow your search by location.')}</p>
+            <p>{t('homeSearchDescription', 'Hospitals, doctors, medicines and more in your area.')}</p>
           </div>
 
           <div className="quick-location-search">

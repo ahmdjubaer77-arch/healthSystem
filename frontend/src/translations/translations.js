@@ -90,7 +90,7 @@ export const translations = {
     homeLocationDetail: 'বিভাগ / জেলা / উপজেলা',
     homeDirectoryKicker: 'স্বাস্থ্যসেবা তালিকা',
     homeSearchTitle: 'কাছাকাছি স্বাস্থ্যসেবা খুঁজুন',
-    homeSearchDescription: 'একটি সেবা বেছে নিয়ে অবস্থান অনুযায়ী ফলাফল সীমিত করুন।',
+    homeSearchDescription: 'আপনার এলাকার হাসপাতাল, চিকিৎসক, ওষুধ ও আরও স্বাস্থ্যসেবা খুঁজুন।',
     homeFindCareNearby: 'কাছাকাছি সেবা খুঁজুন',
     homeMeetSpecialist: 'বিশেষজ্ঞের খোঁজ করুন',
     homeArrangeTransport: 'পরিবহনের তথ্য দেখুন',
