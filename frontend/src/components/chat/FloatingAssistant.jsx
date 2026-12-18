@@ -105,14 +105,20 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
     if (!isOpen || !window.visualViewport) return undefined
 
     const viewport = window.visualViewport
+    let baselineInset = Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)
     const updateViewport = () => {
       const root = viewportRef.current
       if (!root) return
 
+      const inputFocused = root.contains(document.activeElement)
+        && document.activeElement.matches('.chat-composer-input')
+      const currentInset = Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)
+      if (!inputFocused) baselineInset = currentInset
+
       root.style.setProperty('--assistant-viewport-offset-top', `${viewport.offsetTop}px`)
       root.style.setProperty(
         '--assistant-keyboard-inset',
-        `${Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)}px`,
+        `${inputFocused ? Math.max(0, currentInset - baselineInset) : 0}px`,
       )
     }
 
@@ -120,11 +126,15 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
     viewport.addEventListener('resize', updateViewport)
     viewport.addEventListener('scroll', updateViewport)
     window.addEventListener('resize', updateViewport)
+    document.addEventListener('focusin', updateViewport)
+    document.addEventListener('focusout', updateViewport)
 
     return () => {
       viewport.removeEventListener('resize', updateViewport)
       viewport.removeEventListener('scroll', updateViewport)
       window.removeEventListener('resize', updateViewport)
+      document.removeEventListener('focusin', updateViewport)
+      document.removeEventListener('focusout', updateViewport)
     }
   }, [isOpen])
 
