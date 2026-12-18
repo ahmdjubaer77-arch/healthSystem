@@ -14391,3 +14391,9 @@ body {
     display: none !important;
   }
 }
+
+@media (max-width: 640px) {
+  .assistant-viewport.is-keyboard-open .assistant-panel {
+    bottom: var(--assistant-keyboard-inset, 0px) !important;
+  }
+}

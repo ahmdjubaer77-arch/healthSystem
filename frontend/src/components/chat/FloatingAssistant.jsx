@@ -105,21 +105,15 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
     if (!isOpen || !window.visualViewport) return undefined
 
     const viewport = window.visualViewport
-    let baselineInset = Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)
     const updateViewport = () => {
       const root = viewportRef.current
       if (!root) return
 
-      const inputFocused = root.contains(document.activeElement)
-        && document.activeElement.matches('.chat-composer-input')
-      const currentInset = Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)
-      if (!inputFocused) baselineInset = currentInset
+      const keyboardInset = Math.max(0, window.innerHeight - viewport.offsetTop - viewport.height)
 
       root.style.setProperty('--assistant-viewport-offset-top', `${viewport.offsetTop}px`)
-      root.style.setProperty(
-        '--assistant-keyboard-inset',
-        `${inputFocused ? Math.max(0, currentInset - baselineInset) : 0}px`,
-      )
+      root.style.setProperty('--assistant-keyboard-inset', `${keyboardInset}px`)
+      root.classList.toggle('is-keyboard-open', window.innerWidth <= 640 && keyboardInset > 120)
     }
 
     updateViewport()
@@ -135,6 +129,7 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
       window.removeEventListener('resize', updateViewport)
       document.removeEventListener('focusin', updateViewport)
       document.removeEventListener('focusout', updateViewport)
+      viewportRef.current?.classList.remove('is-keyboard-open')
     }
   }, [isOpen])
 
@@ -231,7 +226,7 @@ function FloatingAssistant({ accessToken, isHealthPage = false, isOpen: controll
   if (typeof document === 'undefined') return null
 
   return createPortal(
-    <div ref={viewportRef} className="pointer-events-none fixed inset-0 z-[70]">
+    <div ref={viewportRef} className="assistant-viewport pointer-events-none fixed inset-0 z-[70]">
       <AnimatePresence>
         {isOpen && (
           <motion.section
