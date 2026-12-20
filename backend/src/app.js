@@ -15,14 +15,10 @@ const notificationRoutes = require('./routes/notification.routes')
 const aiRoutes = require('./routes/ai.routes')
 const errorMiddleware = require('./middleware/error.middleware')
 const notFoundMiddleware = require('./middleware/notFound.middleware')
-const { isAllowedClientOrigin } = require('./utils/client-origin')
+const { getClientOrigins, isAllowedClientOrigin } = require('./utils/client-origin')
 
 const app = express()
-const clientOrigins = [
-  process.env.CLIENT_URL,
-  'https://health-system-2p76.vercel.app',
-  'https://health-system-jubaer-ahmed-s-projects.vercel.app',
-].filter(Boolean).join(',')
+const clientOrigins = getClientOrigins(process.env.CLIENT_URL)
 
 app.use((req, res, next) => {
   if (process.env.NODE_ENV !== 'production') {

@@ -1,3 +1,14 @@
+const DEFAULT_CLIENT_ORIGINS = [
+  'https://health-system-2p76.vercel.app',
+  'https://health-system-jubaer-ahmed-s-projects.vercel.app',
+]
+
+function getClientOrigins(configuredClientUrl) {
+  return [configuredClientUrl, ...DEFAULT_CLIENT_ORIGINS]
+    .filter(Boolean)
+    .join(',')
+}
+
 function isAllowedClientOrigin(origin, configuredClientUrl, environment = process.env.NODE_ENV) {
   if (!origin || !configuredClientUrl) return false
 
@@ -22,4 +33,4 @@ function isAllowedClientOrigin(origin, configuredClientUrl, environment = proces
   }
 }
 
-module.exports = { isAllowedClientOrigin }
+module.exports = { getClientOrigins, isAllowedClientOrigin }
