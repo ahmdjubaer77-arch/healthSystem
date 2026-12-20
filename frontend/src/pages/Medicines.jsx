@@ -1,6 +1,7 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
-import { BadgeCheck, Building2, FlaskConical, LayoutGrid, Pill, Scale } from 'lucide-react'
+import { BadgeCheck, Building2, ChevronLeft, ChevronRight, FlaskConical, LayoutGrid, Pill, Scale } from 'lucide-react'
+import { Link } from 'react-router-dom'
 import SectionHeader from '../components/common/SectionHeader'
 import ThemedSelect from '../components/common/ThemedSelect'
 import LoadingState from '../components/common/LoadingState'
@@ -14,7 +15,7 @@ import {
 } from '../services/api'
 import { useLanguage } from '../context/LanguageContext'
 
-const PAGE_SIZE = 20
+const PAGE_SIZE = 100
 const EMPTY_FILTERS = {
   category: '',
   brand: '',
@@ -22,6 +23,43 @@ const EMPTY_FILTERS = {
   genericName: '',
   strength: '',
   dosageForm: '',
+}
+
+function MedicineCategoryRow({ category, medicines }) {
+  const rowRef = useRef(null)
+
+  const scrollRow = (direction) => {
+    rowRef.current?.scrollBy({
+      left: direction * Math.max(320, rowRef.current.clientWidth * 0.75),
+      behavior: 'smooth',
+    })
+  }
+
+  return (
+    <section className="medicine-category-row" aria-labelledby={`medicine-category-${encodeURIComponent(category)}`}>
+      <header className="medicine-category-row-header">
+        <h2 id={`medicine-category-${encodeURIComponent(category)}`}>{category}</h2>
+        <div className="medicine-category-row-actions">
+          <Link to={`/medicines?category=${encodeURIComponent(category)}`} className="medicine-category-row-view-all">
+            View all
+          </Link>
+          <button type="button" onClick={() => scrollRow(-1)} aria-label={`Scroll ${category} medicines left`}>
+            <ChevronLeft size={18} />
+          </button>
+          <button type="button" onClick={() => scrollRow(1)} aria-label={`Scroll ${category} medicines right`}>
+            <ChevronRight size={18} />
+          </button>
+        </div>
+      </header>
+      <div ref={rowRef} className="medicine-category-row-track">
+        {medicines.map((medicine) => (
+          <div className="medicine-category-row-item" key={medicine.id}>
+            <MedicineCard medicine={medicine} />
+          </div>
+        ))}
+      </div>
+    </section>
+  )
 }
 
 function Medicines() {
@@ -203,8 +241,17 @@ function Medicines() {
       )}
       {!loading && !error && records.length > 0 && (
         <>
-          <div className="medicine-catalogue-grid">
-            {records.map((medicine) => <MedicineCard key={medicine.id} medicine={medicine} />)}
+          <div className="medicine-category-rows">
+            {Object.entries(
+              records.reduce((groups, medicine) => {
+                const category = medicine.category?.trim() || 'Other medicines'
+                if (!groups[category]) groups[category] = []
+                groups[category].push(medicine)
+                return groups
+              }, {}),
+            ).map(([category, medicines]) => (
+              <MedicineCategoryRow key={category} category={category} medicines={medicines} />
+            ))}
           </div>
           <div className="medicine-catalogue-pagination">
             <span>{pagination.total} products · Page {pagination.page} of {Math.max(pagination.pages, 1)}</span>

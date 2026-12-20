@@ -321,10 +321,12 @@ function Health() {
   ]
 
   const emergencyHealthInfo = {
+    bloodGroup: healthProfile?.bloodGroup || 'Not provided',
     emergencyContact: healthProfile?.emergencyContact || 'Not provided',
     allergies: profile?.allergies || [],
     existingConditions: profile?.existingConditions || [],
     currentMedications: profile?.currentMedications || [],
+    source: 'From your health profile',
   }
 
   const qrData = {
@@ -373,12 +375,14 @@ function Health() {
 
   return (
     <div className="health-page min-w-0 space-y-6 pb-24 pt-3 sm:pb-24 sm:pt-4 xl:pb-0">
-      <HealthHeader />
-
       {loading ? (
-        <GlassCard className="p-8 text-center text-slate-300">Loading your private health information…</GlassCard>
+        <>
+          <HealthHeader />
+          <GlassCard className="p-8 text-center text-slate-300">Loading your private health information…</GlassCard>
+        </>
       ) : !profile ? (
         <>
+          <HealthHeader />
           <GlassCard className="p-6 text-center sm:p-8">
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl border border-cyan-300/20 bg-cyan-400/10 text-cyan-100"><HeartPulse size={22} /></div>
             <h2 className="mt-4 text-2xl font-bold text-white">Set up your health information</h2>
@@ -390,15 +394,16 @@ function Health() {
           </section>
         </>
       ) : (
-      <div className="grid min-w-0 gap-4 xl:grid-cols-[260px_minmax(0,1fr)] xl:gap-5">
+      <div className="health-dashboard-layout grid min-w-0 gap-4 xl:grid-cols-[240px_minmax(0,1fr)] xl:gap-6">
         <div className="health-section-nav-sticky min-w-0 self-start xl:sticky xl:top-24">
           <HealthSidebar items={healthSidebarItems} activeSection={activeSection} onSelect={handleSectionSelect} />
         </div>
 
         <div className="min-w-0 space-y-5 sm:space-y-6">
-          <HealthOverview profile={healthProfile} />
-          <EmergencyHealthInfo emergencyInfo={emergencyHealthInfo} />
+          <HealthHeader />
+          <HealthOverview profile={healthProfile} user={user} />
           <HealthSummary summaryItems={healthSummaryItems} />
+          <EmergencyHealthInfo emergencyInfo={emergencyHealthInfo} />
           <MedicalTimeline
             events={timelineEvents}
             documents={documents}

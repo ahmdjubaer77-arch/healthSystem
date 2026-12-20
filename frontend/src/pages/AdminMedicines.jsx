@@ -21,6 +21,7 @@ import ConfirmModal from '../components/common/ConfirmModal'
 import Button from '../components/common/Button'
 
 const PAGE_SIZE = 20
+const MEDICINE_PREVIEW_PLACEHOLDER = '/napa-medicine-preview.png'
 const EMPTY_FORM = {
   name: '',
   genericName: '',
@@ -67,7 +68,7 @@ function MedicineForm({ form, onChange, onSubmit, onClose, saving, editingId, im
 
   useEffect(() => {
     if (!imageFile) {
-      setPreviewUrl(form.imageUrl || '')
+      setPreviewUrl(form.imageUrl || MEDICINE_PREVIEW_PLACEHOLDER)
       return undefined
     }
     const objectUrl = URL.createObjectURL(imageFile)
