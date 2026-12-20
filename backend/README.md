@@ -17,7 +17,8 @@ Backend foundation for Nirogix, a digital healthcare platform.
 ## Environment
 Copy `.env.example` to `.env` and update the values if needed.
 
-For Render, set `CLIENT_URL` to the exact Vercel frontend origin. If you use more than one
+For Render, set `CLIENT_URL` to the exact Vercel frontend origin. The deployed primary
+frontend `https://health-system-2p76.vercel.app` is explicitly allowed. If you use more than one
 frontend domain, separate the origins with commas (for example, the production domain and
 the current preview deployment domain). Set Vercel's `VITE_API_BASE_URL` to
 `https://healthsystem-xe2t.onrender.com/api`.
@@ -59,3 +60,17 @@ licensed under MIT; the source commit is recorded with the local dataset.
 The authenticated `/api/ai/chat` endpoint streams screened responses from the configured Gemini model. Backend logs include request-ID-correlated `ai_request_timing` and `gemini_timing` events; the frontend logs request-to-first-visible-text and total response time. These measurements contain durations and request IDs only, not chat text or user data.
 
 The local Vite server runs on port 5173 and proxies `/api` to the backend at `http://localhost:5000/api` by default. The backend connects to MongoDB once during startup; chat requests do not read or write MongoDB. Configure `GEMINI_MODEL` and `GEMINI_API_KEY` in the backend environment. Provider model/credential failures are surfaced as `AI_MODEL_UNAVAILABLE` or `AI_PROVIDER_AUTH_FAILED`; generation requests time out after 30 seconds and are not automatically retried.
+
+## Personal health QR and temporary sharing
+Authenticated users can manage an emergency QR at `GET /api/health/qr`,
+`POST /api/health/qr/generate`, `PATCH /api/health/qr/settings`, and
+`PATCH /api/health/qr/revoke`. Public QR overviews are served by
+`GET /api/public/health/qr/:token`; the token is random and only its SHA-256 hash is stored.
+QR sharing fields are disabled by default, and the public response never includes medical
+documents or timeline records.
+
+Temporary profile-only links are created with `POST /api/health/share`, listed with
+`GET /api/health/share`, revoked with `DELETE /api/health/share/:id`, and viewed at
+`GET /api/public/health/share/:token`. They have a maximum seven-day lifetime and independent
+permissions from the emergency QR. Public access is rate-limited, no-cache/no-index, and
+logged in the owner's health access history.

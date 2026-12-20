@@ -122,7 +122,7 @@ function QRHealthProfile({ accessToken, healthId }) {
     setMessage('')
     try {
       const result = await action()
-      if (result?.status) setQr(result)
+      if (result?.status && result?.settings) setQr(result)
       setMessage(successMessage)
       return result
     } catch (requestError) {

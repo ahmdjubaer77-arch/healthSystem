@@ -7,6 +7,8 @@ const MedicalTimeline = require('../models/MedicalTimeline')
 const MedicalDocument = require('../models/MedicalDocument')
 const healthSharingService = require('./health-sharing.service')
 const emailActionService = require('./email-action.service')
+const HealthQr = require('../models/HealthQr')
+const TemporaryHealthShare = require('../models/TemporaryHealthShare')
 const BloodRequest = require('../models/BloodRequest')
 const EmergencyRequest = require('../models/EmergencyRequest')
 const Complaint = require('../models/Complaint')
@@ -250,6 +252,8 @@ async function deleteUserAccountData(userId, actorUserId = userId, existingUser 
     HealthProfile.deleteOne({ user: userId }),
     MedicalTimeline.deleteMany({ user: userId }),
     MedicalDocument.deleteMany({ user: userId }),
+    HealthQr.deleteOne({ user: userId }),
+    TemporaryHealthShare.deleteMany({ ownerUserId: userId }),
     BloodRequest.deleteMany({ requesterId: userId }),
     EmergencyRequest.deleteMany({ requesterId: userId }),
     Complaint.deleteMany({ reporterId: userId }),

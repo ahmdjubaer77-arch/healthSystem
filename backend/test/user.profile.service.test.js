@@ -7,6 +7,8 @@ const HealthProfile = require('../src/models/HealthProfile')
 const MedicalTimeline = require('../src/models/MedicalTimeline')
 const MedicalDocument = require('../src/models/MedicalDocument')
 const HealthShare = require('../src/models/HealthShare')
+const HealthQr = require('../src/models/HealthQr')
+const TemporaryHealthShare = require('../src/models/TemporaryHealthShare')
 const BloodRequest = require('../src/models/BloodRequest')
 const EmergencyRequest = require('../src/models/EmergencyRequest')
 const Complaint = require('../src/models/Complaint')
@@ -21,6 +23,8 @@ const app = require('../src/app')
 const originalMethods = {
   userFindById: User.findById,
   healthDeleteOne: HealthProfile.deleteOne,
+  qrDeleteOne: HealthQr.deleteOne,
+  temporaryShareDeleteMany: TemporaryHealthShare.deleteMany,
   timelineDeleteMany: MedicalTimeline.deleteMany,
   documentFind: MedicalDocument.find,
   documentDeleteMany: MedicalDocument.deleteMany,
@@ -37,6 +41,8 @@ const originalMethods = {
 after(() => {
   User.findById = originalMethods.userFindById
   HealthProfile.deleteOne = originalMethods.healthDeleteOne
+  HealthQr.deleteOne = originalMethods.qrDeleteOne
+  TemporaryHealthShare.deleteMany = originalMethods.temporaryShareDeleteMany
   MedicalTimeline.deleteMany = originalMethods.timelineDeleteMany
   MedicalDocument.find = originalMethods.documentFind
   MedicalDocument.deleteMany = originalMethods.documentDeleteMany
@@ -176,6 +182,8 @@ test('account deletion removes only records owned or assigned to the authenticat
   MedicalDocument.find = async () => []
   HealthShare.find = async () => []
   HealthProfile.deleteOne = noOp
+  HealthQr.deleteOne = noOp
+  TemporaryHealthShare.deleteMany = noOp
   MedicalTimeline.deleteMany = noOp
   MedicalDocument.deleteMany = noOp
   BloodRequest.deleteMany = noOp
@@ -190,7 +198,7 @@ test('account deletion removes only records owned or assigned to the authenticat
 
   assert.deepEqual(result, { deleted: true })
   assert.equal(deletedUserId, userId)
-  assert.ok(deletedFilters.length >= 6)
+  assert.ok(deletedFilters.length >= 8)
   assert.ok(updatedFilters.length >= 3)
   assert.ok(deletedFilters.every((filter) => Object.values(filter).every((value) => value === userId)))
 })

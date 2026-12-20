@@ -20,6 +20,7 @@ const { isAllowedClientOrigin } = require('./utils/client-origin')
 const app = express()
 const clientOrigins = [
   process.env.CLIENT_URL,
+  'https://health-system-2p76.vercel.app',
   'https://health-system-jubaer-ahmed-s-projects.vercel.app',
 ].filter(Boolean).join(',')
 

@@ -13,6 +13,7 @@ const originalMethods = {
   qrFindOne: HealthQr.findOne,
   qrFindOneAndUpdate: HealthQr.findOneAndUpdate,
   temporaryFindOne: TemporaryHealthShare.findOne,
+  temporaryCreate: TemporaryHealthShare.create,
   accessEventCreate: HealthAccessEvent.create,
   healthProfileFindOne: HealthProfile.findOne,
   userFindOne: User.findOne,
@@ -22,6 +23,7 @@ after(() => {
   HealthQr.findOne = originalMethods.qrFindOne
   HealthQr.findOneAndUpdate = originalMethods.qrFindOneAndUpdate
   TemporaryHealthShare.findOne = originalMethods.temporaryFindOne
+  TemporaryHealthShare.create = originalMethods.temporaryCreate
   HealthAccessEvent.create = originalMethods.accessEventCreate
   HealthProfile.findOne = originalMethods.healthProfileFindOne
   User.findOne = originalMethods.userFindOne
@@ -108,6 +110,49 @@ test('QR settings are private by default and reject unsupported fields', async (
 
   await assert.rejects(
     healthQrService.updateQrSettings('65a000000000000000000001', { showName: true, userId: 'another-user' }),
+    (error) => error.statusCode === 400,
+  )
+})
+
+test('creates a temporary link only with consent and stores its token hash', async () => {
+  const ownerId = new mongoose.Types.ObjectId('65a000000000000000000001')
+  let savedShare
+  const events = []
+  User.findOne = () => ({
+    select: async () => ({ _id: ownerId }),
+  })
+  TemporaryHealthShare.create = async (input) => {
+    savedShare = input
+    return {
+      ...input,
+      _id: new mongoose.Types.ObjectId('65a000000000000000000005'),
+      status: 'ACTIVE',
+      createdAt: new Date(),
+    }
+  }
+  HealthAccessEvent.create = async (event) => events.push(event)
+
+  const share = await healthQrService.createTemporaryShare(ownerId.toString(), {
+    categories: ['NAME', 'ALLERGIES'],
+    expiresAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+    consentConfirmed: true,
+  })
+  assert.match(share.token, /^[A-Za-z0-9_-]{43}$/)
+  assert.deepEqual(savedShare.categories, ['NAME', 'ALLERGIES'])
+  assert.equal(
+    savedShare.tokenHash,
+    crypto.createHash('sha256').update(share.token).digest('hex'),
+  )
+  assert.equal(JSON.stringify(events).includes(share.token), false)
+  assert.equal(events[0].action, 'SHARE_GRANTED')
+  assert.equal(events[0].accessType, 'TEMPORARY_LINK')
+
+  await assert.rejects(
+    healthQrService.createTemporaryShare(ownerId.toString(), {
+      categories: ['NAME'],
+      expiresAt: new Date(Date.now() + 60 * 60 * 1000).toISOString(),
+      consentConfirmed: false,
+    }),
     (error) => error.statusCode === 400,
   )
 })
