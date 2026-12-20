@@ -2,6 +2,7 @@ const mongoose = require('mongoose')
 const BloodRequest = require('../models/BloodRequest')
 const User = require('../models/User')
 const AdminAuditLog = require('../models/AdminAuditLog')
+const notificationService = require('./notification.service')
 
 const BLOOD_GROUPS = new Set(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'])
 const URGENCY_VALUES = new Set(['STANDARD', 'URGENT', 'CRITICAL'])
@@ -131,6 +132,12 @@ async function createBloodRequest(requesterId, input) {
     entityId: request._id,
     result: 'SUCCESS',
     details: { bloodGroup: request.bloodGroup, division, district, upazila },
+  })
+  await notificationService.createNotificationSafely(requesterId, {
+    category: 'bloodEmergency',
+    title: 'Blood request received',
+    message: `Your ${request.bloodGroup} blood request for ${request.hospitalName} was submitted for review.`,
+    link: '/blood',
   })
   return sanitizeOwnerRequest(request)
 }

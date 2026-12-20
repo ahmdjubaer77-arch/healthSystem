@@ -343,6 +343,63 @@ export const reportPublicBloodRequest = async (accessToken, id, reason) => reque
   { accessToken, method: 'POST', body: JSON.stringify({ reason }) },
 )
 
+export const getNotifications = async (accessToken, query = {}) => {
+  const params = new URLSearchParams()
+  Object.entries(query).forEach(([key, value]) => {
+    if (value !== '' && value !== null && value !== undefined) params.set(key, String(value))
+  })
+  return requestApi(`/notifications?${params.toString()}`, { accessToken })
+}
+
+export const getNotificationPreferences = async (accessToken) => {
+  const result = await requestApi('/notifications/preferences', { accessToken })
+  return result.preferences
+}
+
+export const updateNotificationPreferences = async (accessToken, preferences) => {
+  const result = await requestApi('/notifications/preferences', {
+    accessToken,
+    method: 'PATCH',
+    body: JSON.stringify(preferences),
+  })
+  return result.preferences
+}
+
+export const createHealthReminder = async (accessToken, reminder) => {
+  const result = await requestApi('/notifications/reminders', {
+    accessToken,
+    method: 'POST',
+    body: JSON.stringify(reminder),
+  })
+  return result.reminder
+}
+
+export const markNotificationRead = async (accessToken, id) => requestApi(
+  `/notifications/${encodeURIComponent(id)}/read`,
+  { accessToken, method: 'PATCH' },
+)
+
+export const markAllNotificationsRead = async (accessToken) => requestApi('/notifications/read-all', {
+  accessToken,
+  method: 'PATCH',
+})
+
+export const deleteNotification = async (accessToken, id) => requestApi(
+  `/notifications/${encodeURIComponent(id)}`,
+  { accessToken, method: 'DELETE' },
+)
+
+export const clearNotificationInbox = async (accessToken) => requestApi('/notifications', {
+  accessToken,
+  method: 'DELETE',
+})
+
+export const createAdminAnnouncement = async (accessToken, announcement) => requestAdminApi('/notifications/announcements', {
+  accessToken,
+  method: 'POST',
+  body: JSON.stringify(announcement),
+})
+
 export const getAdminUsers = async (accessToken, query = {}) => {
   const params = new URLSearchParams()
   Object.entries(query).forEach(([key, value]) => {

@@ -24,6 +24,7 @@ const AdminEmergencyRequests = lazy(() => import('./pages/AdminEmergencyRequests
 const AdminBloodDonors = lazy(() => import('./pages/AdminBloodDonors'))
 const AdminAnalytics = lazy(() => import('./pages/AdminAnalytics'))
 const AdminAuditLogs = lazy(() => import('./pages/AdminAuditLogs'))
+const AdminNotifications = lazy(() => import('./pages/AdminNotifications'))
 const AdminPage = lazy(() => import('./pages/AdminPage'))
 const AdminComplaints = lazy(() => import('./pages/AdminComplaints'))
 const Home = lazy(() => import('./pages/Home'))
@@ -224,7 +225,7 @@ function App() {
                   <Route path="complaints" element={<AdminComplaints />} />
                   <Route path="analytics" element={<AdminAnalytics />} />
                   <Route path="audit-logs" element={<AdminAuditLogs />} />
-                  <Route path="notifications" element={<AdminPage page="Notifications" />} />
+                  <Route path="notifications" element={<AdminNotifications />} />
                   <Route path="settings" element={<AdminPage page="Settings" />} />
                 </Route>
                 <Route path="*" element={<NotFound />} />

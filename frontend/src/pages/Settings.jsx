@@ -1,5 +1,6 @@
 import { BellRing, Eye, Lock, Smartphone } from 'lucide-react'
 import { useState } from 'react'
+import { Link } from 'react-router-dom'
 import GlassCard from '../components/common/GlassCard'
 import SectionHeader from '../components/common/SectionHeader'
 import { useLanguage } from '../context/LanguageContext'
@@ -10,8 +11,6 @@ function Settings() {
     darkMode: true,
     compactView: false,
     biometrics: false,
-    smsAlerts: true,
-    pushAlerts: true,
     accessibilityMode: false,
   })
 
@@ -56,29 +55,10 @@ function Settings() {
               <BellRing size={18} className="text-cyan-200" />
               <h3 className="text-xl font-semibold text-white">{t('notificationPreferences')}</h3>
             </div>
-            <div className="mt-4 space-y-3">
-              {[
-                [t('emergencyAlerts'), 'smsAlerts'],
-                [t('medicationReminders'), 'pushAlerts'],
-                [t('securityUpdates'), 'biometrics'],
-              ].map(([label, key]) => (
-                <div key={key} className="flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-950/20 p-3">
-                  <span className="text-sm text-slate-200">{label}</span>
-                  <button
-                    type="button"
-                    onClick={() => toggle(key)}
-                    className={`inline-flex h-7 w-12 items-center rounded-full border transition ${
-                      preferences[key] ? 'border-cyan-300/35 bg-cyan-400/20' : 'border-white/10 bg-slate-900/40'
-                    }`}
-                    aria-label={label}
-                  >
-                    <span
-                      className={`h-5 w-5 rounded-full bg-white transition ${preferences[key] ? 'translate-x-6' : 'translate-x-1'}`}
-                    />
-                  </button>
-                </div>
-              ))}
-            </div>
+            <p className="mt-3 text-sm leading-6 text-slate-300">Choose which in-app alerts you receive, review your inbox, and schedule health reminders.</p>
+            <Link to="/notifications" className="mt-4 inline-flex min-h-10 items-center rounded-full bg-cyan-300 px-4 py-2 text-sm font-semibold text-slate-950 transition hover:bg-cyan-200">
+              Open notification center
+            </Link>
           </GlassCard>
 
           <GlassCard className="p-5 sm:p-6">

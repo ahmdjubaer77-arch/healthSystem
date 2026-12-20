@@ -15,6 +15,7 @@ const adminAmbulanceController = require('../controllers/admin.ambulance.control
 const bloodDonorController = require('../controllers/admin.blood.donor.controller')
 const adminComplaintController = require('../controllers/admin.complaint.controller')
 const adminMedicineController = require('../controllers/admin.medicine.controller')
+const notificationController = require('../controllers/notification.controller')
 const { uploadMedicineImage } = require('../middleware/medicine-image.middleware')
 const { adminPermission, adminPermissionAny } = require('../middleware/admin.permission.middleware')
 
@@ -94,5 +95,6 @@ router.post('/blood/requests/:id/report', adminPermission('blood.moderate'), adm
 router.get('/emergency/requests', adminPermission('emergency.read'), adminEmergencyController.getRequests)
 router.get('/emergency/requests/:id', adminPermission('emergency.read'), adminEmergencyController.getRequest)
 router.patch('/emergency/requests/:id/status', adminPermission('emergency.manage'), adminEmergencyController.updateStatus)
+router.post('/notifications/announcements', adminPermission('notifications.manage'), notificationController.createAnnouncement)
 
 module.exports = router

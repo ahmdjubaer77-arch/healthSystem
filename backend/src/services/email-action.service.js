@@ -2,6 +2,7 @@ const crypto = require('crypto')
 const bcrypt = require('bcrypt')
 const EmailActionToken = require('../models/EmailActionToken')
 const User = require('../models/User')
+const notificationService = require('./notification.service')
 const { sendOtpEmail } = require('./email.service')
 
 const OTP_LIFETIME_MS = 5 * 60 * 1000
@@ -162,6 +163,14 @@ async function verifyEmail(input = {}) {
   user.emailVerified = true
   user.emailVerificationRequired = false
   await user.save()
+  if (purpose === TOKEN_PURPOSE.emailChange) {
+    await notificationService.createNotificationSafely(user._id, {
+      category: 'accountSecurity',
+      title: 'Email address changed',
+      message: 'Your account email address was updated successfully.',
+      link: '/settings',
+    })
+  }
   return { verified: true, changed: purpose === TOKEN_PURPOSE.emailChange }
 }
 
@@ -183,6 +192,12 @@ async function resetPassword(input = {}) {
   user.passwordHash = await bcrypt.hash(password, 12)
   await user.save()
   await EmailActionToken.deleteMany({ userId: user._id, purpose: TOKEN_PURPOSE.passwordReset })
+  await notificationService.createNotificationSafely(user._id, {
+    category: 'accountSecurity',
+    title: 'Password reset complete',
+    message: 'Your password was reset successfully.',
+    link: '/settings',
+  })
   return { changed: true }
 }
 

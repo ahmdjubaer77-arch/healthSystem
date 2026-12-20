@@ -15,6 +15,13 @@ const roles = [
 const bloodGroups = ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']
 const genders = ['MALE', 'FEMALE', 'OTHER', 'PREFER_NOT_TO_SAY']
 
+const notificationPreferencesSchema = new mongoose.Schema({
+  bloodEmergency: { type: Boolean, default: true },
+  healthReminders: { type: Boolean, default: true },
+  accountSecurity: { type: Boolean, default: true },
+  announcements: { type: Boolean, default: true },
+}, { _id: false })
+
 const userSchema = new mongoose.Schema({
   publicUserId: {
     type: String,
@@ -60,6 +67,7 @@ const userSchema = new mongoose.Schema({
   emailVerified: { type: Boolean, default: false },
   emailVerificationRequired: { type: Boolean, default: false },
   phoneVerified: { type: Boolean, default: false },
+  notificationPreferences: { type: notificationPreferencesSchema, default: () => ({}) },
   lastLoginAt: Date,
 }, { timestamps: true })
 

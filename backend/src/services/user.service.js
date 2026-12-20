@@ -11,6 +11,7 @@ const BloodRequest = require('../models/BloodRequest')
 const EmergencyRequest = require('../models/EmergencyRequest')
 const Complaint = require('../models/Complaint')
 const { cloudinary, ensureCloudinaryConfigured } = require('../config/cloudinary')
+const notificationService = require('./notification.service')
 
 const profileFields = [
   'publicUserId',
@@ -197,6 +198,12 @@ async function changeMyPassword(userId, input = {}) {
 
   user.passwordHash = await bcrypt.hash(newPassword, 12)
   await user.save()
+  await notificationService.createNotificationSafely(userId, {
+    category: 'accountSecurity',
+    title: 'Password changed',
+    message: 'Your account password was changed successfully.',
+    link: '/settings',
+  })
   return { changed: true }
 }
 

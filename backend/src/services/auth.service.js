@@ -1,6 +1,7 @@
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
 const User = require('../models/User')
+const notificationService = require('./notification.service')
 const { createUserWithPublicId } = require('../utils/public-user-id')
 
 const SALT_ROUNDS = 12
@@ -138,6 +139,12 @@ async function login(input = {}) {
 
   user.lastLoginAt = new Date()
   await user.save()
+  await notificationService.createNotificationSafely(user._id, {
+    category: 'accountSecurity',
+    title: 'New sign-in',
+    message: 'A successful sign-in was recorded on your account.',
+    link: '/profile',
+  })
 
   return { user: loginUser(user), accessToken }
 }

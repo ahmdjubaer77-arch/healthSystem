@@ -1,6 +1,7 @@
 const mongoose = require('mongoose')
 const BloodRequest = require('../models/BloodRequest')
 const AdminAuditLog = require('../models/AdminAuditLog')
+const notificationService = require('./notification.service')
 
 const STATUSES = BloodRequest.BLOOD_REQUEST_STATUSES
 const WORKFLOW_TRANSITIONS = {
@@ -140,6 +141,12 @@ async function updateBloodRequestStatus(id, input, actor) {
   request.metadata = { ...(request.metadata || {}), cancellationReason: status === 'CANCELLED' ? reason.trim() : undefined }
   await request.save()
   await AdminAuditLog.create({ actorId: actor.userId, actorRole: actor.role, action: 'BLOOD_REQUEST_STATUS_UPDATED', entityType: 'BloodRequest', entityId: request._id, details: { previousStatus, nextStatus: status, reason: status === 'CANCELLED' ? reason.trim() : null }, ipAddress: actor.ipAddress || null, userAgent: actor.userAgent || null })
+  await notificationService.createNotificationSafely(request.requesterId, {
+    category: 'bloodEmergency',
+    title: 'Blood request status updated',
+    message: `Your ${request.bloodGroup} blood request is now ${status.toLowerCase()}.${status === 'CANCELLED' && reason ? ` Reason: ${reason.trim()}` : ''}`,
+    link: '/blood',
+  })
   return sanitizeRequest(request)
 }
 
@@ -197,6 +204,14 @@ async function updateBloodRequestVerification(id, input, actor) {
     },
     ipAddress: actor.ipAddress || null,
     userAgent: actor.userAgent || null,
+  })
+  await notificationService.createNotificationSafely(request.requesterId, {
+    category: 'bloodEmergency',
+    title: status === 'VERIFIED' ? 'Blood request verified' : 'Blood request needs attention',
+    message: status === 'VERIFIED'
+      ? 'Your blood request has been verified and is now active.'
+      : `Your blood request could not be verified. ${normalizedReason}`,
+    link: '/blood',
   })
   return sanitizeRequest(request)
 }

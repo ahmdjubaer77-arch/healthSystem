@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Bell, ChevronDown, Globe2 } from 'lucide-react'
 import { useAuth } from '../../context/AuthContext'
+import { getNotifications } from '../../services/api'
 import Brand from './Brand'
 import DesktopNav from './DesktopNav'
 import MobileNav from './MobileNav'
@@ -12,7 +13,9 @@ import { useLanguage } from '../../context/LanguageContext'
 function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false)
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const { isAuthenticated, user, logout } = useAuth()
+  const [unreadNotificationCount, setUnreadNotificationCount] = useState(0)
+  const [notificationCountError, setNotificationCountError] = useState(false)
+  const { isAuthenticated, user, logout, accessToken } = useAuth()
   const { language, toggleLanguage, t } = useLanguage()
   const { pathname, hash } = useLocation()
   const isHomePage = pathname === '/'
@@ -39,6 +42,35 @@ function Navbar() {
   useEffect(() => {
     setIsMobileMenuOpen(false)
   }, [pathname])
+
+  useEffect(() => {
+    if (!accessToken) {
+      setUnreadNotificationCount(0)
+      setNotificationCountError(false)
+      return undefined
+    }
+
+    let active = true
+    const refreshNotificationCount = async () => {
+      try {
+        const inbox = await getNotifications(accessToken, { page: 1, limit: 1 })
+        if (!active) return
+        setUnreadNotificationCount(inbox.unreadCount)
+        setNotificationCountError(false)
+      } catch {
+        if (active) setNotificationCountError(true)
+      }
+    }
+
+    refreshNotificationCount()
+    const intervalId = window.setInterval(refreshNotificationCount, 60_000)
+    window.addEventListener('notification-inbox-updated', refreshNotificationCount)
+    return () => {
+      active = false
+      window.clearInterval(intervalId)
+      window.removeEventListener('notification-inbox-updated', refreshNotificationCount)
+    }
+  }, [accessToken])
 
   useEffect(() => {
     if (pathname !== '/' || hash !== '#quick-access') return undefined
@@ -90,11 +122,20 @@ function Navbar() {
           </button>
           <Link
             to="/notifications"
-            className="navbar-notification-button"
-            aria-label={t('notificationSettings', 'Notification settings')}
-            title={t('notificationSettings', 'Notification settings')}
+            className="navbar-notification-button relative"
+            aria-label={unreadNotificationCount
+              ? `Notification center, ${unreadNotificationCount} unread`
+              : t('notificationSettings', 'Notification center')}
+            title={notificationCountError
+              ? 'Notification count unavailable. Open the inbox to retry.'
+              : t('notificationSettings', 'Notification center')}
           >
             <Bell size={17} aria-hidden="true" />
+            {unreadNotificationCount > 0 && (
+              <span className="absolute -right-1 -top-1 min-w-[1.05rem] rounded-full bg-rose-500 px-1 text-center text-[0.6rem] font-bold leading-[1.05rem] text-white">
+                {unreadNotificationCount > 99 ? '99+' : unreadNotificationCount}
+              </span>
+            )}
           </Link>
           <UserMenu
             user={isAuthenticated ? user : null}

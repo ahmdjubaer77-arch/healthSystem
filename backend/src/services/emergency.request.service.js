@@ -3,6 +3,7 @@ const EmergencyRequest = require('../models/EmergencyRequest')
 const User = require('../models/User')
 const AdminAuditLog = require('../models/AdminAuditLog')
 const bangladeshAdminLocationsService = require('./bangladesh-admin-locations.service')
+const notificationService = require('./notification.service')
 
 const REQUEST_TYPES = new Set(['AMBULANCE', 'HOSPITAL', 'MEDICAL_ADVICE', 'BLOOD_SUPPORT', 'OTHER'])
 const LOCATION_TYPES = new Set(['HOME', 'HOSPITAL', 'PUBLIC_PLACE', 'OTHER'])
@@ -106,6 +107,13 @@ async function createEmergencyRequest(requesterId, input) {
     entityId: request._id,
     result: 'SUCCESS',
     details: { requestType: request.requestType, ...location },
+  })
+
+  await notificationService.createNotificationSafely(requesterId, {
+    category: 'bloodEmergency',
+    title: 'Emergency request received',
+    message: `Your ${request.requestType.toLowerCase().replaceAll('_', ' ')} support request was submitted.`,
+    link: '/emergency',
   })
 
   return sanitizeOwnerRequest(request)

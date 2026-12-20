@@ -1,6 +1,7 @@
 const mongoose = require('mongoose')
 const EmergencyRequest = require('../models/EmergencyRequest')
 const AdminAuditLog = require('../models/AdminAuditLog')
+const notificationService = require('./notification.service')
 
 const STATUSES = EmergencyRequest.EMERGENCY_REQUEST_STATUSES
 const WORKFLOW_TRANSITIONS = {
@@ -127,6 +128,12 @@ async function updateEmergencyRequestStatus(id, input, actor) {
   request.metadata = { ...(request.metadata || {}), cancellationReason: status === 'CANCELLED' ? reason.trim() : undefined }
   await request.save()
   await AdminAuditLog.create({ actorId: actor.userId, actorRole: actor.role, action: `emergency.request.${status.toLowerCase()}`, entityType: 'EmergencyRequest', entityId: request._id, details: { previousStatus, nextStatus: status, reason: status === 'CANCELLED' ? reason.trim() : null }, ipAddress: actor.ipAddress || null, userAgent: actor.userAgent || null })
+  await notificationService.createNotificationSafely(request.requesterId, {
+    category: 'bloodEmergency',
+    title: 'Emergency request status updated',
+    message: `Your emergency request is now ${status.toLowerCase().replaceAll('_', ' ')}.${status === 'CANCELLED' && reason ? ` Reason: ${reason.trim()}` : ''}`,
+    link: '/emergency',
+  })
   return sanitizeRequest(request)
 }
 
