@@ -3,6 +3,8 @@ import { providerDirectory } from '../data/doctorMockData'
 import { createBearerHeaders } from '../utils/auth-headers'
 
 const configuredApiBaseUrl = import.meta.env.VITE_API_BASE_URL?.trim().replace(/\/+$/, '')
+const configuredPublicAppUrl = import.meta.env.VITE_PUBLIC_APP_URL?.trim().replace(/\/+$/, '')
+export const PUBLIC_APP_URL = configuredPublicAppUrl || 'https://health-system-2p76.vercel.app'
 export const API_BASE_URL = import.meta.env.DEV
   ? '/api'
   : configuredApiBaseUrl
@@ -1116,6 +1118,83 @@ export const getHealthAccessHistory = async (accessToken, query = {}) => {
   })
   const suffix = params.toString() ? `?${params}` : ''
   return requestHealthSharingApi(`/health/access-history${suffix}`, accessToken)
+}
+
+export const getHealthQr = async (accessToken) => {
+  const result = await requestHealthSharingApi('/health/qr', accessToken, {}, 'Health QR')
+  return result.qr
+}
+
+export const generateHealthQr = async (accessToken) => {
+  const result = await requestHealthSharingApi('/health/qr/generate', accessToken, {
+    method: 'POST',
+  }, 'Health QR')
+  return result.qr
+}
+
+export const updateHealthQrSettings = async (accessToken, settings) => {
+  const result = await requestHealthSharingApi('/health/qr/settings', accessToken, {
+    method: 'PATCH',
+    body: JSON.stringify(settings),
+  }, 'Health QR')
+  return result.qr
+}
+
+export const revokeHealthQr = async (accessToken) => {
+  const result = await requestHealthSharingApi('/health/qr/revoke', accessToken, {
+    method: 'PATCH',
+  }, 'Health QR')
+  return result.qr
+}
+
+export const createTemporaryHealthShare = async (accessToken, payload) => {
+  const result = await requestHealthSharingApi('/health/share', accessToken, {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  }, 'Temporary health sharing')
+  return result.share
+}
+
+export const getTemporaryHealthShares = async (accessToken) => {
+  const result = await requestHealthSharingApi('/health/share', accessToken, {}, 'Temporary health sharing')
+  return result.shares || []
+}
+
+export const revokeTemporaryHealthShare = async (accessToken, shareId) => {
+  const result = await requestHealthSharingApi(
+    `/health/share/${encodeURIComponent(shareId)}`,
+    accessToken,
+    { method: 'DELETE' },
+    'Temporary health sharing',
+  )
+  return result.share
+}
+
+export const getPublicHealthOverview = async (kind, token) => {
+  if (!API_BASE_URL) throw new Error('Public health overview service is not configured.')
+  if (!['qr', 'share'].includes(kind) || typeof token !== 'string' || !/^[A-Za-z0-9_-]{43}$/.test(token)) {
+    throw new Error('This health overview link is invalid or unavailable.')
+  }
+
+  let response
+  let result
+  try {
+    response = await fetch(`${API_BASE_URL}/public/health/${kind}/${encodeURIComponent(token)}`, {
+      cache: 'no-store',
+      headers: { Accept: 'application/json' },
+    })
+    result = await response.json()
+  } catch {
+    throw new Error('Unable to connect to the health overview service.')
+  }
+
+  if (!response.ok || result?.success !== true) {
+    const error = new Error(result?.message || 'This health overview link is unavailable.')
+    error.status = response.status
+    error.code = result?.code
+    throw error
+  }
+  return result.data
 }
 
 export const getReceivedHealthShares = async (accessToken) => {

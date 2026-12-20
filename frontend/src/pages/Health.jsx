@@ -17,7 +17,6 @@ import MedicalReportCard from '../components/health/MedicalReportCard'
 import MedicalTimeline from '../components/health/MedicalTimeline'
 import MedicationCard from '../components/health/MedicationCard'
 import PrescriptionCard from '../components/health/PrescriptionCard'
-import QRHealthProfile from '../components/health/QRHealthProfile'
 import SharedWithMe from '../components/health/SharedWithMe'
 import VaccinationCard from '../components/health/VaccinationCard'
 import { useAuth } from '../context/AuthContext'
@@ -329,12 +328,6 @@ function Health() {
     source: 'From your health profile',
   }
 
-  const qrData = {
-    title: 'Health Profile QR',
-    description: 'A private, shareable summary of the information stored in your health profile.',
-    selectedShareData: ['Basic profile', 'Emergency contact', 'Allergies', 'Existing conditions'],
-  }
-
   const saveTimelineRecord = async (recordId, payload) => {
     const savedRecord = await saveTimelineEntry(accessToken, recordId, payload)
     setRecords((current) => recordId
@@ -513,8 +506,7 @@ function Health() {
             </div>
           </section>
 
-          <div className="grid gap-4 lg:grid-cols-[1.2fr_0.8fr]">
-            <GlassCard className="p-5 sm:p-6">
+          <GlassCard className="p-5 sm:p-6">
               <div className="flex items-center gap-3">
                 <div className="rounded-2xl border border-cyan-300/20 bg-cyan-400/10 p-2 text-cyan-100">
                   <Download size={18} />
@@ -529,10 +521,7 @@ function Health() {
                 <Download size={14} />
                 Download Health Summary
               </button>
-            </GlassCard>
-
-            <QRHealthProfile qrData={qrData} />
-          </div>
+          </GlassCard>
 
           <section id="shared-with-me" className="scroll-mt-24">
             <SharedWithMe accessToken={accessToken} />

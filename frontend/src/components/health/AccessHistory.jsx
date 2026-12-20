@@ -59,6 +59,7 @@ function AccessHistory({ accessToken, records = [], documents = [], refreshKey =
   const resourceLabel = (record) => {
     if (record.resourceType === 'PROFILE') return 'Health profile'
     if (record.resourceType === 'SHARE') return 'Sharing permission'
+    if (record.resourceType === 'HEALTH_QR') return 'Emergency QR overview'
     return resourceNames.get(record.resourceId)
       || `${record.resourceType.toLowerCase()} record ${record.resourceId?.slice(-6) || ''}`.trim()
   }
@@ -120,6 +121,12 @@ function AccessHistory({ accessToken, records = [], documents = [], refreshKey =
                   <p className="mt-1 text-sm text-slate-300">
                     {actionLabels[record.action] || record.action} · {resourceLabel(record)}
                   </p>
+                  {record.accessType && record.accessType !== 'RECIPIENT' && (
+                    <p className="mt-1 text-xs text-slate-400">
+                      {record.accessType === 'EMERGENCY_QR' ? 'Emergency QR' : 'Temporary link'}
+                      {record.categories?.length ? ` · Fields: ${record.categories.join(', ').replace(/_/g, ' ')}` : ''}
+                    </p>
+                  )}
                   {record.actor.providerType && <p className="mt-1 text-xs text-slate-400">{record.actor.providerType}</p>}
                 </div>
                 <div className="flex flex-wrap items-center gap-2 text-xs">

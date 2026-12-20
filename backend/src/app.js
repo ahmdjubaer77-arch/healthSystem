@@ -29,6 +29,11 @@ app.use((req, res, next) => {
 
     res.on('finish', () => {
       const safePath = requestPath.replace(
+        /^\/api\/public\/health\/(?:qr|share)\/[^/]+$/,
+        (path) => path.startsWith('/api/public/health/qr/')
+          ? '/api/public/health/qr/:token'
+          : '/api/public/health/share/:token',
+      ).replace(
         /^\/api\/health\/documents\/[^/]+\/content$/,
         '/api/health/documents/:id/content',
       ).replace(

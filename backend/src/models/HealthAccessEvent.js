@@ -1,9 +1,9 @@
 const mongoose = require('mongoose')
 
 const healthAccessEventSchema = new mongoose.Schema({
-  shareId: { type: mongoose.Schema.Types.ObjectId, ref: 'HealthShare', required: true, immutable: true },
+  shareId: { type: mongoose.Schema.Types.ObjectId, ref: 'HealthShare', default: null, immutable: true },
   ownerUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, immutable: true },
-  actorUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, immutable: true },
+  actorUserId: { type: mongoose.Schema.Types.ObjectId, ref: 'User', default: null, immutable: true },
   action: {
     type: String,
     required: true,
@@ -13,10 +13,17 @@ const healthAccessEventSchema = new mongoose.Schema({
   resourceType: {
     type: String,
     required: true,
-    enum: ['PROFILE', 'TIMELINE', 'DOCUMENT', 'SHARE'],
+    enum: ['PROFILE', 'TIMELINE', 'DOCUMENT', 'SHARE', 'HEALTH_QR'],
     immutable: true,
   },
   resourceId: { type: mongoose.Schema.Types.ObjectId, default: null, immutable: true },
+  accessType: {
+    type: String,
+    enum: ['RECIPIENT', 'EMERGENCY_QR', 'TEMPORARY_LINK'],
+    default: 'RECIPIENT',
+    immutable: true,
+  },
+  categories: { type: [String], default: [], immutable: true },
   result: { type: String, required: true, enum: ['SUCCESS', 'DENIED'], immutable: true },
   timestamp: { type: Date, required: true, default: Date.now, immutable: true, index: true },
 }, { versionKey: false, collection: 'healthAccessEvents' })

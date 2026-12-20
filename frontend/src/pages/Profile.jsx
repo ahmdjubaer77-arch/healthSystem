@@ -6,6 +6,7 @@ import GlassCard from '../components/common/GlassCard'
 import LoadingState from '../components/common/LoadingState'
 import ProfileAvatar from '../components/common/ProfileAvatar'
 import SectionHeader from '../components/common/SectionHeader'
+import QRHealthProfile from '../components/health/QRHealthProfile'
 import { useAuth } from '../context/AuthContext'
 import {
   deleteMyAccount,
@@ -513,6 +514,8 @@ function Profile() {
             </div>
           </GlassCard>
 
+          <QRHealthProfile accessToken={accessToken} healthId={user?.publicUserId} />
+
           <GlassCard className="min-w-0 p-5 sm:p-6">
             <div className="flex items-center gap-3">
               <div className="rounded-2xl border border-cyan-300/20 bg-cyan-400/10 p-2 text-cyan-100">
@@ -588,7 +591,7 @@ function Profile() {
               </div>
             </div>
             <p className="mt-4 text-sm leading-6 text-slate-300">
-              Emergency information is sensitive health information. Only share it when necessary. This is a demo page and not a real privacy control system.
+              Choose the exact emergency fields to share in your personal QR settings above. All fields are private until you enable them.
             </p>
           </GlassCard>
         </div>

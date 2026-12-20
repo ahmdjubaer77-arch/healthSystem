@@ -2,11 +2,25 @@ const express = require('express')
 const mongoose = require('mongoose')
 const healthController = require('../controllers/health.controller')
 const healthSharingController = require('../controllers/health-sharing.controller')
+const healthQrController = require('../controllers/health-qr.controller')
 const { authenticate } = require('../middleware/auth.middleware')
 const { requireRole } = require('../middleware/role.middleware')
 const { uploadMedicalDocument } = require('../middleware/upload.middleware')
+const { createPublicHealthRateLimiter } = require('../middleware/public-health-rate-limit')
 
 const router = express.Router()
+const publicHealthRateLimit = createPublicHealthRateLimiter()
+
+router.get('/public/health/qr/:token', publicHealthRateLimit, healthQrController.getPublicQr)
+router.get('/public/health/share/:token', publicHealthRateLimit, healthQrController.getPublicTemporaryShare)
+
+router.get('/health/qr', authenticate, healthQrController.getQr)
+router.post('/health/qr/generate', authenticate, healthQrController.generateQr)
+router.patch('/health/qr/settings', authenticate, healthQrController.updateQrSettings)
+router.patch('/health/qr/revoke', authenticate, healthQrController.revokeQr)
+router.get('/health/share', authenticate, healthQrController.listTemporaryShares)
+router.post('/health/share', authenticate, healthQrController.createTemporaryShare)
+router.delete('/health/share/:id', authenticate, healthQrController.revokeTemporaryShare)
 
 router.get('/health', (req, res) => {
   const databaseConnected = mongoose.connection.readyState === 1

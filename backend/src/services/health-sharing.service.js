@@ -520,7 +520,7 @@ async function listAccessHistory(ownerUserId, query = {}) {
     HealthAccessEvent.find(filter).sort({ timestamp: -1 }).skip((page - 1) * limit).limit(limit).lean(),
     HealthAccessEvent.countDocuments(filter),
   ])
-  const actorIds = [...new Set(events.map((event) => idString(event.actorUserId)))]
+  const actorIds = [...new Set(events.map((event) => idString(event.actorUserId)).filter(Boolean))]
   const users = await User.find({ _id: { $in: actorIds } }).select('name role').lean()
   const userById = new Map(users.map((user) => [idString(user._id), user]))
 
@@ -529,11 +529,15 @@ async function listAccessHistory(ownerUserId, query = {}) {
       const actor = userById.get(idString(event.actorUserId))
       return {
         id: idString(event._id),
-        shareId: idString(event.shareId),
-        actor: { name: actor?.name || 'Account unavailable', role: actor?.role || '' },
+        shareId: idString(event.shareId) || null,
+        actor: actor
+          ? { name: actor.name || 'Account unavailable', role: actor.role || '' }
+          : { name: 'Public visitor', role: 'PUBLIC' },
         action: event.action,
         resourceType: event.resourceType,
         resourceId: event.resourceId ? idString(event.resourceId) : null,
+        accessType: event.accessType || 'RECIPIENT',
+        categories: event.categories || [],
         result: event.result,
         timestamp: event.timestamp,
       }

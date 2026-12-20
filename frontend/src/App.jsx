@@ -54,6 +54,7 @@ const Settings = lazy(() => import('./pages/Settings'))
 const Notifications = lazy(() => import('./pages/Notifications'))
 const Privacy = lazy(() => import('./pages/Privacy'))
 const HealthSetup = lazy(() => import('./pages/HealthSetup'))
+const PublicHealthOverview = lazy(() => import('./pages/PublicHealthOverview'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
 function App() {
@@ -62,6 +63,7 @@ function App() {
   const { accessToken, user } = useAuth()
   const isAdminUser = ['ADMIN', 'SUPER_ADMIN'].includes(user?.role)
   const isAdminRoute = location.pathname === '/admin' || location.pathname.startsWith('/admin/')
+  const isPublicHealthRoute = /^\/health\/(?:qr|share)\/[^/]+$/.test(location.pathname)
   const [isAssistantOpen, setIsAssistantOpen] = useState(false)
 
   useEffect(() => {
@@ -152,7 +154,7 @@ function App() {
     }
   }, [isAdminRoute, location.pathname])
 
-  if (isAdminUser && !isAdminRoute && location.pathname !== '/register') {
+  if (isAdminUser && !isAdminRoute && !isPublicHealthRoute && location.pathname !== '/register') {
     return <Navigate to="/admin" replace />
   }
 
@@ -160,7 +162,7 @@ function App() {
     <ErrorBoundary>
       <div className="app-shell min-h-screen text-[var(--text-soft)]">
         <div className={`mx-auto max-w-[1440px] px-3 pb-10 pt-3 sm:px-5 lg:px-8 ${isAdminRoute ? 'admin-app-frame' : ''}`}>
-          {!isAdminRoute && <Navbar />}
+          {!isAdminRoute && !isPublicHealthRoute && <Navbar />}
           <main
             ref={mainRef}
             className={isAdminRoute ? 'admin-route-host' : location.pathname === '/' ? 'home-route-host' : 'mt-5'}
@@ -172,6 +174,8 @@ function App() {
                   element={isAdminUser ? <Navigate to="/admin" replace /> : <Home />}
                 />
                 <Route path="/health" element={<ProtectedRoute><Health /></ProtectedRoute>} />
+                <Route path="/health/qr/:token" element={<PublicHealthOverview kind="qr" />} />
+                <Route path="/health/share/:token" element={<PublicHealthOverview kind="share" />} />
                 <Route path="/emergency" element={<Emergency />} />
                 <Route path="/blood" element={<Blood />} />
                 <Route path="/blood/request" element={<BloodRequest />} />
@@ -232,9 +236,9 @@ function App() {
               </Routes>
             </Suspense>
           </main>
-          {!isAdminRoute && <Footer />}
+          {!isAdminRoute && !isPublicHealthRoute && <Footer />}
         </div>
-        {!isAdminRoute && (
+        {!isAdminRoute && !isPublicHealthRoute && (
           <FloatingAssistant
             accessToken={accessToken}
             isHealthPage={location.pathname === '/health'}
